@@ -1,0 +1,13 @@
+cycle,state,modeldate,candidate_name,pct_estimate,pct_trend_adjusted,election_date,source_file,value_field
+2000,National,2000-11-07,Ralph Nader,3.7936984,3.7697854,11/7/2000,pres_pollaverages_1968-2016.csv,pct_estimate
+2000,National,2000-11-07,George W. Bush,46.945554,46.924161,11/7/2000,pres_pollaverages_1968-2016.csv,pct_estimate
+2000,National,2000-11-07,Al Gore,43.323453,43.403065,11/7/2000,pres_pollaverages_1968-2016.csv,pct_estimate
+2004,National,2004-11-02,George W. Bush,48.604056,48.637731,11/2/2004,pres_pollaverages_1968-2016.csv,pct_estimate
+2004,National,2004-11-02,John Kerry,46.982615,47.020248,11/2/2004,pres_pollaverages_1968-2016.csv,pct_estimate
+2008,National,2008-11-04,John McCain,43.820694,43.909358,11/4/2008,pres_pollaverages_1968-2016.csv,pct_estimate
+2008,National,2008-11-04,Barack Obama,50.990174,51.000266,11/4/2008,pres_pollaverages_1968-2016.csv,pct_estimate
+2012,National,2012-11-06,Barack Obama,48.100725,48.146273,11/6/2012,pres_pollaverages_1968-2016.csv,pct_estimate
+2012,National,2012-11-06,Mitt Romney,47.74572,47.745248,11/6/2012,pres_pollaverages_1968-2016.csv,pct_estimate
+2016,National,2016-11-08,Gary Johnson,4.859068,4.83034,11/8/2016,pres_pollaverages_1968-2016.csv,pct_estimate
+2016,National,2016-11-08,Donald Trump,41.88613,42.01038,11/8/2016,pres_pollaverages_1968-2016.csv,pct_estimate
+2016,National,2016-11-08,Hillary Rodham Clinton,45.83657,45.81397,11/8/2016,pres_pollaverages_1968-2016.csv,pct_estimate

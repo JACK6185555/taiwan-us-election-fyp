@@ -1,0 +1,11 @@
+country,experiment,n_years,mean_mae_available_years,locked_prev,family,mae_2012,mae_2016,mae_2020,mae_2024
+TW,Prev_baseline,4,0.079265,0.079300,Extension (not Core),0.040249,0.097899,0.019273,0.159638
+TW,Residual_on_Prev__lag_econ_only,1,0.148018,0.079300,Extension (not Core),,,,0.148018
+TW,Residual_on_Prev__poll_swing,4,0.042799,0.079300,Extension (not Core),0.004670,0.016453,0.070890,0.079184
+TW,Residual_on_Prev__poll_swing_plus_lag_econ,1,0.148018,0.079300,Extension (not Core),,,,0.148018
+TW,UniformPollSwing_verified,4,0.035827,0.079300,Extension (not Core),0.026822,0.019374,0.069932,0.027182
+US,Prev_baseline,4,0.034484,0.034500,Extension (not Core),0.034274,0.066052,0.018914,0.018697
+US,Residual_on_Prev__lag_econ_only,4,0.044068,0.034500,Extension (not Core),0.065279,0.068675,0.028342,0.013974
+US,Residual_on_Prev__poll_swing,3,0.052532,0.034500,Extension (not Core),,0.046885,0.089148,0.021564
+US,Residual_on_Prev__poll_swing_plus_lag_econ,3,0.053683,0.034500,Extension (not Core),,0.044280,0.079417,0.037351
+US,UniformPollSwing_verified,4,0.033806,0.034500,Extension (not Core),0.024871,0.067993,0.030211,0.012148

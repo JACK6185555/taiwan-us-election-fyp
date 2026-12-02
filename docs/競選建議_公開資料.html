@@ -1,0 +1,219 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>競選建議／中間選民公開資料備忘錄</title><style>
+body{font-family:"Noto Serif CJK TC","Noto Sans CJK TC",sans-serif;font-size:11pt;line-height:1.55;margin:0}
+table{border-collapse:collapse;width:100%;font-size:9pt;margin:8px 0}
+th,td{border:1px solid #888;padding:4px;vertical-align:top}
+h1{font-size:18pt}h2{font-size:14pt;margin-top:1.2em}h3{font-size:12pt}
+code{font-size:9pt}
+@page{size:A4;margin:18mm 16mm}
+</style></head><body><h1>競選建議／中間選民公開資料備忘錄</h1>
+<p><strong>專案：</strong> 香港浸會大學畢業論文（FYP）｜美台縣市總統得票率時間外推預測（Jacky Wong）  </p>
+<p><strong>日期：</strong> 2026 年 12 月 1 日（香港時間，Asia/Hong_Kong，UTC+8）  </p>
+<p><strong>定位：</strong> 公開資料整理與標明限制的「競選建議素材」。<strong>不是</strong> Core 預測結果，<strong>不改</strong>鎖定 MAE，<strong>不取代</strong>正式報告 v2／v3。  </p>
+<p><strong>本輪方法：</strong> 只使用已核對的專案官方面板、可免申請打開的公開網頁／圖表／調查摘要，以及專案既有文獻書目。未申請 TEDS／ANES，未爬取 Poliwave，未以 HTML 爬取 X（Twitter）。</p>
+<hr>
+<h2>0. 先讀：這份備忘錄能做什麼、不能做什麼</h2>
+<p>本專案的分析單位是<strong>縣市（台灣）／郡（美國）開票加總</strong>，不是個人問卷。因此：</p>
+<ul>
+<li><strong>不能直接觀察</strong>「中間選民」或「獨立選民」個人如何被文宣、政綱或候選人特質打動。</li>
+<li>模型特徵權重、縣市相關，只是預測關聯或生態相關，<strong>不是因果</strong>，更不是「做了 X 就拉到中間票」的競選效果。</li>
+<li>把縣市平均所得、教育率或民眾黨得票，讀成「住在該縣的人比較中間」，會犯<strong>生態謬誤</strong>。</li>
+<li>若要把下列觀察寫進匯報或報告，必須連證據等級一併寫出。</li>
+</ul>
+<h3>證據等級（本文每一個數字主張都標一種）</h3>
+<table>
+<tr><th>標記</th><th>意思</th></tr>
+<tr><td>（公開官方結果）</td><td>中選會等官方開票，或專案已用官方來源核對的縣市／全國得票</td></tr>
+<tr><td>（公開調查／出口民調摘要）</td><td>已親自打開的公開民調、選後回顧調查或出口民調摘要頁</td></tr>
+<tr><td>（官方趨勢圖標注）</td><td>從政大選研中心（ESC）公開趨勢圖上的印刷數字讀出；完整 Excel 仍須申請</td></tr>
+<tr><td>（全國 PROXY）</td><td>專案已標明的公開轉載／新聞引用 PROXY，<strong>不是</strong>官方 Excel，也<strong>不是</strong> TEDS</td></tr>
+<tr><td>（縣市生態相關）</td><td>22 縣市加總之間的相關；不可當成個人投票原因</td></tr>
+<tr><td>（文獻機制）</td><td>專案書目中的既有文獻整理；本文不新造頁碼或個人係數</td></tr>
+<tr><td>（建議，非因果）</td><td>與證據相符的假說或匯報用語，不是已證實的操作效果</td></tr>
+</table>
+<h3>鎖定 Core 數字（本文不改、不與 Extension 混報）</h3>
+<p>台灣四年平均 OOT MAE：PreviousShare <strong>0.0793</strong>、Random Forest <strong>0.1041</strong>、HGB <strong>0.1189</strong>、Ridge <strong>0.1786</strong>。  </p>
+<p>美國四年平均 OOT MAE：PreviousShare <strong>0.0345</strong>、RF <strong>0.0529</strong>、Ridge <strong>0.0539</strong>、HGB <strong>0.0554</strong>。</p>
+<p>下文若出現 2024 單年台灣 Prev MAE <strong>0.1596</strong>，或 Extension 的 Prev+Economic Ridge <strong>0.0725</strong>，都只作文獻／延伸對照，<strong>不是</strong>新的主結果。</p>
+<hr>
+<h2>1. 本專案能否觀察「中間選民」？</h2>
+<p><strong>不能直接觀察個人。</strong> 面板裡最接近「獨立／中間」的特徵是 <code>lag_indep_lean_pct</code>，定義為全國統獨題中「儘快獨立＋維持現狀以後走向獨立」的加總。它每年在 22 個縣市都是<strong>同一個全國常數</strong>：2024 年選舉年使用的滯後值是 <strong>25.3</strong>（對應 2023 年全國 PROXY）。（全國 PROXY）</p>
+<p>出處：<code>data/esc_proxies/</code>，轉寫自引用 ESC 的公開表，<strong>不是</strong>官方 ESC Excel，也<strong>不是</strong>官方 ESC 原始微資料。延伸 Ridge 裡這個特徵的標準化係數約 0.0001–0.0002，排列重要性多年為 0。<strong>不能</strong>把它說成「吸引中間選民的重要 feature」。</p>
+<p>「中間／獨立」在不同來源裡的定義也不一樣，不可混用：</p>
+<table>
+<tr><th>來源</th><th>大約是什麼人</th><th>2024 年前後可見的全國規模</th><th>等級</th></tr>
+<tr><td>ESC 政黨偏好「中立無反應」</td><td>先問支持哪一黨，再追問有沒有偏向；兩者皆無才進此類，並含無反應</td><td>2023 年合併點 36.9%；官方圖上 2024 年標 34.5%，2026 年 6 月標 35.5%</td><td>2023 為公開新聞引用 ESC；（官方趨勢圖標注）用於圖上其後各點</td></tr>
+<tr><td>台灣民意基金會（TPOF）「中性選民」</td><td>只問與國民黨或民進黨理念哪一邊較接近，回答都不接近</td><td>2024 年 1 月 15–17 日：21.6%（另 4.2% 不知道／拒答）</td><td>（公開調查／出口民調摘要）選後回顧，不是出口民調</td></tr>
+<tr><td>TPOF「沒特別支持哪一個政黨」</td><td>多黨支持題的「沒特別支持」</td><td>同次調查：16.6%</td><td>同上</td></tr>
+<tr><td>TVBS 選前「中立選民」</td><td>該中心政黨傾向分類中的中立</td><td>2023 年 12 月 22–28 日新聞稿：賴 28%、侯 25%、柯 21%</td><td>（公開調查／出口民調摘要）<strong>選前</strong>意向，不是實際投票</td></tr>
+<tr><td>美國 Gallup 自我認同 independent</td><td>第一題自稱為獨立，尚未問偏向</td><td>2024 年全年：43%（與 2014、2023 並列紀錄高位）</td><td>（公開調查／出口民調摘要）</td></tr>
+<tr><td>美國 Pew 登記選民 independent or something else</td><td>多數其後會 lean 一黨</td><td>2024 年 4 月報告：35%；其中 lean 民主 16%、lean 共和 15%</td><td>同上</td></tr>
+<tr><td>美國 CBS／Roper 出口民調 Independent</td><td>出口問卷自填無黨籍；與 Pew「含 leaner 的獨立」不同口</td><td>2024 年佔選民 34%，哈里斯 49%、特朗普 46%</td><td>同上</td></tr>
+</table>
+<p>因此，匯報時應說「公開調查裡的中立／獨立定義」，不要說「本模型找出了中間選民」。</p>
+<hr>
+<h2>2. 公開資料清單（本輪實際打開或已在專案核對）</h2>
+<table>
+<tr><th>資料</th><th>網址或專案路徑</th><th>本輪用到的數字</th><th>證據等級</th><th>可否免申請使用</th></tr>
+<tr><td>中選會 2024 總統縣市開票（專案已核對加總）</td><td>專案 <code>results/extension_2024_prev_failure/national_official_totals.csv</code>；中選會公告頁 https://web.cec.gov.tw/central/article/41422</td><td>賴清德 5,586,019（40.05%）、侯友宜 4,671,021（33.49%）、柯文哲 3,690,466（26.46%）；有效票 13,947,506。相對 2020：民進黨 57.13%→40.05%（−17.08 個百分點），民眾黨 26.46%</td><td>（公開官方結果）</td><td>可。本輪公告頁抓取不完整，票數以專案已核對官方加總為準</td></tr>
+<tr><td>22 縣市 2024 得票與滯後社經</td><td><code>data/county_panel_features_enriched_2000_2024.csv</code>；教育率 <code>data/extension_education/</code>（內政部 15 歲以上大專以上比率，data.gov.tw 14219）</td><td>見第 3 節。新竹縣民眾黨 35.55%、新竹市 34.30%；臺北市只有 23.79%</td><td>（公開官方結果）＋（縣市生態相關）</td><td>可（已在專案內）</td></tr>
+<tr><td>ESC 認同／統獨／政黨偏好公開趨勢圖</td><td>https://esc.nccu.edu.tw/PageDoc/Detail?fid=7804&amp;id=6960 ；https://esc.nccu.edu.tw/PageDoc/Detail?fid=7805&amp;id=6962 ；https://esc.nccu.edu.tw/PageDoc/Detail?fid=7806&amp;id=6965 ；方法說明 PDF 同期樣本數</td><td>圖更新至 2026 年 6 月（頁面日期 2026-07-03）。見第 4 節。Excel 須簽名申請至 esc@nccu.edu.tw，且只含圖上數列、不含微資料</td><td>（官方趨勢圖標注）</td><td><strong>圖與方法說明可公開看</strong>；<strong>官方 Excel 須申請</strong>，本專案不申請，繼續使用已標明 PROXY 作模型特徵</td></tr>
+<tr><td>Wikimedia <code>Data:Taiwanese_identity.tab</code>（CC0，引用 ESC）</td><td>https://commons.wikimedia.org/wiki/Data:Taiwanese_identity.tab</td><td>與專案 <code>esc_identity_annual.csv</code> 及官方認同圖年度點一致：2023 年臺灣人 61.7%、中國人 2.4%、都是 32.0%；2024 年 63.4%、2.4%、31.0%；2025 年 62.0%、2.4%、31.7%</td><td>（全國 PROXY），並已與官方圖核對年度點</td><td>可，但引用時仍應註明「資料來源：國立政治大學選舉研究中心重要政治態度分佈趨勢圖」</td></tr>
+<tr><td>NOWnews 引用 ESC 政黨偏好（2023 年合併、2024 年 2 月 24 日報導）</td><td>https://www.nownews.com/news/6370321</td><td>民進黨 28.3%、國民黨 19.4%、民眾黨 14.3%（報導稱創黨後新高）、中立 36.9%。並引 2020 年民進黨 34.0%、2018 年中立 49.1%、1992 年中立 62.3%</td><td>（全國 PROXY）／公開新聞引用 ESC；與官方政黨圖上 2023 年點一致</td><td>可；<strong>不是</strong>官方 Excel</td></tr>
+<tr><td>TVBS 選前兩周民調新聞（2023-12-29）</td><td>https://news.tvbs.com.tw/politics/2350986 ；https://news.tvbs.com.tw/politics/2351000</td><td>訪問 2023-12-22～28，有效樣本 1,074，誤差 ±3.0 個百分點。全體：賴 37%、侯 33%、柯 22%、未決定 9%。中立選民：賴 28%、侯 25%、柯 21%。20–29 歲柯 56%、賴 33%、侯 7%；30–39 歲柯 51%、賴 30%、侯 15%</td><td>（公開調查／出口民調摘要）選前意向</td><td>新聞頁可公開讀。民調中心 PDF 本輪 HTTP 403，故<strong>不轉載未打開的教育交叉表</strong></td></tr>
+<tr><td>台灣民意基金會 2024 年 1 月選後調查 PDF</td><td>https://www.tpof.org/wp-content/uploads/2024/01/TPOF-1月民調報告.pdf</td><td>訪問 2024-01-15～17（投票日之後），n=1,083，±2.98 個百分點。自報投票：賴 38.8%、侯 27.2%、柯 23.7%（對官方結果：賴差 1.25、侯差 6.29、柯差 2.7 個百分點，侯明顯低估）。年齡／教育／兩種「中間」定義見第 4 節</td><td>（公開調查／出口民調摘要）<strong>選後回顧，不是出口民調</strong></td><td>可</td></tr>
+<tr><td>Pew：登記選民政黨認同（2024-04-09）</td><td>https://www.pewresearch.org/politics/2024/04/09/the-partisanship-and-ideology-of-american-voters/</td><td>登記選民中，民主或 lean 民主 49%、共和或 lean 共和 48%。直接認同共和 32%、民主 33%；independent or something else 35%，其中 lean 共和 15%、lean 民主 16%。文中寫明 leaners 的政治觀點與行為往往接近其所 lean 的政黨</td><td>（公開調查／出口民調摘要）</td><td>可</td></tr>
+<tr><td>Pew：2024 驗證投票者（2025-06-26）</td><td>https://www.pewresearch.org/politics/2025/06/26/voting-patterns-in-the-2024-election/</td><td>共和及 lean 共和者 92% 投特朗普；民主及 lean 民主者 94% 投哈里斯。含 leaner 的 independents 在 2024 年 48% 哈里斯、48% 特朗普；四年前這組曾以 9 個百分點優勢支持拜登</td><td>同上</td><td>可</td></tr>
+<tr><td>Gallup 2024 全年政黨認同（2025-01-16）</td><td>https://news.gallup.com/poll/655157/gop-holds-edge-party-affiliation-third-straight-year.aspx</td><td>第一題：獨立 43%、民主 28%、共和 28%（樣本超過 14,000 名成人）。含 leaner：共和／lean 共和 46%，民主／lean 民主 45%</td><td>同上</td><td>可</td></tr>
+<tr><td>Roper／CBS 2024 全國出口民調（CBS 頁 2024-12-13）</td><td>https://ropercenter.cornell.edu/how-groups-voted-2024 ；原始表 https://www.cbsnews.com/elections/2024/united-states/president/exit-poll/</td><td>Independent 佔選民 34%，哈里斯 49%、特朗普 46%。自認溫和者 42%，哈里斯 58%、特朗普 40%。最重要議題選「經濟」者 32%，哈里斯 18%、特朗普 81%</td><td>同上</td><td>可</td></tr>
+<tr><td>專案既有書目</td><td>Achen &amp; Wang (2017) The Taiwan Voter，DOI https://doi.org/10.3998/mpub.9375036 ；Dupré &amp; Medeiros (2019)；Batto (2019)；Linzer (2013) 等，見 <code>docs/文獻脈絡路線.md</code>、正式報告文獻</td><td>只作機制對照，不新造頁碼或係數</td><td>（文獻機制）</td><td>可引用書目；TEDS 微資料本身須申請，本專案不申請</td></tr>
+</table>
+<p><strong>本輪仍找不到、因而不引用的項目</strong>見第 10 節。</p>
+<hr>
+<h2>3. 縣市生態發現（2024 台灣，n=22）</h2>
+<p>以下全部是<strong>縣市加總</strong>，證據等級：（公開官方結果）＋（縣市生態相關）。已在專案面板重算，與先前匯報一致（四捨五入）。</p>
+<p>全國由兩大黨對決轉為三組競爭：民眾黨得票 26.46%。若以上屆民進黨得票直接當 2024 年預測，22 縣市未加權 MAE 為 <strong>0.1596</strong>，<strong>22 縣全部高估民進黨</strong>。把實際全國擺動均勻加到各縣後，剩餘 MAE 約 0.0255；約 <strong>84%</strong> 的 Prev 誤差來自全國層級（民進黨由 57.13% 降至 40.05%），不是個別縣市特別怪異。這是解釋用分解，用了 2024 全國結果，<strong>不是預測</strong>。</p>
+<p>民眾黨縣市得票與民進黨相對 2020 年下跌的相關約 <strong>r=0.54</strong>（等價於高估民進黨與民眾黨得票 r≈0.54）。把民眾黨得票當成「非兩大黨」的粗糙代理，與滯後社經的縣市相關為：</p>
+<ul>
+<li>對上一年平均所得對數 <code>lag_log_mean_income</code>：<strong>r≈0.53</strong>（n=22）</li>
+<li>對滯後教育率（15 歲以上大專以上比率）：<strong>r≈0.42</strong>（n=22）</li>
+<li>對滯後人口密度對數：<strong>r≈0.23</strong>（n=22）</li>
+</ul>
+<p>民眾黨得票最高：新竹縣 <strong>35.55%</strong>、新竹市 <strong>34.30%</strong>，兩地教育率與所得也偏高（新竹市所得對數 7.03 為 22 縣最高，教育率 59.2%；新竹縣民眾黨最高，教育率 54.3%）。<strong>但臺北市所得對數 6.97、教育率 65.1%（教育率最高），民眾黨得票只有 23.79%。</strong> 因此不能說「高所得／高學歷縣市就是中間選民、就會投民眾黨」。</p>
+<p>2024 年有失業率的 20 縣（金門、連江缺值）幾乎都在 <strong>3.3–3.5%</strong>，沒有足夠變異。<strong>不要用縣市失業率解釋中間票或 2024 擺動。</strong></p>
+<p>延伸規格（非 Core）只說明預測增量很小：台灣 Prev+Economic Ridge 四年平均 MAE <strong>0.0725</strong>，略優於 Prev <strong>0.0793</strong>；Prev+Education Ridge <strong>0.0890</strong> 更差。同一規格 Random Forest 仍差過 Prev。分組標準化 Ridge 絕對值大約：上屆得票 <strong>0.110</strong>、教育 <strong>0.012</strong>、經濟 <strong>0.003</strong>。排列重要性幾乎全部來自 <code>prev_DPP_vote_share</code>。媒體全國試點選舉年 n≤2，不能與教育、經濟排名。美國「Prev+教育／經濟」也打不贏鎖定 Prev <strong>0.0345</strong>。</p>
+<p>這些數字可以說明「歷史得票主導縣市預測，社經只是弱相關」，<strong>不可以</strong>改寫成競選操作清單。</p>
+<hr>
+<h2>4. 全國調查與 ESC 趨勢：台灣</h2>
+<h3>4.1 國族認同與統獨立場（官方趨勢圖＋已核對 PROXY）</h3>
+<p>ESC 公開圖與方法說明可免申請觀看；完整數字檔須申請。以下年度點已與 Wikimedia 表及專案 PROXY 核對；2026 年 6 月點則直接讀自 2026-07-03 更新的官方圖標注。（官方趨勢圖標注）</p>
+<p><strong>認同（自我認為臺灣人／中國人／都是）：</strong></p>
+<ul>
+<li>2020 年臺灣人認同約 <strong>64.3%</strong>（圖上近年高點），中國人約 2.6%，都是約 29.9%。</li>
+<li>2023 年（2024 選舉年模型所用滯後年度）：臺灣人 <strong>61.7%</strong>、中國人 <strong>2.4%</strong>、都是 <strong>32.0%</strong>。</li>
+<li>2026 年 6 月圖上標注：臺灣人 <strong>63.1%</strong>、都是 <strong>30.7%</strong>、中國人 <strong>2.5%</strong>、無反應 <strong>3.7%</strong>。</li>
+</ul>
+<p>長期結構是「臺灣人認同遠高於中國人認同，雙重認同仍約三成」，不是「中間選民正在變成中國人認同」。這是全國氣候，不是縣市特徵。</p>
+<p><strong>統獨（六選項＋無反應）：</strong> 2023 年點與專案 PROXY 完全一致，也是 2024 年 <code>lag_indep_lean_pct=25.3</code> 的來源（儘快獨立 3.8＋維持現狀以後獨立 21.5）。（全國 PROXY，已與官方圖 2023 年點核對）</p>
+<p>2026 年 6 月官方圖標注：（官方趨勢圖標注）</p>
+<ul>
+<li>永遠維持現狀 <strong>34.4%</strong>（單一最大選項）</li>
+<li>維持現狀再決定 <strong>25.5%</strong></li>
+<li>維持現狀以後獨立 <strong>21.7%</strong></li>
+<li>儘快獨立 <strong>4.5%</strong></li>
+<li>維持現狀以後統一 <strong>6.3%</strong></li>
+<li>儘快統一 <strong>1.3%</strong></li>
+<li>無反應 <strong>6.4%</strong></li>
+</ul>
+<p>維持現狀各選項合計仍是絕大多數；「儘快獨立／儘快統一」都很小。把 2024 年三腳督解釋成「統獨兩極決勝」，與這條全國公開趨勢並不一致。這只是全國態度氣候，不能推論某個縣的中間選民立場。</p>
+<p>附註：專案 <code>esc_tongdu_annual.csv</code> 的 2024 年列樣本數為 6,151，與 ESC 方法說明所列 2024 年合併樣本 16,442 不符，較像年中或轉載未完成點。<strong>模型滯後已正確使用 2023 年（樣本 14,933，與方法說明一致）。</strong> 討論 2024 年當年統獨，應以官方圖標注或日後申請的 Excel 為準，不要把該 PROXY 列當成官方年末合併。</p>
+<h3>4.2 政黨偏好：中立仍然很多，但不等於民眾黨</h3>
+<p>NOWnews 2024 年 2 月 24 日引用 ESC 2023 年合併：（全國 PROXY）民進黨 28.3%、國民黨 19.4%、民眾黨 14.3%、中立無反應 36.9%。這些點與官方政黨圖一致。同一篇亦引 2020 年民進黨 34.0%。</p>
+<p>官方政黨圖其後標注（本輪目視讀圖，非 Excel 匯出）：（官方趨勢圖標注）</p>
+<table>
+<tr><th>時點</th><th>中立無反應</th><th>民進黨</th><th>國民黨</th><th>民眾黨</th></tr>
+<tr><td>2023（與新聞引用一致）</td><td>36.9</td><td>28.3</td><td>19.4</td><td>14.3</td></tr>
+<tr><td>2024</td><td>34.5</td><td>32.3</td><td>20.5</td><td>11.8</td></tr>
+<tr><td>2025</td><td>37.4</td><td>30.8</td><td>20.1</td><td>10.9</td></tr>
+<tr><td>2026 年 6 月</td><td>35.5</td><td>33.8</td><td>21.0</td><td>8.8</td></tr>
+</table>
+<p>讀法：即使民眾黨總統得票在 2024 年達到 26.46%（公開官方結果），ESC「認同／偏向民眾黨」在 2023 年也只有 14.3%，其後圖上更回落到個位數。<strong>得票 ≠ 黨性；中立無反應（約三成五）也不等於民眾黨選民。</strong> ESC 方法說明寫明：先問支持哪一黨，沒有再問有沒有偏向，因此「中立無反應」比較接近「追問後仍不 lean」加上無反應，不宜直接拿去對美國 Gallup 第一題的 43% independents。</p>
+<h3>4.3 選前與選後公開調查：年齡較清楚，「中間」定義一改就翻盤</h3>
+<p><strong>TVBS 選前兩周</strong>（調查 2023-12-22～28，n=1,074，±3.0）：（公開調查／出口民調摘要）</p>
+<p>全體與年齡見 <a href="https://news.tvbs.com.tw/politics/2350986">TVBS 12 月 29 日總統支持度稿</a>；中立選民與政黨認同者見 <a href="https://news.tvbs.com.tw/politics/2351000">同日另一則稿</a>。兩頁都已打開核對。同日稿上的國民黨 33%／民進黨 30%／民眾黨 16% 是<strong>不分區立委政黨票</strong>，不要當成總統數字。</p>
+<ul>
+<li>全體總統意向：賴 37%、侯 33%、柯 22%、未決定 9%。對後來官方結果（40.05 / 33.49 / 26.46），柯被低估。</li>
+<li>中立選民：賴 28%、侯 25%、柯 21%。在該定義下，中立選民<strong>不是</strong>一面倒給柯，三組差距很小。</li>
+<li>年齡：20–29 歲柯 56%、賴 33%、侯 7%；30–39 歲柯 51%、賴 30%、侯 15%；40–49 歲賴 40%、侯 30%、柯 22%；50–59 歲侯 49%、賴 37%、柯 9%；60 歲以上侯 42%、賴 40%、柯 3%。</li>
+<li>政黨認同者高度向自己政黨集中：民進黨認同者 88% 賴、國民黨 86% 侯、民眾黨 88% 柯。與美國 leaners 接近黨徒的模式相似，但不能跨國混報。</li>
+</ul>
+<p>這是選前意向，<strong>不能</strong>當成「該年齡層實際如何投」。民調中心原始 PDF 本輪仍未取得，故不另引未打開的教育細表。</p>
+<p><strong>TPOF 選後回顧</strong>（2024-01-15～17，n=1,083）：（公開調查／出口民調摘要）</p>
+<p>整體自報投票接近官方，但侯低了約 6.3 個百分點，敗選陣營回顧常見偏差，交叉表要保守讀。</p>
+<p>年齡（橫列百分比，樣本為有回答該題者）：</p>
+<ul>
+<li>20–24 歲：柯 47.4%、賴 25.2%、侯 21.1%（n=49，樣本小）</li>
+<li>25–34 歲：柯 56.1%、賴 26.6%、侯 11.0%（n=147）</li>
+<li>35–44 歲：柯 38.8%、賴 33.2%、侯 17.6%</li>
+<li>45–54 歲：柯 18.8%、賴 38.3%、侯 33.3%</li>
+<li>55–64 歲：柯 7.6%、賴 42.7%、侯 41.8%</li>
+<li>65 歲及以上：柯 2.8%、賴 51.7%、侯 30.0%</li>
+</ul>
+<p>教育：大學及以上 柯 36.3%、賴 31.9%、侯 24.1%（n=365）；國中 柯只有 1.5%、賴 67.4%；小學及以下 柯 2.5%、賴 50.0%。這與「高教育縣市一定投柯」不同：它是全國個人自報，而且臺北市的縣市生態已經提供反例。</p>
+<p>「中間」兩種定義，結論幾乎相反（務必分開寫）：</p>
+<ul>
+<li>藍綠接近題的「中性選民」（n=174，佔該表 18.8%）：柯 <strong>41.3%</strong>、侯 16.3%、賴 13.9%，拒答 23.4%、廢票／忘記 5.1%。</li>
+<li>多黨支持題的「沒支持哪一個政黨」（n=123，13.3%）：賴 <strong>32.3%</strong>、侯 17.4%、柯 <strong>16.8%</strong>，拒答 25.0%、廢票／忘記 8.5%。</li>
+</ul>
+<p>同一份公開選後調查，把「中間」換成另一題，最多人支持的候選人就從柯變成賴，而且兩題拒答都很高。這正是為什麼本專案不能用一個 feature 代表中間選民，也不能寫「中間選民都投了民眾黨」。</p>
+<p>TPOF 另有民族認同／統獨與自報投票的交叉：自認臺灣人（佔樣本約 76.5%）賴 46.7%、柯 24.3%、侯 18.4%；「台灣獨立」傾向者賴 59.8%；「維持現狀」者侯 34.6%、柯 28.4%、賴 23.5%。這些是該基金會自己的統獨三分類，<strong>不可</strong>與 ESC 六選項直接對齊，也不是出口民調。</p>
+<h3>4.4 2024 台灣出口民調交叉表：本輪仍然沒有</h3>
+<p>公開搜尋仍<strong>沒有</strong>找到可引用、且年齡／教育分組能與本專案縣市人口結構誠實對齊的 <strong>2024 年台灣出口民調或官方選後投票交叉表</strong>（例如 TVBS／中天／三立）。選前交叉表不能假扮「該年齡層實際如何投」。此項維持 GAP。</p>
+<hr>
+<h2>5. 美國對照：多數「獨立」其實 lean，行為接近黨徒</h2>
+<p>（公開調查／出口民調摘要）</p>
+<p>Gallup 2024 年全年：第一題自稱為獨立的成人達 <strong>43%</strong>，兩黨各 28%。但把 leaner 加回去以後，共和／lean 共和 <strong>46%</strong>、民主／lean 民主 <strong>45%</strong>，幾乎打平。換句話說，頭條的「獨立選民創新高」大部分不是無傾向的可遊說區塊。</p>
+<p>Pew 2024 年 4 月（登記選民）：35% 自稱為獨立或其他，其中 16% lean 民主、15% lean 共和，其餘無 lean 的比例很小；Pew 並寫明 leaners 往往與所 lean 政黨的觀點和行為相近。2025 年 6 月驗證投票者報告：共和及 lean 共和者 <strong>92%</strong> 投特朗普，民主及 lean 民主者 <strong>94%</strong> 投哈里斯。把 leaner 算進 independents 時，2024 年是 <strong>48%–48%</strong>；四年前同一口徑曾以 9 個百分點支持拜登。可見「獨立組」的全國方向可以變，但那是含 leaner 的口徑，不是純獨立。</p>
+<p>CBS／Roper 出口民調（2024-12-13 更新）用的是另一種自填 Independent（佔選民 <strong>34%</strong>）：哈里斯 <strong>49%</strong>、特朗普 <strong>46%</strong>。自認溫和者（42%）則是哈里斯 58%、特朗普 40%。把「經濟」列為最重要議題的 32% 選民中，特朗普 <strong>81%</strong>、哈里斯 <strong>18%</strong>。這是「以經濟為最重要議題的出口民調受訪者」，<strong>不是</strong>「全體獨立選民都因經濟投特朗普」，更不能倒推台灣縣市失業率（2024 年幾乎沒有縣市變異）。</p>
+<p>美國 Core 預測同樣是歷史得票主導（鎖定 Prev <strong>0.0345</strong>）。縣郡特徵權重同樣不是爭取獨立選民的操作手冊。</p>
+<hr>
+<h2>6. 文獻機制（只用品專案已有書目，不新造頁碼）</h2>
+<p>（文獻機制）</p>
+<p>台灣投票行為研究長期把<strong>國族認同、統獨立場與黨性</strong>當作個人層的主要結構，而不是把縣市所得或教育率直接當成投票原因。Achen 與 Wang（2017）主編的 The Taiwan Voter（University of Michigan Press，DOI 10.3998/mpub.9375036）是專案書目中的這條解釋線起點；以 TEDS 為基礎的研究討論族群領土脈絡下的意識形態（Dupré &amp; Medeiros, 2019），以及認同裂隙移動如何關係到政黨基礎（Batto, 2019）。這些研究的理想單位是<strong>個人</strong>，或個人加上地方脈絡的多層模型。它們可以解釋「為什麼地理黨派結構會穩定、為什麼上屆得票是強先驗」，<strong>不能</strong>改寫成本專案縣市生態迴歸的因果係數，也不能變成「針對中間選民的文宣配方」。</p>
+<p>預測文獻方面，Linzer（2013）的動態貝葉斯預報是「早期靠歷史／基本面，接近投票日再跟民調更新」的理想型。本專案沒有縣市歷史民調面板，因此<strong>沒有</strong>做這種更新；全國民調或 ESC 趨勢只能當氣候對照，不能假裝已經做到選區層預測更新。</p>
+<p>本輪未能穩定打開該書出版社全文頁，故<strong>不引用任何頁碼或章節細節</strong>，只保留書目與專案既有摘要。</p>
+<hr>
+<h2>7. 若要寫「競選建議」：只能當標明等級的假說</h2>
+<p>以下每一條都是（建議，非因果）。與上面的證據相符，但<strong>不是</strong>「做了就拉到中間票」。</p>
+<ol>
+<li><strong>先講清楚對象。</strong> 不要把 ESC 中立無反應、TPOF 中性選民、TVBS 中立選民、美國 Gallup independents、出口民調 Independent 當成同一群人。定義一換，2024 年「中間」自報投票就可以從偏柯變成偏賴。</li>
+<li><strong>不要用本專案的 feature 清單當文宣大綱。</strong> 縣市預測上，上屆得票遠強於教育、經濟與「獨立傾向」PROXY。權重高只代表模型依賴，不代表改變該變數會改變得票。</li>
+<li><strong>2024 年台灣的主故事是全國氣候與第三組候選人，不是某幾個縣特別失控。</strong> 約 84% 的 Prev 誤差來自全國層。若只做縣市微觀「轉型正義／地方建設」敘事，而忽略全國情緒與非兩大黨選項，會低估這類年份。</li>
+<li><strong>若要對照「較不穩固黨性、較年輕、較高教育」的公開調查：</strong> 選前 TVBS 顯示 20–39 歲意向較偏向柯；選後 TPOF 顯示 20–24 歲（n=49，樣本小）與 25–34 歲自報較偏向柯，大學及以上亦以柯居首。這可以作為「公開調查裡的組成相關」來討論，但必須同時寫出反例：臺北市教育率與所得都極高，民眾黨得票只有約 23.8%；TPOF「沒支持哪一個政黨」者自報最多的是賴，不是柯。選前意向也不等於實際投票。</li>
+<li><strong>不要把「經濟」當成台灣縣市中間票的開關。</strong> 2024 年縣市失業率幾乎沒有變異；美國出口民調裡「經濟最重要」選民一面倒，那是另一個國家、另一種題目、另一群自陳議題選民。</li>
+<li><strong>統獨全國趨勢仍以維持現狀為大宗，儘快獨立與儘快統一都很小。</strong> 若要把選戰收成統獨兩極對決，需要另有個人資料支持；目前公開的 ESC 圖不支持「中間選民正在急速走向兩極」這種簡化。</li>
+<li><strong>美國對照的實用提醒：</strong> 先把 leaner 從獨立選民裡分開。多數所謂獨立會 lean，而且 leaners 投票非常接近黨徒（Pew 2024：92%／94%）。真正「無傾向」的區塊，比 43% 或 35% 的頭條小得多。</li>
+<li><strong>社交媒體情緒不能當全民中間情緒。</strong> 專案 X 試點已寫明：極性 ≠ 得票；X ≠ 民意；人工核對樣本 n=102、相關約 r≈0.09；臺灣 2024 年陣營差還與勝方反向。本備忘錄沒有、也不會用爬蟲補做 X 或 Poliwave 分析。</li>
+</ol>
+<hr>
+<h2>8. 不能講的句子（匯報／報告禁用）</h2>
+<ul>
+<li>「我們用模型證明了哪些 features 能吸引中間選民。」</li>
+<li>「做 X（或提高教育、改善所得、打經濟牌、打統獨牌）就會拉到中間票。」</li>
+<li>「<code>lag_indep_lean_pct</code> 是重要的縣市中間選民指標。」（它是全國常數 PROXY。）</li>
+<li>「高所得、高學歷縣市的選民就是中間選民，所以會投民眾黨。」（臺北市已是反例；且是生態相關。）</li>
+<li>「2024 年縣市失業率解釋了擺動／中間票。」</li>
+<li>「TPOF／TVBS 的交叉表等於出口民調，等於實際投票。」</li>
+<li>「台灣中立選民 = 美國 independents = 民眾黨得票。」</li>
+<li>「Pew 48–48、Gallup 43%、出口民調 49–46 是同一組獨立選民。」</li>
+<li>「Ridge／RF 權重顯示經濟或教育是勝選原因。」</li>
+<li>「X 上的怒意／希望百分比代表台灣或美國民意。」（本備忘錄不捏造此類百分比。）</li>
+<li>把 Extension 的 0.0725、2024 單年 0.1596，或美國 2024 單年郡 MAE，寫成新的鎖定 Core 數字。</li>
+<li>任何假裝已使用 TEDS／ANES 微資料或官方 ESC Excel 完整數列的句子。</li>
+</ul>
+<hr>
+<h2>9. 若要認真回答「怎樣吸引中間選民」還缺什麼</h2>
+<p>需要個人層調查（台灣 TEDS、美國 ANES 或同等微資料），才能估計：無黨性／弱黨性選民的候選人評價、議題重要性、年齡與教育的條件關聯，並與開票對校。縣市／選區層則需要可對齊的民調面板或 MRP，而不是只用全國 PROXY 複製到每一縣。</p>
+<p><strong>本專案已決定不申請 TEDS／ANES。</strong> ESC 官方 Excel 也未申請；即使申請，也只會得到圖上趨勢，不會得到個人微資料。因此報告與匯報應停在本備忘錄的限制：公開官方開票、全國公開調查摘要、已標明的 PROXY，以及文獻機制對照。日後若有人申請，應另表更新，<strong>不可覆蓋鎖定 MAE</strong>。</p>
+<hr>
+<h2>10. 本輪找不到或無法使用的資料</h2>
+<ul>
+<li>可與專案人口結構對齊的 <strong>2024 年台灣出口民調</strong>年齡／教育交叉表：仍未找到。</li>
+<li>ESC 官方趨勢 Excel 完整數列：須申請，本專案不申請。</li>
+<li>TEDS／ANES 微資料：須申請，本專案不申請，因此沒有個人層「中間選民」係數。</li>
+<li>TVBS 民調中心原始 PDF 交叉表（教育等細表）：本輪直接抓取回傳 HTTP 403，只引用已打開的新聞頁數字。</li>
+<li>縣市層認同、統獨或政黨偏好時間序列：公開來源不足，不能下推 ESC 全國點到縣市。</li>
+<li>Poliwave 資料庫／API：條款限制自動批量下載，本輪<strong>沒有</strong>爬取或呼叫。</li>
+<li>X／Twitter 網頁 HTML：本輪<strong>沒有</strong>爬取；也不把既有興情試點當成競選建議依據。</li>
+</ul>
+<hr>
+<h2>11. 查核聲明</h2>
+<ul>
+<li>未修改正式報告 v2／v3 正文或 PDF。</li>
+<li>未更改 Core 數字，未把 Extension 混入鎖定主表。</li>
+<li>未 push GitHub。</li>
+<li>未爬取 Poliwave，未以 HTML 爬取 X。</li>
+<li>未申請、未使用 TEDS／ANES 微資料；未假裝持有官方 ESC Excel。</li>
+<li>未捏造憤怒／希望百分比、出口民調交叉表或文獻頁碼。凡引用數字，皆來自本備忘錄第 2 節所列、本輪打開或專案已核對的來源。</li>
+</ul>
+<hr>
+<p>本檔只供 FYP 匯報與報告限制段使用。引用 ESC 圖時請註明：「資料來源：國立政治大學選舉研究中心重要政治態度分佈趨勢圖」。</p></body></html>

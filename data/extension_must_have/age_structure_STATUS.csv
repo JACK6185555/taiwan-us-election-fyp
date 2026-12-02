@@ -1,3 +1,5 @@
-country,status,note,family_a,path
-US,EXTENSION_PROXY_NATIONAL,World Bank national age shares by election year; county ACS panel still GAP,NOT_INCLUDED,
-TW,EXTENSION_PROXY_NATIONAL,MOI village sum 105/107 → national age bands; election-year county panel still GAP; WB TWN empty,NOT_INCLUDED,tw_national_age_structure_proxy_moi.csv
+country,status,note,family_a,path,years
+TW,EXTENSION_COUNTY_ELECTION_YEAR,"MOI STATIS c0110203 single-age by county, aligned to 2000/04/08 Feb and 2012/16/20/24 previous Dec; 22-region panel complete. NOT in Family A / Core.",NOT_INCLUDED,data/extension_age_structure/tw_county_age_structure_election_years.csv,"2000,2004,2008,2012,2016,2020,2024"
+US,EXTENSION_COUNTY_ELECTION_YEAR,PEP county age: 2008 intercensal 5yr (18_29 GAP); 2012/2016 intercensal AGESEX; 2020/2024 Vintage 2024 AGESEX. Some 2024 FIPS (e.g. CT) may not match the vote panel. NOT in Family A / Core.,NOT_INCLUDED,data/extension_age_structure/us_county_age_structure_election_years.csv,"2008,2012,2016,2020,2024"
+TW,EXTENSION_PROXY_NATIONAL_KEPT,National MOI 105/107 PROXY retained and distinct from the new county×election-year panel.,NOT_INCLUDED,data/extension_must_have/tw_national_age_structure_proxy_moi.csv,"2016,2018"
+US,EXTENSION_PROXY_NATIONAL_KEPT,National World Bank PROXY retained and distinct from the new county PEP panel.,NOT_INCLUDED,data/extension_must_have/us_national_age_structure_proxy_worldbank.csv,2000-2024 election years

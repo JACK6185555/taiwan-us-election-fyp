@@ -1,0 +1,41 @@
+country,experiment,model,test_year,n_test,mae,rmse,n_train,n_features,features,note
+TW,Prev_baseline,PreviousShare,2012,22,0.040249,0.040655,,,,
+TW,Prev_baseline,PreviousShare,2016,22,0.097899,0.099566,,,,
+TW,Prev_baseline,PreviousShare,2020,22,0.019273,0.022886,,,,
+TW,Prev_baseline,PreviousShare,2024,22,0.159638,0.162558,,,,
+US,Prev_baseline,PreviousShare,2012,3111,0.034274,0.043423,,,,
+US,Prev_baseline,PreviousShare,2016,3111,0.066052,0.078919,,,,
+US,Prev_baseline,PreviousShare,2020,3111,0.018914,0.026388,,,,
+US,Prev_baseline,PreviousShare,2024,3112,0.018697,0.023874,,,,
+TW,Residual_on_Prev__poll_swing,Ridge_residual,2012,22,0.004670,0.006053,44.000000,1.000000,poll_swing,unregularized_beta_poll_swing=0.7607; intercept=0.0386
+TW,Residual_on_Prev__poll_swing,Ridge_residual,2016,22,0.016453,0.021474,66.000000,1.000000,poll_swing,unregularized_beta_poll_swing=0.7520; intercept=0.0356
+TW,Residual_on_Prev__poll_swing,Ridge_residual,2020,22,0.070890,0.073634,88.000000,1.000000,poll_swing,unregularized_beta_poll_swing=0.6964; intercept=0.0303
+TW,Residual_on_Prev__poll_swing,Ridge_residual,2024,22,0.079184,0.084918,110.000000,1.000000,poll_swing,unregularized_beta_poll_swing=0.6136; intercept=0.0175
+US,Residual_on_Prev__poll_swing,Ridge_residual,2012,3111,,,0.000000,1.000000,poll_swing,insufficient_train_or_test_after_dropna
+US,Residual_on_Prev__poll_swing,Ridge_residual,2016,3111,0.046885,0.059842,3111.000000,1.000000,poll_swing,unregularized_beta_poll_swing=0.0000; intercept=-0.0300
+US,Residual_on_Prev__poll_swing,Ridge_residual,2020,3111,0.089148,0.091962,6222.000000,1.000000,poll_swing,unregularized_beta_poll_swing=-0.7778; intercept=-0.0572
+US,Residual_on_Prev__poll_swing,Ridge_residual,2024,3112,0.021564,0.025001,9333.000000,1.000000,poll_swing,unregularized_beta_poll_swing=0.4734; intercept=-0.0280
+TW,Residual_on_Prev__poll_swing_plus_lag_econ,Ridge_residual,2012,0,,,0.000000,3.000000,poll_swing|lag_unemployment_pct|lag_log_mean_income,insufficient_train_or_test_after_dropna
+TW,Residual_on_Prev__poll_swing_plus_lag_econ,Ridge_residual,2016,0,,,0.000000,3.000000,poll_swing|lag_unemployment_pct|lag_log_mean_income,insufficient_train_or_test_after_dropna
+TW,Residual_on_Prev__poll_swing_plus_lag_econ,Ridge_residual,2020,20,,,0.000000,3.000000,poll_swing|lag_unemployment_pct|lag_log_mean_income,insufficient_train_or_test_after_dropna
+TW,Residual_on_Prev__poll_swing_plus_lag_econ,Ridge_residual,2024,20,0.148018,0.151817,20.000000,3.000000,poll_swing|lag_unemployment_pct|lag_log_mean_income,
+US,Residual_on_Prev__poll_swing_plus_lag_econ,Ridge_residual,2012,3111,,,0.000000,3.000000,poll_swing|unemployment|log_median_income,insufficient_train_or_test_after_dropna
+US,Residual_on_Prev__poll_swing_plus_lag_econ,Ridge_residual,2016,3111,0.044280,0.057062,3111.000000,3.000000,poll_swing|unemployment|log_median_income,
+US,Residual_on_Prev__poll_swing_plus_lag_econ,Ridge_residual,2020,3111,0.079417,0.082104,6222.000000,3.000000,poll_swing|unemployment|log_median_income,
+US,Residual_on_Prev__poll_swing_plus_lag_econ,Ridge_residual,2024,3112,0.037351,0.040575,9333.000000,3.000000,poll_swing|unemployment|log_median_income,
+TW,Residual_on_Prev__lag_econ_only,Ridge_residual,2012,0,,,0.000000,2.000000,lag_unemployment_pct|lag_log_mean_income,insufficient_train_or_test_after_dropna
+TW,Residual_on_Prev__lag_econ_only,Ridge_residual,2016,0,,,0.000000,2.000000,lag_unemployment_pct|lag_log_mean_income,insufficient_train_or_test_after_dropna
+TW,Residual_on_Prev__lag_econ_only,Ridge_residual,2020,20,,,0.000000,2.000000,lag_unemployment_pct|lag_log_mean_income,insufficient_train_or_test_after_dropna
+TW,Residual_on_Prev__lag_econ_only,Ridge_residual,2024,20,0.148018,0.151817,20.000000,2.000000,lag_unemployment_pct|lag_log_mean_income,
+US,Residual_on_Prev__lag_econ_only,Ridge_residual,2012,3111,0.065279,0.073542,3110.000000,2.000000,unemployment|log_median_income,
+US,Residual_on_Prev__lag_econ_only,Ridge_residual,2016,3111,0.068675,0.081849,6221.000000,2.000000,unemployment|log_median_income,
+US,Residual_on_Prev__lag_econ_only,Ridge_residual,2020,3111,0.028342,0.033817,9332.000000,2.000000,unemployment|log_median_income,
+US,Residual_on_Prev__lag_econ_only,Ridge_residual,2024,3112,0.013974,0.018934,12443.000000,2.000000,unemployment|log_median_income,
+TW,UniformPollSwing_verified,prev+national_poll_swing,2012,22,0.026822,0.027427,,1.000000,poll_swing_beta=1,from_step2_verified; no training
+TW,UniformPollSwing_verified,prev+national_poll_swing,2016,22,0.019374,0.025415,,1.000000,poll_swing_beta=1,from_step2_verified; no training
+TW,UniformPollSwing_verified,prev+national_poll_swing,2020,22,0.069932,0.072712,,1.000000,poll_swing_beta=1,from_step2_verified; no training
+TW,UniformPollSwing_verified,prev+national_poll_swing,2024,22,0.027182,0.035160,,1.000000,poll_swing_beta=1,from_step2_verified; no training
+US,UniformPollSwing_verified,prev+national_poll_swing,2012,3111,0.024871,0.031802,,1.000000,poll_swing_beta=1,from_step2_verified; no training
+US,UniformPollSwing_verified,prev+national_poll_swing,2016,3111,0.067993,0.080795,,1.000000,poll_swing_beta=1,from_step2_verified; no training
+US,UniformPollSwing_verified,prev+national_poll_swing,2020,3111,0.030211,0.037796,,1.000000,poll_swing_beta=1,from_step2_verified; no training
+US,UniformPollSwing_verified,prev+national_poll_swing,2024,3112,0.012148,0.016731,,1.000000,poll_swing_beta=1,from_step2_verified; no training

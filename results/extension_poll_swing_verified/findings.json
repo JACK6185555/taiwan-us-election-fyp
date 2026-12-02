@@ -1,0 +1,198 @@
+{
+  "timezone": "Asia/Hong_Kong",
+  "downloaded": "2026-11-29",
+  "core_locked_untouched": {
+    "TW": 0.0793,
+    "US": 0.0345
+  },
+  "kaggle_or_codabench_used": false,
+  "synthetic_used": false,
+  "county_level_polls": "GAP",
+  "tw_house_effects": "GAP_no_public_house_effect_model",
+  "us_house_effects": "used_via_538_averages_already_adjusted; no separate raw-pollster model (raw 538 poll CSV unavailable 2026-11-29)",
+  "tw_primary_poll_shares": {
+    "2012": 0.42897036141969785,
+    "2016": 0.5719956431504989,
+    "2020": 0.6424444951201875,
+    "2024": 0.3944827805378036
+  },
+  "tw_2024_taiwan_news_among_named": 0.4011363636363636,
+  "us_primary_poll_2p": {
+    "2000": 0.47993718375566047,
+    "2004": 0.4915184775082292,
+    "2008": 0.5378093785619599,
+    "2012": 0.5018519466214945,
+    "2016": 0.5225166348049023,
+    "2020": 0.5441477984436079,
+    "2024": 0.5063291139240507
+  },
+  "recomputed_prev_mean_mae": {
+    "TW": 0.0792648157080057,
+    "US": 0.0344840787865907
+  },
+  "uniform_poll_swing_mean_mae": {
+    "TW": 0.035827565726874136,
+    "US": 0.033805868727549565
+  },
+  "tw_2024_prev_mae": 0.15963819053000708,
+  "tw_2024_uniform_verified_mae": 0.027182036274088474,
+  "tw_2024_uniform_TN_mae": 0.02537434231847169,
+  "tw_windows": [
+    {
+      "n_polls_in_window": 26,
+      "n_polls_used": 26,
+      "n_skipped": 0,
+      "dpp_among_named": 0.42897036141969785,
+      "dpp_raw": 0.35851923076923076,
+      "kmt_among_named": 0.48373321779677,
+      "other_among_named": 0.08729642078353209,
+      "dpp_among_named_std": 0.012742160561169232,
+      "election_year": 2012,
+      "window_days": 15,
+      "election_date": "2012-01-14"
+    },
+    {
+      "n_polls_in_window": 53,
+      "n_polls_used": 53,
+      "n_skipped": 0,
+      "dpp_among_named": 0.4265525470887821,
+      "dpp_raw": 0.3570018867924528,
+      "kmt_among_named": 0.48002029388077094,
+      "other_among_named": 0.09342715903044699,
+      "dpp_among_named_std": 0.01665280644199746,
+      "election_year": 2012,
+      "window_days": 30,
+      "election_date": "2012-01-14"
+    },
+    {
+      "n_polls_in_window": 105,
+      "n_polls_used": 105,
+      "n_skipped": 0,
+      "dpp_among_named": 0.4305348461684238,
+      "dpp_raw": 0.3639809523809524,
+      "kmt_among_named": 0.47992527970678117,
+      "other_among_named": 0.10109340626992985,
+      "dpp_among_named_std": 0.026421226763731886,
+      "election_year": 2012,
+      "window_days": 60,
+      "election_date": "2012-01-14"
+    },
+    {
+      "n_polls_in_window": 26,
+      "n_polls_used": 26,
+      "n_skipped": 0,
+      "dpp_among_named": 0.5719956431504989,
+      "dpp_raw": 0.4319153846153846,
+      "kmt_among_named": 0.2551926384514181,
+      "other_among_named": 0.17281171839808301,
+      "dpp_among_named_std": 0.040011110263461706,
+      "election_year": 2016,
+      "window_days": 15,
+      "election_date": "2016-01-16"
+    },
+    {
+      "n_polls_in_window": 43,
+      "n_polls_used": 43,
+      "n_skipped": 0,
+      "dpp_among_named": 0.5646734139428847,
+      "dpp_raw": 0.42805348837209306,
+      "kmt_among_named": 0.27550855674602553,
+      "other_among_named": 0.1598180293110897,
+      "dpp_among_named_std": 0.0728534975563008,
+      "election_year": 2016,
+      "window_days": 30,
+      "election_date": "2016-01-16"
+    },
+    {
+      "n_polls_in_window": 69,
+      "n_polls_used": 69,
+      "n_skipped": 0,
+      "dpp_among_named": 0.5742111176007629,
+      "dpp_raw": 0.4353072463768117,
+      "kmt_among_named": 0.27882228537664877,
+      "other_among_named": 0.14696659702258835,
+      "dpp_among_named_std": 0.06363491770876699,
+      "election_year": 2016,
+      "window_days": 60,
+      "election_date": "2016-01-16"
+    },
+    {
+      "n_polls_in_window": 14,
+      "n_polls_used": 14,
+      "n_skipped": 0,
+      "dpp_among_named": 0.6424444951201875,
+      "dpp_raw": 0.49824999999999997,
+      "kmt_among_named": 0.25896313621834316,
+      "other_among_named": 0.0985923686614695,
+      "dpp_among_named_std": 0.04539598332212488,
+      "election_year": 2020,
+      "window_days": 15,
+      "election_date": "2020-01-11"
+    },
+    {
+      "n_polls_in_window": 20,
+      "n_polls_used": 20,
+      "n_skipped": 0,
+      "dpp_among_named": 0.639440818606255,
+      "dpp_raw": 0.500675,
+      "kmt_among_named": 0.2620811946125693,
+      "other_among_named": 0.09847798678117566,
+      "dpp_among_named_std": 0.04204142257871351,
+      "election_year": 2020,
+      "window_days": 30,
+      "election_date": "2020-01-11"
+    },
+    {
+      "n_polls_in_window": 55,
+      "n_polls_used": 55,
+      "n_skipped": 0,
+      "dpp_among_named": 0.6033292720659277,
+      "dpp_raw": 0.4872981818181817,
+      "kmt_among_named": 0.3097624584850741,
+      "other_among_named": 0.09559909639389805,
+      "dpp_among_named_std": 0.056783253419965665,
+      "election_year": 2020,
+      "window_days": 60,
+      "election_date": "2020-01-11"
+    },
+    {
+      "n_polls_in_window": 19,
+      "n_polls_used": 19,
+      "n_skipped": 0,
+      "dpp_among_named": 0.3944827805378036,
+      "dpp_raw": 0.3468368421052632,
+      "kmt_among_named": 0.33947131336669795,
+      "other_among_named": 0.26604590609549844,
+      "dpp_among_named_std": 0.01885125582121455,
+      "election_year": 2024,
+      "window_days": 15,
+      "election_date": "2024-01-13"
+    },
+    {
+      "n_polls_in_window": 25,
+      "n_polls_used": 25,
+      "n_skipped": 0,
+      "dpp_among_named": 0.39533070537672704,
+      "dpp_raw": 0.34563600000000005,
+      "kmt_among_named": 0.3425861186801971,
+      "other_among_named": 0.2620831759430757,
+      "dpp_among_named_std": 0.017862136297099932,
+      "election_year": 2024,
+      "window_days": 30,
+      "election_date": "2024-01-13"
+    },
+    {
+      "n_polls_in_window": 53,
+      "n_polls_used": 34,
+      "n_skipped": 19,
+      "dpp_among_named": 0.3931433500734516,
+      "dpp_raw": 0.3437970588235294,
+      "kmt_among_named": 0.3398481418297384,
+      "other_among_named": 0.26700850809681015,
+      "dpp_among_named_std": 0.020855195532036012,
+      "election_year": 2024,
+      "window_days": 60,
+      "election_date": "2024-01-13"
+    }
+  ]
+}

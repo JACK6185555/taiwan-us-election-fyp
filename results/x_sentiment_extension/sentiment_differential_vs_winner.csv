@@ -1,5 +1,7 @@
 country,election_year,metric,diff,dpp_mean,kmt_mean,dpp_n,kmt_n,dem_mean,gop_mean,dem_n,gop_n,person_dpp_mean,person_kmt_mean,national_winner_side,national_winner,dpp_vote_share,kmt_vote_share,dem_two_party_actual,diff_sign_matches_winner,note
-TW,2020,mean_sent_DPP_minus_KMT_volume_weighted,0.0109,-0.468,-0.4789,36,23,,,,,-0.4867,,DPP,蔡英文,0.571307,0.386137,,True,Pilot sample (≤2 pages/entity); X TW user base skewed; not causal
-TW,2024,mean_sent_DPP_minus_KMT_volume_weighted,-0.0257,-0.536,-0.5103,84,76,,,,,-0.4031,-0.2712,DPP,賴清德,0.400503,0.3349,,False,Pilot sample (≤2 pages/entity); X TW user base skewed; not causal
-US,2020,mean_sent_DEM_minus_GOP_volume_weighted,0.1211,,,,,0.0762,-0.0448,38,43,,,DEM,Biden,,,0.522578,True,Pilot sample; English VADER; X platform skew; not causal
-US,2024,mean_sent_DEM_minus_GOP_volume_weighted,-0.0747,,,,,0.0868,0.1616,71,73,,,GOP,Trump,,,0.492378,True,Pilot sample; English VADER; X platform skew; not causal
+TW,2020,mean_sent_DPP_minus_KMT_volume_weighted,0.0109,-0.468,-0.4789,36,23,,,,,,,DPP,蔡英文,0.571307,0.386137,,True,OFFICIAL 3/4 HEADLINE. Pilot sample only (506 posts). Do not overwrite with expanded or 30-day figures.
+TW,2024,mean_sent_DPP_minus_KMT_volume_weighted,-0.0257,-0.536,-0.5103,84,76,,,,,,,DPP,賴清德,0.400503,0.3349,,False,OFFICIAL 3/4 HEADLINE. Pilot sample only (506 posts). Do not overwrite with expanded or 30-day figures.
+US,2020,mean_sent_DEM_minus_GOP_volume_weighted,0.1211,,,,,0.0762,-0.0448,38,43,,,DEM,Biden,,,0.522578,True,OFFICIAL 3/4 HEADLINE. Pilot sample only (506 posts). Do not overwrite with expanded or 30-day figures.
+US,2024,mean_sent_DEM_minus_GOP_volume_weighted,-0.0747,,,,,0.0868,0.1616,71,73,,,GOP,Trump,,,0.492378,True,OFFICIAL 3/4 HEADLINE. Pilot sample only (506 posts). Do not overwrite with expanded or 30-day figures.
+TW,2016,mean_sent_DPP_minus_KMT_volume_weighted,-0.0276,-0.5538,-0.5262,34,29,,,,,,,DPP,蔡英文,0.561234,0.310409,,False,"2016 expansion only (168 posts; analogous queries, not a replica). Separately labeled; does not replace 3/4."
+US,2016,mean_sent_DEM_minus_GOP_volume_weighted,-0.0062,,,,,0.0853,0.0915,46,40,,,GOP,Trump,,,0.511043,True,"2016 expansion only (168 posts; analogous queries, not a replica). Separately labeled; tiny match; does not replace 3/4."

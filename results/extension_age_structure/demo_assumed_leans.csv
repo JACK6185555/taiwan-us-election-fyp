@@ -1,0 +1,9 @@
+scenario_id,label_zh,age_band_key,age_band,assumed_lean_dpp_or_dem,is_hypothetical,note_zh
+common_impression,常見印象（假想）,young,young (TW 20_29 / US 18_29 or 20_29),0.6,True,純假想數字，用嚟示範組成效應；唔係民調、唔係本專案估計、亦唔係由殘差校準出嚟。
+common_impression,常見印象（假想）,30_44,30_44,0.5,True,純假想數字，用嚟示範組成效應；唔係民調、唔係本專案估計、亦唔係由殘差校準出嚟。
+common_impression,常見印象（假想）,45_64,45_64,0.4,True,純假想數字，用嚟示範組成效應；唔係民調、唔係本專案估計、亦唔係由殘差校準出嚟。
+common_impression,常見印象（假想）,65plus,65plus,0.3,True,純假想數字，用嚟示範組成效應；唔係民調、唔係本專案估計、亦唔係由殘差校準出嚟。
+mild_gradient,較溫和梯度（假想）,young,young (TW 20_29 / US 18_29 or 20_29),0.52,True,同一方向嘅較細差距，同樣係假想，唔係估計。
+mild_gradient,較溫和梯度（假想）,30_44,30_44,0.48,True,同一方向嘅較細差距，同樣係假想，唔係估計。
+mild_gradient,較溫和梯度（假想）,45_64,45_64,0.44,True,同一方向嘅較細差距，同樣係假想，唔係估計。
+mild_gradient,較溫和梯度（假想）,65plus,65plus,0.4,True,同一方向嘅較細差距，同樣係假想，唔係估計。

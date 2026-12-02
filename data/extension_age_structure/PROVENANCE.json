@@ -1,0 +1,109 @@
+{
+  "built_at": "2026-11-29 Asia/Hong_Kong (UTC+8)",
+  "download_date": "2026-11-29 Asia/Hong_Kong (UTC+8)",
+  "family_a_modified": false,
+  "core_specification_modified": false,
+  "purpose": "Extension: county × election-year age structure (demographic composition)",
+  "ecological_fallacy": "County-level association (older share high, party share high) is a regional correlation only; it is not evidence that people of that age voted for that party. No TEDS/ANES microdata is used.",
+  "taiwan": {
+    "source": "內政部統計處 人口數單一年齡組─按性別、區域別分 (funid=c0110203)",
+    "data_gov_tw": "https://data.gov.tw/dataset/14226",
+    "api_pattern": "https://statis.moi.gov.tw/micst/webMain.aspx?sys=220&kind=21&type=1&funid=c0110203&cycle=41&outmode=12&utf=1&compmode=0&outkind=3&fldspc=0,103,&codspc0=0,2,3,2,6,1,9,1,12,1,15,16,&codlst1=111&ym={roc}{mm}&ymt={roc}{mm}",
+    "grain": "縣市 × 單齡；只用性別總計，加總成年齡帶",
+    "geography": "內政部 STATIS 以現行 22 縣市名稱回溯提供（含合併後嘅新北市／臺中市／臺南市／高雄市／桃園市）。唔係由本專案自行把舊縣市加總。",
+    "voting_age": 20,
+    "voting_age_reason": "2000–2024 總統選舉法定投票年齡均為 20 歲；2022 年降至 18 歲嘅修憲案未通過。",
+    "alignment": {
+      "2000": {
+        "file": "moi_c0110203_8800_ann.csv",
+        "pop_date": "1999-12-31",
+        "roc": "88年年底",
+        "rule": "2000-03-18 總統選舉。89年2月單齡月檔（moi_c0110203_8902.csv）欄位全部為「-」，無法使用；改用最接近且早於選日、有完整單齡人數嘅 88 年年底（1999-12-31）年資料（cycle=4, ym=8800）。"
+      },
+      "2004": {
+        "file": "moi_c0110203_9302.csv",
+        "pop_date": "2004-02-29",
+        "roc": "93年2月",
+        "rule": "2004-03-20 總統選舉；用 93年2月底"
+      },
+      "2008": {
+        "file": "moi_c0110203_9702.csv",
+        "pop_date": "2008-02-29",
+        "roc": "97年2月",
+        "rule": "2008-03-22 總統選舉；用 97年2月底"
+      },
+      "2012": {
+        "file": "moi_c0110203_10012.csv",
+        "pop_date": "2011-12-31",
+        "roc": "100年12月",
+        "rule": "2012-01-14 總統選舉；用上一曆年年底（100年12月底）"
+      },
+      "2016": {
+        "file": "moi_c0110203_10412.csv",
+        "pop_date": "2015-12-31",
+        "roc": "104年12月",
+        "rule": "2016-01-16 總統選舉；用上一曆年年底（104年12月底）"
+      },
+      "2020": {
+        "file": "moi_c0110203_10812.csv",
+        "pop_date": "2019-12-31",
+        "roc": "108年12月",
+        "rule": "2020-01-11 總統選舉；用上一曆年年底（108年12月底）"
+      },
+      "2024": {
+        "file": "moi_c0110203_11212.csv",
+        "pop_date": "2023-12-31",
+        "roc": "112年12月",
+        "rule": "2024-01-13 總統選舉；用上一曆年年底（112年12月底）"
+      }
+    },
+    "age_bands_primary": "20_29 / 30_44 / 45_64 / 65plus, shares among population aged 20+",
+    "years": [
+      2000,
+      2004,
+      2008,
+      2012,
+      2016,
+      2020,
+      2024
+    ],
+    "n_rows": 154,
+    "n_counties_per_year": 22
+  },
+  "united_states": {
+    "source": "U.S. Census Bureau Population Estimates Program (PEP)",
+    "files": {
+      "pep_2000_2010": "https://www2.census.gov/programs-surveys/popest/datasets/2000-2010/intercensal/county/co-est00int-agesex-5yr.csv",
+      "pep_2010_2020_int": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/county/asrh/cc-est2020int-agesex-all.csv",
+      "pep_2020_2024": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/counties/asrh/cc-est2024-agesex-all.csv",
+      "layout_2010_2020_int": "https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2010-2020/intercensal/county/CC-EST2020INT-AGESEX.pdf",
+      "layout_2020_2024": "https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2020-2024/CC-EST2024-AGESEX.pdf",
+      "dataset_2000_2010": "https://www.census.gov/data/datasets/time-series/demo/popest/intercensal-2000-2010-counties.html",
+      "tw_data_gov": "https://data.gov.tw/dataset/14226",
+      "tw_micst_base": "https://statis.moi.gov.tw/micst/webMain.aspx?sys=220&kind=21&type=1&funid=c0110203&cycle=41&outmode=12&utf=1&compmode=0&outkind=3&fldspc=0,103,&codspc0=0,2,3,2,6,1,9,1,12,1,15,16,&codlst1=111"
+    },
+    "alignment": "Presidential elections in November; use July 1 PEP of the election year (precedes November).",
+    "voting_age": 18,
+    "years": {
+      "2008": "CO-EST00INT-AGESEX-5YR POPESTIMATE2008 (July 1 2008). 18_29 GAP because 15–19 is a single bin.",
+      "2012": "CC-EST2020INT-AGESEX YEAR=4 → 7/1/2012",
+      "2016": "CC-EST2020INT-AGESEX YEAR=8 → 7/1/2016",
+      "2020": "CC-EST2020INT-AGESEX YEAR=12 → 4/1/2020 Census (old county FIPS, including CT); not Vintage 2024 July 1, which uses 2024 CT planning-region FIPS",
+      "2024": "CC-EST2024-AGESEX YEAR=6 → 7/1/2024"
+    },
+    "age_bands": "Comparable with TW: 20_29 / 30_44 / 45_64 / 65plus among 20+. US-only: 18_29 / 30_44 / 45_64 / 65plus among 18+ for 2012–2024. Do not treat 18_29 and 20_29 as the same bin.",
+    "n_rows_pep": 15716,
+    "vote_panel_years": [
+      2008,
+      2012,
+      2016,
+      2020,
+      2024
+    ]
+  },
+  "outputs": [
+    "data/extension_age_structure/",
+    "results/extension_age_structure/",
+    "docs/人口結構延伸說明.md"
+  ]
+}

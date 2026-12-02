@@ -1,0 +1,311 @@
+{
+  "n_headlines_total": 7955,
+  "by_window": {
+    "TW2024": {
+      "n_headlines": 5537,
+      "n_outlets": 6,
+      "outlets": [
+        "ETtoday",
+        "Taipei Times",
+        "Yahoo奇摩新聞",
+        "中央社 Focus Taiwan（英文）",
+        "公視新聞",
+        "自由時報"
+      ],
+      "date_min": "2023-12-01",
+      "date_max": "2024-01-12",
+      "candidate_buckets": {
+        "none": 3836,
+        "single": 1293,
+        "co_mention": 408
+      },
+      "party_buckets": {
+        "none": 2827,
+        "single": 1572,
+        "co_mention": 1138
+      },
+      "n_candidate_single": {
+        "賴清德": 548,
+        "侯友宜": 407,
+        "柯文哲": 338
+      },
+      "n_party_single": {
+        "民進黨": 775,
+        "國民黨": 540,
+        "民眾黨": 257
+      },
+      "n_candidate_co": 408,
+      "n_party_co": 1138
+    },
+    "US2024": {
+      "n_headlines": 2418,
+      "n_outlets": 9,
+      "outlets": [
+        "ABC News",
+        "BBC News (US & Canada)",
+        "CBS News",
+        "Fox News",
+        "NPR Politics",
+        "New York Times",
+        "Politico",
+        "The Hill",
+        "Washington Post"
+      ],
+      "date_min": "2024-10-01",
+      "date_max": "2024-11-05",
+      "candidate_buckets": {
+        "none": 1320,
+        "single": 729,
+        "co_mention": 369
+      },
+      "party_buckets": {
+        "none": 2006,
+        "single": 364,
+        "co_mention": 48
+      },
+      "n_candidate_single": {
+        "Donald Trump": 487,
+        "Kamala Harris": 242
+      },
+      "n_party_single": {
+        "Republican Party": 265,
+        "Democratic Party": 99
+      },
+      "n_candidate_co": 369,
+      "n_party_co": 48
+    }
+  },
+  "by_outlet": [
+    {
+      "window_id": "TW2024",
+      "outlet": "ETtoday",
+      "n": 1592
+    },
+    {
+      "window_id": "TW2024",
+      "outlet": "Taipei Times",
+      "n": 294
+    },
+    {
+      "window_id": "TW2024",
+      "outlet": "Yahoo奇摩新聞",
+      "n": 30
+    },
+    {
+      "window_id": "TW2024",
+      "outlet": "中央社 Focus Taiwan（英文）",
+      "n": 82
+    },
+    {
+      "window_id": "TW2024",
+      "outlet": "公視新聞",
+      "n": 75
+    },
+    {
+      "window_id": "TW2024",
+      "outlet": "自由時報",
+      "n": 3464
+    },
+    {
+      "window_id": "US2024",
+      "outlet": "ABC News",
+      "n": 192
+    },
+    {
+      "window_id": "US2024",
+      "outlet": "BBC News (US & Canada)",
+      "n": 162
+    },
+    {
+      "window_id": "US2024",
+      "outlet": "CBS News",
+      "n": 628
+    },
+    {
+      "window_id": "US2024",
+      "outlet": "Fox News",
+      "n": 284
+    },
+    {
+      "window_id": "US2024",
+      "outlet": "NPR Politics",
+      "n": 320
+    },
+    {
+      "window_id": "US2024",
+      "outlet": "New York Times",
+      "n": 247
+    },
+    {
+      "window_id": "US2024",
+      "outlet": "Politico",
+      "n": 14
+    },
+    {
+      "window_id": "US2024",
+      "outlet": "The Hill",
+      "n": 365
+    },
+    {
+      "window_id": "US2024",
+      "outlet": "Washington Post",
+      "n": 206
+    }
+  ],
+  "entity_stats": [
+    {
+      "window_id": "TW2024",
+      "country": "TW",
+      "axis": "candidate",
+      "entity": "賴清德",
+      "bucket": "single",
+      "n_headlines": 548,
+      "n_unique_terms": 6282,
+      "source_outlets": "自由時報、ETtoday、公視新聞、中央社 Focus Taiwan（英文）、Yahoo奇摩新聞",
+      "window_label": "2023-12-01～2024-01-12（台灣時間，選前）"
+    },
+    {
+      "window_id": "TW2024",
+      "country": "TW",
+      "axis": "candidate",
+      "entity": "侯友宜",
+      "bucket": "single",
+      "n_headlines": 407,
+      "n_unique_terms": 5468,
+      "source_outlets": "自由時報、ETtoday、公視新聞、Yahoo奇摩新聞",
+      "window_label": "2023-12-01～2024-01-12（台灣時間，選前）"
+    },
+    {
+      "window_id": "TW2024",
+      "country": "TW",
+      "axis": "candidate",
+      "entity": "柯文哲",
+      "bucket": "single",
+      "n_headlines": 338,
+      "n_unique_terms": 4447,
+      "source_outlets": "自由時報、ETtoday、Taipei Times、Yahoo奇摩新聞",
+      "window_label": "2023-12-01～2024-01-12（台灣時間，選前）"
+    },
+    {
+      "window_id": "TW2024",
+      "country": "TW",
+      "axis": "candidate",
+      "entity": "CO_MENTION",
+      "bucket": "co_mention",
+      "n_headlines": 408,
+      "n_unique_terms": 4999,
+      "source_outlets": "自由時報、ETtoday、公視新聞、Yahoo奇摩新聞",
+      "window_label": "2023-12-01～2024-01-12（台灣時間，選前）"
+    },
+    {
+      "window_id": "TW2024",
+      "country": "TW",
+      "axis": "party",
+      "entity": "民進黨",
+      "bucket": "single",
+      "n_headlines": 775,
+      "n_unique_terms": 8313,
+      "source_outlets": "自由時報、ETtoday、Taipei Times、中央社 Focus Taiwan（英文）、Yahoo奇摩新聞",
+      "window_label": "2023-12-01～2024-01-12（台灣時間，選前）"
+    },
+    {
+      "window_id": "TW2024",
+      "country": "TW",
+      "axis": "party",
+      "entity": "國民黨",
+      "bucket": "single",
+      "n_headlines": 540,
+      "n_unique_terms": 6978,
+      "source_outlets": "自由時報、ETtoday、中央社 Focus Taiwan（英文）、Yahoo奇摩新聞",
+      "window_label": "2023-12-01～2024-01-12（台灣時間，選前）"
+    },
+    {
+      "window_id": "TW2024",
+      "country": "TW",
+      "axis": "party",
+      "entity": "民眾黨",
+      "bucket": "single",
+      "n_headlines": 257,
+      "n_unique_terms": 3862,
+      "source_outlets": "自由時報、ETtoday、中央社 Focus Taiwan（英文）、Yahoo奇摩新聞",
+      "window_label": "2023-12-01～2024-01-12（台灣時間，選前）"
+    },
+    {
+      "window_id": "TW2024",
+      "country": "TW",
+      "axis": "party",
+      "entity": "CO_MENTION",
+      "bucket": "co_mention",
+      "n_headlines": 1138,
+      "n_unique_terms": 10652,
+      "source_outlets": "自由時報、ETtoday、公視新聞、Taipei Times、Yahoo奇摩新聞",
+      "window_label": "2023-12-01～2024-01-12（台灣時間，選前）"
+    },
+    {
+      "window_id": "US2024",
+      "country": "US",
+      "axis": "candidate",
+      "entity": "Kamala Harris",
+      "bucket": "single",
+      "n_headlines": 242,
+      "n_unique_terms": 2002,
+      "source_outlets": "CBS News、NPR Politics、The Hill、Washington Post、New York Times、BBC News (US & Canada)、ABC News、Fox News、Politico",
+      "window_label": "2024-10-01～2024-11-05（美國東部時間）"
+    },
+    {
+      "window_id": "US2024",
+      "country": "US",
+      "axis": "candidate",
+      "entity": "Donald Trump",
+      "bucket": "single",
+      "n_headlines": 487,
+      "n_unique_terms": 3348,
+      "source_outlets": "CBS News、NPR Politics、The Hill、Washington Post、New York Times、BBC News (US & Canada)、ABC News、Fox News、Politico",
+      "window_label": "2024-10-01～2024-11-05（美國東部時間）"
+    },
+    {
+      "window_id": "US2024",
+      "country": "US",
+      "axis": "candidate",
+      "entity": "CO_MENTION",
+      "bucket": "co_mention",
+      "n_headlines": 369,
+      "n_unique_terms": 2393,
+      "source_outlets": "CBS News、NPR Politics、The Hill、Washington Post、New York Times、BBC News (US & Canada)、ABC News、Fox News",
+      "window_label": "2024-10-01～2024-11-05（美國東部時間）"
+    },
+    {
+      "window_id": "US2024",
+      "country": "US",
+      "axis": "party",
+      "entity": "Democratic Party",
+      "bucket": "single",
+      "n_headlines": 99,
+      "n_unique_terms": 1127,
+      "source_outlets": "CBS News、NPR Politics、The Hill、Washington Post、New York Times、BBC News (US & Canada)、ABC News、Fox News",
+      "window_label": "2024-10-01～2024-11-05（美國東部時間）"
+    },
+    {
+      "window_id": "US2024",
+      "country": "US",
+      "axis": "party",
+      "entity": "Republican Party",
+      "bucket": "single",
+      "n_headlines": 265,
+      "n_unique_terms": 2214,
+      "source_outlets": "CBS News、NPR Politics、The Hill、Washington Post、New York Times、BBC News (US & Canada)、ABC News、Fox News、Politico",
+      "window_label": "2024-10-01～2024-11-05（美國東部時間）"
+    },
+    {
+      "window_id": "US2024",
+      "country": "US",
+      "axis": "party",
+      "entity": "CO_MENTION",
+      "bucket": "co_mention",
+      "n_headlines": 48,
+      "n_unique_terms": 592,
+      "source_outlets": "CBS News、NPR Politics、The Hill、Washington Post、New York Times、BBC News (US & Canada)、ABC News、Fox News、Politico",
+      "window_label": "2024-10-01～2024-11-05（美國東部時間）"
+    }
+  ]
+}

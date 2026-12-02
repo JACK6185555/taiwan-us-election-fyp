@@ -1,0 +1,216 @@
+{
+  "cdx": [
+    {
+      "feed": "https://news.ltn.com.tw/rss/politics.xml",
+      "outlet": "自由時報",
+      "window": "TW2024",
+      "n_snapshots": 48
+    },
+    {
+      "feed": "https://news.ltn.com.tw/rss/all.xml",
+      "outlet": "自由時報",
+      "window": "TW2024",
+      "n_snapshots": 53
+    },
+    {
+      "feed": "https://feeds.feedburner.com/ettoday/news",
+      "outlet": "ETtoday",
+      "window": "TW2024",
+      "n_snapshots": 32
+    },
+    {
+      "feed": "https://news.pts.org.tw/xml/newsfeed.xml",
+      "outlet": "公視新聞",
+      "window": "TW2024",
+      "n_snapshots": 3
+    },
+    {
+      "feed": "https://www.taipeitimes.com/xml/index.rss",
+      "outlet": "Taipei Times",
+      "window": "TW2024",
+      "n_snapshots": 6
+    },
+    {
+      "feed": "https://feeds.feedburner.com/rsscna/engnews",
+      "outlet": "中央社 Focus Taiwan（英文）",
+      "window": "TW2024",
+      "n_snapshots": 2
+    },
+    {
+      "feed": "https://www.storm.mg/feeds",
+      "outlet": "風傳媒",
+      "window": "TW2024",
+      "n_snapshots": 1
+    },
+    {
+      "feed": "https://www.newtalk.tw/rss",
+      "outlet": "新頭殼",
+      "window": "TW2024",
+      "n_snapshots": 1
+    },
+    {
+      "feed": "https://tw.news.yahoo.com/rss/politics",
+      "outlet": "Yahoo奇摩新聞",
+      "window": "TW2024",
+      "n_snapshots": 1
+    },
+    {
+      "feed": "https://www.cbsnews.com/latest/rss/politics",
+      "outlet": "CBS News",
+      "window": "US2024",
+      "n_snapshots": 185
+    },
+    {
+      "feed": "https://feeds.npr.org/1014/rss.xml",
+      "outlet": "NPR Politics",
+      "window": "US2024",
+      "n_snapshots": 132
+    },
+    {
+      "feed": "https://thehill.com/news/feed/",
+      "outlet": "The Hill",
+      "window": "US2024",
+      "n_snapshots": 78
+    },
+    {
+      "feed": "http://feeds.washingtonpost.com/rss/politics",
+      "outlet": "Washington Post",
+      "window": "US2024",
+      "n_snapshots": 73
+    },
+    {
+      "feed": "https://rss.nytimes.com/services/xml/rss/nyt/Politics.xml",
+      "outlet": "New York Times",
+      "window": "US2024",
+      "n_snapshots": 26
+    },
+    {
+      "feed": "https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml",
+      "outlet": "BBC News (US & Canada)",
+      "window": "US2024",
+      "n_snapshots": 21
+    },
+    {
+      "feed": "https://abcnews.go.com/abcnews/politicsheadlines",
+      "outlet": "ABC News",
+      "window": "US2024",
+      "n_snapshots": 8
+    },
+    {
+      "feed": "https://moxie.foxnews.com/google-publisher/politics.xml",
+      "outlet": "Fox News",
+      "window": "US2024",
+      "n_snapshots": 24,
+      "supplemental": true,
+      "downloads_ok": 24,
+      "skipped_existing": 0,
+      "failed": 0,
+      "new_headlines": 284
+    },
+    {
+      "feed": "https://rss.politico.com/politics-news.xml",
+      "outlet": "Politico",
+      "window": "US2024",
+      "n_snapshots": 1,
+      "supplemental": true,
+      "downloads_ok": 1,
+      "skipped_existing": 0,
+      "failed": 0,
+      "new_headlines": 14
+    }
+  ],
+  "downloads": {
+    "ok": 668,
+    "skipped_existing": 0,
+    "failed": 2
+  },
+  "probe_only": [
+    {
+      "window": "TW2024",
+      "url": "https://feeds.feedburner.com/rsscna/politics",
+      "label": "中央社政治 RSS",
+      "n_snapshots": 0
+    },
+    {
+      "window": "TW2024",
+      "url": "https://feeds.feedburner.com/rsscna/mainland",
+      "label": "中央社兩岸 RSS",
+      "n_snapshots": 0
+    },
+    {
+      "window": "TW2024",
+      "url": "https://www.cna.com.tw/rss/aipl.xml",
+      "label": "中央社舊 aipl.xml",
+      "n_snapshots": 0
+    },
+    {
+      "window": "TW2024",
+      "url": "https://udn.com/rssfeed/news/2/6638",
+      "label": "聯合新聞網政治 RSS",
+      "n_snapshots": 0
+    },
+    {
+      "window": "TW2024",
+      "url": "https://www.chinatimes.com/rss/politic.xml",
+      "label": "中國時報政治 RSS",
+      "n_snapshots": 0
+    },
+    {
+      "window": "TW2024",
+      "url": "https://focustaiwan.tw/rss",
+      "label": "Focus Taiwan /rss",
+      "n_snapshots": 0
+    },
+    {
+      "window": "US2024",
+      "url": "http://feeds.foxnews.com/foxnews/politics",
+      "label": "Fox News politics RSS",
+      "n_snapshots": 0
+    },
+    {
+      "window": "US2024",
+      "url": "https://moxie.foxnews.com/google-publisher/politics.xml",
+      "label": "Fox News moxie politics",
+      "n_snapshots": 24
+    },
+    {
+      "window": "US2024",
+      "url": "https://apnews.com/index.rss",
+      "label": "AP News index RSS",
+      "n_snapshots": 0
+    },
+    {
+      "window": "US2024",
+      "url": "https://rss.politico.com/politics-news.xml",
+      "label": "Politico politics RSS",
+      "n_snapshots": 1
+    }
+  ],
+  "supplemental_after_probe": {
+    "reason": "Probe-only pass at end of main collect found Wayback snapshots for Fox News moxie politics (24) and Politico (1). Downloaded with the same CDX + id_ RSS method and FETCH_SLEEP, to reduce the US outlet-mix gap. Not a second full collect.",
+    "feeds": [
+      {
+        "feed": "https://moxie.foxnews.com/google-publisher/politics.xml",
+        "outlet": "Fox News",
+        "window": "US2024",
+        "n_snapshots": 24,
+        "supplemental": true,
+        "downloads_ok": 24,
+        "skipped_existing": 0,
+        "failed": 0,
+        "new_headlines": 284
+      },
+      {
+        "feed": "https://rss.politico.com/politics-news.xml",
+        "outlet": "Politico",
+        "window": "US2024",
+        "n_snapshots": 1,
+        "supplemental": true,
+        "downloads_ok": 1,
+        "skipped_existing": 0,
+        "failed": 0,
+        "new_headlines": 14
+      }
+    ]
+  }
+}

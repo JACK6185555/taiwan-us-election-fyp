@@ -1,0 +1,10 @@
+country,spec,model,mean_mae,n_folds,mean_n_test,label
+TW,va20_bands_20_29_30_44_65plus,Prev,0.07926481570800571,4,22.0,EXTENSION_ONLY — not Core locked MAE (TW Prev 0.0793 / US Prev 0.0345)
+TW,va20_bands_20_29_30_44_65plus,Ridge_prev_age,0.12258836177656299,4,22.0,EXTENSION_ONLY — not Core locked MAE (TW Prev 0.0793 / US Prev 0.0345)
+TW,va20_bands_20_29_30_44_65plus,Ridge_age,0.1385547843795155,4,22.0,EXTENSION_ONLY — not Core locked MAE (TW Prev 0.0793 / US Prev 0.0345)
+US,va18_bands_18_29_30_44_65plus,Prev,0.0344840787865907,4,3111.25,EXTENSION_ONLY — not Core locked MAE (TW Prev 0.0793 / US Prev 0.0345)
+US,va18_bands_18_29_30_44_65plus,Ridge_prev_age,0.04009231784683753,3,3108.6666666666665,EXTENSION_ONLY — not Core locked MAE (TW Prev 0.0793 / US Prev 0.0345)
+US,va18_bands_18_29_30_44_65plus,Ridge_age,0.12338227237848183,3,3108.6666666666665,EXTENSION_ONLY — not Core locked MAE (TW Prev 0.0793 / US Prev 0.0345)
+US,va20_bands_20_29_30_44_65plus,Prev,0.0344840787865907,4,3111.25,EXTENSION_ONLY — not Core locked MAE (TW Prev 0.0793 / US Prev 0.0345)
+US,va20_bands_20_29_30_44_65plus,Ridge_prev_age,0.046025779877835585,4,3109.25,EXTENSION_ONLY — not Core locked MAE (TW Prev 0.0793 / US Prev 0.0345)
+US,va20_bands_20_29_30_44_65plus,Ridge_age,0.12336337526685512,4,3109.25,EXTENSION_ONLY — not Core locked MAE (TW Prev 0.0793 / US Prev 0.0345)

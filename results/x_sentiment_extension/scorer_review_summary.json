@@ -1,0 +1,36 @@
+{
+  "n": 102,
+  "coder": "助手覆核（非學生金標、非新的情緒分類體系）",
+  "scale": "human in {-1,0,1}; auto is original SnowNLP/VADER in [-1,1]; sign threshold auto ±0.05",
+  "pearson_r": 0.0899,
+  "sign_agreement": 0.402,
+  "sign_agreement_n": "41/102",
+  "sign_agreement_TW": 0.32,
+  "sign_agreement_US": 0.4808,
+  "sign_agreement_GOTV": 0.4783,
+  "n_TW": 50,
+  "n_US": 52,
+  "n_GOTV": 46,
+  "error_types": {
+    "中性新聞或陳述被打成負": 13,
+    "催票／打氣被打成強負": 7,
+    "中性新聞或陳述被打成正": 15,
+    "負向攻擊或事件被打成正": 6,
+    "正向催票／希望被打成中性": 9,
+    "諷刺／反話被打成正分": 5,
+    "負向立場被打成中性": 3,
+    "正向立場被打成負": 3
+  },
+  "confusion_auto_to_human": {
+    "neg->neg": 18,
+    "neg->neu": 13,
+    "neu->neu": 10,
+    "pos->pos": 13,
+    "neg->pos": 10,
+    "pos->neu": 15,
+    "pos->neg": 11,
+    "neu->pos": 9,
+    "neu->neg": 3
+  },
+  "note": "Official scorer remains the main series. This is a second-pass check only."
+}

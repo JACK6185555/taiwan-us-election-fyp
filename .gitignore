@@ -18,3 +18,11 @@ raw/
 .ipynb_checkpoints/
 .fonts/
 .canvas_draft.tsx
+
+# local venv for news wordcloud extension
+.venv-news-wc/
+
+# bulky / regenerable news-wordcloud artifacts (keep headlines.csv + provenance)
+data/extension_news_wordcloud/rss_snapshots/
+data/extension_news_wordcloud/jieba_dict.txt.big
+data/extension_news_wordcloud/headlines_raw.csv

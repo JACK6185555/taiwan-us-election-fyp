@@ -1,0 +1,2 @@
+country,year,n_counties,composition_mae,prev_mae_same_sample,composition_pred_min,composition_pred_max,actual_min,actual_max,corr_composition_actual,corr_prev_actual,source,not_synthetic,taiwan_exit_crosstab,education_same_source_numeric_table,family
+US,2024,3104,0.209339,0.018684,0.486175,0.536286,0.035273,0.933147,0.305989,0.994976,CBS News / NEP exit polls via Roper Center (13 Dec 2024); two-party lean = Harris/(Harris+Trump),True,GAP,GAP_this_session,Extension (not Core); separate from earlier hypothetical composition demo

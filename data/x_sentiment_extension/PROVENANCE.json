@@ -7,9 +7,25 @@
     "zh": "SnowNLP (0..1→[-1,1]) + small political pos/neg lexicon nudge",
     "en": "vaderSentiment compound [-1,1]"
   },
-  "limits": "max 25/page; pilot 1–2 pages/entity; platform skew; spam residual; not population-representative",
+  "limits": "max 25/page; 2020/2024 pilot 1–2 pages/entity; 2016 expansion TW 2 pages / US 1 page; platform skew; spam residual; not population-representative",
   "not_family_a": true,
   "raw_dir": "data/x_sentiment_extension/raw",
   "date_built": "2026-10-30",
-  "timezone_note": "Windows are UTC as in search_posts_all start_time/end_time"
+  "date_expanded": "2026-11-29",
+  "date_more_pages": "2026-11-30",
+  "no_web_crawler": true,
+  "source_note": "Official public X search (search_posts_all) only; not an HTML crawler; no login or API keys.",
+  "pilot_archive": "data/x_sentiment_extension/archive_pilot_2026-10-30 and results/x_sentiment_extension/archive_pilot_2026-10-30",
+  "archive_with_2016": "data/x_sentiment_extension/archive_with_2016_2026-11-29",
+  "queries_2016": "data/x_sentiment_extension/queries_2016_expansion.json",
+  "queries_more_pages_2020_2024": "data/x_sentiment_extension/queries_more_pages_2020_2024.json",
+  "timezone_note": "Windows are UTC as in search_posts_all start_time/end_time",
+  "date_weekly_bins": "2026-11-30",
+  "queries_weekly_bins": "data/x_sentiment_extension/queries_weekly_bins.json",
+  "report_improvements": "docs/情緒分析改善說明.md",
+  "x_api_calls_expansion_weekly_bins_successful": 88,
+  "x_api_calls_expansion_weekly_bins_rate_limited_then_retried": 1,
+  "n_posts_scored_long": 3620,
+  "n_posts_expansion_weekly_bins": 1687,
+  "weekly_bin_note": "One official-search page per empty (entity, week) slot in the local 30-day window; recency still piles at the end of each week. No empty-week gaps after collection; one truncated file was retried."
 }

@@ -1,0 +1,701 @@
+﻿window_id,country,election_year,axis,entity,bucket,n_headlines,rank,term,count,n_docs
+TW2024,TW,2024,candidate,賴清德,single,548,1,民進黨,670,497
+TW2024,TW,2024,candidate,賴清德,single,548,2,立委,309,220
+TW2024,TW,2024,candidate,賴清德,single,548,3,國民黨,230,164
+TW2024,TW,2024,candidate,賴清德,single,548,4,蕭美琴,193,128
+TW2024,TW,2024,candidate,賴清德,single,548,5,蔡英文,139,73
+TW2024,TW,2024,candidate,賴清德,single,548,6,造勢,120,95
+TW2024,TW,2024,candidate,賴清德,single,548,7,總部,99,91
+TW2024,TW,2024,candidate,賴清德,single,548,8,萬里老家,94,78
+TW2024,TW,2024,candidate,賴清德,single,548,9,趙少康,94,43
+TW2024,TW,2024,candidate,賴清德,single,548,10,違建,93,59
+TW2024,TW,2024,candidate,賴清德,single,548,11,支持,91,71
+TW2024,TW,2024,candidate,賴清德,single,548,12,選區,88,68
+TW2024,TW,2024,candidate,賴清德,single,548,13,中國,84,41
+TW2024,TW,2024,candidate,賴清德,single,548,14,老家,84,63
+TW2024,TW,2024,candidate,賴清德,single,548,15,新北,83,55
+TW2024,TW,2024,candidate,賴清德,single,548,16,正副,80,77
+TW2024,TW,2024,candidate,賴清德,single,548,17,北市,69,63
+TW2024,TW,2024,candidate,賴清德,single,548,18,晚間,66,63
+TW2024,TW,2024,candidate,賴清德,single,548,19,全國,64,53
+TW2024,TW,2024,candidate,賴清德,single,548,20,出席,63,58
+TW2024,TW,2024,candidate,賴清德,single,548,21,支持者,62,51
+TW2024,TW,2024,candidate,賴清德,single,548,22,台南,61,32
+TW2024,TW,2024,candidate,賴清德,single,548,23,公益,61,27
+TW2024,TW,2024,candidate,賴清德,single,548,24,國家,60,44
+TW2024,TW,2024,candidate,賴清德,single,548,25,最後,59,53
+TW2024,TW,2024,candidate,賴清德,single,548,26,爭議,58,49
+TW2024,TW,2024,candidate,賴清德,single,548,27,成立,57,44
+TW2024,TW,2024,candidate,賴清德,single,548,28,賴蕭配,57,44
+TW2024,TW,2024,candidate,賴清德,single,548,29,倒數,57,55
+TW2024,TW,2024,candidate,賴清德,single,548,30,萬里,57,40
+TW2024,TW,2024,candidate,賴清德,single,548,31,活動,54,45
+TW2024,TW,2024,candidate,賴清德,single,548,32,發言人,53,49
+TW2024,TW,2024,candidate,賴清德,single,548,33,就是,53,43
+TW2024,TW,2024,candidate,賴清德,single,548,34,信託,53,27
+TW2024,TW,2024,candidate,賴清德,single,548,35,民主,52,34
+TW2024,TW,2024,candidate,賴清德,single,548,36,競總,51,41
+TW2024,TW,2024,candidate,賴清德,single,548,37,輔選,49,40
+TW2024,TW,2024,candidate,賴清德,single,548,38,一起,49,39
+TW2024,TW,2024,candidate,賴清德,single,548,39,大家,48,41
+TW2024,TW,2024,candidate,賴清德,single,548,40,希望,45,42
+TW2024,TW,2024,candidate,賴清德,single,548,41,美德,45,36
+TW2024,TW,2024,candidate,賴清德,single,548,42,選前,45,37
+TW2024,TW,2024,candidate,賴清德,single,548,43,民眾,44,38
+TW2024,TW,2024,candidate,賴清德,single,548,44,王鴻薇,43,22
+TW2024,TW,2024,candidate,賴清德,single,548,45,影片,42,31
+TW2024,TW,2024,candidate,賴清德,single,548,46,路上,42,23
+TW2024,TW,2024,candidate,賴清德,single,548,47,高雄,41,23
+TW2024,TW,2024,candidate,賴清德,single,548,48,鄉親,41,30
+TW2024,TW,2024,candidate,賴清德,single,548,49,礦工,41,27
+TW2024,TW,2024,candidate,賴清德,single,548,50,出來,41,36
+TW2024,TW,2024,candidate,侯友宜,single,407,1,國民黨,526,373
+TW2024,TW,2024,candidate,侯友宜,single,407,2,民進黨,218,146
+TW2024,TW,2024,candidate,侯友宜,single,407,3,趙少康,193,114
+TW2024,TW,2024,candidate,侯友宜,single,407,4,立委,150,112
+TW2024,TW,2024,candidate,侯友宜,single,407,5,造勢,107,76
+TW2024,TW,2024,candidate,侯友宜,single,407,6,市長,79,60
+TW2024,TW,2024,candidate,侯友宜,single,407,7,高雄,68,37
+TW2024,TW,2024,candidate,侯友宜,single,407,8,凱旋,64,31
+TW2024,TW,2024,candidate,侯友宜,single,407,9,新北,60,46
+TW2024,TW,2024,candidate,侯友宜,single,407,10,青年,59,29
+TW2024,TW,2024,candidate,侯友宜,single,407,11,支持者,57,41
+TW2024,TW,2024,candidate,侯友宜,single,407,12,支持,53,40
+TW2024,TW,2024,candidate,侯友宜,single,407,13,掃街,52,41
+TW2024,TW,2024,candidate,侯友宜,single,407,14,韓國瑜,51,26
+TW2024,TW,2024,candidate,侯友宜,single,407,15,馬英九,50,26
+TW2024,TW,2024,candidate,侯友宜,single,407,16,朱立倫,49,31
+TW2024,TW,2024,candidate,侯友宜,single,407,17,萬人,49,35
+TW2024,TW,2024,candidate,侯友宜,single,407,18,現場,46,32
+TW2024,TW,2024,candidate,侯友宜,single,407,19,侯康,45,39
+TW2024,TW,2024,candidate,侯友宜,single,407,20,學生,45,28
+TW2024,TW,2024,candidate,侯友宜,single,407,21,北市,44,40
+TW2024,TW,2024,candidate,侯友宜,single,407,22,主席,43,41
+TW2024,TW,2024,candidate,侯友宜,single,407,23,就是,42,37
+TW2024,TW,2024,candidate,侯友宜,single,407,24,藍營,42,30
+TW2024,TW,2024,candidate,侯友宜,single,407,25,舉行,41,40
+TW2024,TW,2024,candidate,侯友宜,single,407,26,成立,40,35
+TW2024,TW,2024,candidate,侯友宜,single,407,27,最後,40,34
+TW2024,TW,2024,candidate,侯友宜,single,407,28,倒數,40,39
+TW2024,TW,2024,candidate,侯友宜,single,407,29,下午,39,37
+TW2024,TW,2024,candidate,侯友宜,single,407,30,政府,39,30
+TW2024,TW,2024,candidate,侯友宜,single,407,31,大家,39,35
+TW2024,TW,2024,candidate,侯友宜,single,407,32,選前,39,30
+TW2024,TW,2024,candidate,侯友宜,single,407,33,站台,38,30
+TW2024,TW,2024,candidate,侯友宜,single,407,34,人民,38,32
+TW2024,TW,2024,candidate,侯友宜,single,407,35,王金平,38,17
+TW2024,TW,2024,candidate,侯友宜,single,407,36,選區,36,26
+TW2024,TW,2024,candidate,侯友宜,single,407,37,政策,36,24
+TW2024,TW,2024,candidate,侯友宜,single,407,38,租金,36,17
+TW2024,TW,2024,candidate,侯友宜,single,407,39,發言人,35,32
+TW2024,TW,2024,candidate,侯友宜,single,407,40,台北,34,32
+TW2024,TW,2024,candidate,侯友宜,single,407,41,總部,34,32
+TW2024,TW,2024,candidate,侯友宜,single,407,42,一定,34,30
+TW2024,TW,2024,candidate,侯友宜,single,407,43,致詞,33,31
+TW2024,TW,2024,candidate,侯友宜,single,407,44,分區,32,25
+TW2024,TW,2024,candidate,侯友宜,single,407,45,郭台銘,32,21
+TW2024,TW,2024,candidate,侯友宜,single,407,46,兩岸,32,20
+TW2024,TW,2024,candidate,侯友宜,single,407,47,南部,32,17
+TW2024,TW,2024,candidate,侯友宜,single,407,48,購屋,31,17
+TW2024,TW,2024,candidate,侯友宜,single,407,49,大學,31,22
+TW2024,TW,2024,candidate,侯友宜,single,407,50,侯辦,30,24
+TW2024,TW,2024,candidate,柯文哲,single,338,1,民眾黨,429,307
+TW2024,TW,2024,candidate,柯文哲,single,338,2,民進黨,144,89
+TW2024,TW,2024,candidate,柯文哲,single,338,3,國民黨,138,89
+TW2024,TW,2024,candidate,柯文哲,single,338,4,立委,119,87
+TW2024,TW,2024,candidate,柯文哲,single,338,5,造勢,114,74
+TW2024,TW,2024,candidate,柯文哲,single,338,6,吳欣盈,63,32
+TW2024,TW,2024,candidate,柯文哲,single,338,7,支持者,59,45
+TW2024,TW,2024,candidate,柯文哲,single,338,8,現場,56,42
+TW2024,TW,2024,candidate,柯文哲,single,338,9,舉辦,53,52
+TW2024,TW,2024,candidate,柯文哲,single,338,10,趙少康,52,22
+TW2024,TW,2024,candidate,柯文哲,single,338,11,晚間,52,36
+TW2024,TW,2024,candidate,柯文哲,single,338,12,藍綠,49,31
+TW2024,TW,2024,candidate,柯文哲,single,338,13,農地,49,23
+TW2024,TW,2024,candidate,柯文哲,single,338,14,民調,48,21
+TW2024,TW,2024,candidate,柯文哲,single,338,15,倒數,46,46
+TW2024,TW,2024,candidate,柯文哲,single,338,16,就是,46,41
+TW2024,TW,2024,candidate,柯文哲,single,338,17,媒體,45,38
+TW2024,TW,2024,candidate,柯文哲,single,338,18,凱道,40,22
+TW2024,TW,2024,candidate,柯文哲,single,338,19,支持,39,32
+TW2024,TW,2024,candidate,柯文哲,single,338,20,下午,38,35
+TW2024,TW,2024,candidate,柯文哲,single,338,21,高雄,36,25
+TW2024,TW,2024,candidate,柯文哲,single,338,22,萬人,36,22
+TW2024,TW,2024,candidate,柯文哲,single,338,23,政策,35,23
+TW2024,TW,2024,candidate,柯文哲,single,338,24,分區,34,29
+TW2024,TW,2024,candidate,柯文哲,single,338,25,市長,33,27
+TW2024,TW,2024,candidate,柯文哲,single,338,26,批評,32,29
+TW2024,TW,2024,candidate,柯文哲,single,338,27,中國,32,19
+TW2024,TW,2024,candidate,柯文哲,single,338,28,掃街,32,24
+TW2024,TW,2024,candidate,柯文哲,single,338,29,新竹市,30,22
+TW2024,TW,2024,candidate,柯文哲,single,338,30,台北,29,26
+TW2024,TW,2024,candidate,柯文哲,single,338,31,民眾,29,23
+TW2024,TW,2024,candidate,柯文哲,single,338,32,接受,29,29
+TW2024,TW,2024,candidate,柯文哲,single,338,33,路線,29,14
+TW2024,TW,2024,candidate,柯文哲,single,338,34,韓國瑜,29,16
+TW2024,TW,2024,candidate,柯文哲,single,338,35,不會,29,21
+TW2024,TW,2024,candidate,柯文哲,single,338,36,活動,29,25
+TW2024,TW,2024,candidate,柯文哲,single,338,37,桃園,29,19
+TW2024,TW,2024,candidate,柯文哲,single,338,38,記者會,28,24
+TW2024,TW,2024,candidate,柯文哲,single,338,39,主席,28,27
+TW2024,TW,2024,candidate,柯文哲,single,338,40,選區,28,22
+TW2024,TW,2024,candidate,柯文哲,single,338,41,臉書,27,25
+TW2024,TW,2024,candidate,柯文哲,single,338,42,選前,27,25
+TW2024,TW,2024,candidate,柯文哲,single,338,43,最後,27,23
+TW2024,TW,2024,candidate,柯文哲,single,338,44,之夜,27,24
+TW2024,TW,2024,candidate,柯文哲,single,338,45,政治,26,21
+TW2024,TW,2024,candidate,柯文哲,single,338,46,面對,25,22
+TW2024,TW,2024,candidate,柯文哲,single,338,47,黃國昌,25,11
+TW2024,TW,2024,candidate,柯文哲,single,338,48,新竹,24,17
+TW2024,TW,2024,candidate,柯文哲,single,338,49,政見發表,24,20
+TW2024,TW,2024,candidate,柯文哲,single,338,50,外交,23,14
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,1,民進黨,450,316
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,2,國民黨,394,295
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,3,民眾黨,205,182
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,4,趙少康,98,52
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,5,中國,84,43
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,6,發言人,77,68
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,7,造勢,73,48
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,8,立委,70,57
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,9,批評,61,55
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,10,就是,55,43
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,11,支持,55,42
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,12,接受,53,43
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,13,登場,52,48
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,14,政見會,52,38
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,15,台獨,50,26
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,16,凱旋,50,24
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,17,新北,49,31
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,18,侯辦,49,40
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,19,兩岸,48,33
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,20,問題,47,38
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,21,爭議,47,42
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,22,政策,46,32
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,23,政見發表,46,40
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,24,競總,45,34
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,25,人民,42,32
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,26,辯論會,42,33
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,27,電視,42,41
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,28,總部,41,40
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,29,違建,40,29
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,30,蔡英文,39,30
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,31,藍綠,37,28
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,32,台南,36,23
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,33,市長,36,27
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,34,倒數,35,35
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,35,辦公室,35,33
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,36,萬里老家,35,29
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,37,農地,35,19
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,38,最後,34,30
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,39,媒體,34,29
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,40,下午,34,32
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,41,選前,34,23
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,42,一定,33,28
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,43,支持者,33,25
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,44,之夜,33,17
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,45,憲法,33,16
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,46,新莊,33,16
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,47,和平,32,21
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,48,議題,32,28
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,49,黑金,32,15
+TW2024,TW,2024,candidate,CO_MENTION,co_mention,408,50,民調,32,18
+TW2024,TW,2024,party,民進黨,single,775,1,賴清德,761,365
+TW2024,TW,2024,party,民進黨,single,775,2,立委,617,403
+TW2024,TW,2024,party,民進黨,single,775,3,蕭美琴,389,201
+TW2024,TW,2024,party,民進黨,single,775,4,選區,231,176
+TW2024,TW,2024,party,民進黨,single,775,5,蔡英文,190,99
+TW2024,TW,2024,party,民進黨,single,775,6,造勢,147,116
+TW2024,TW,2024,party,民進黨,single,775,7,支持,134,101
+TW2024,TW,2024,party,民進黨,single,775,8,新北,104,67
+TW2024,TW,2024,party,民進黨,single,775,9,北市,96,88
+TW2024,TW,2024,party,民進黨,single,775,10,總部,96,89
+TW2024,TW,2024,party,民進黨,single,775,11,中國,95,51
+TW2024,TW,2024,party,民進黨,single,775,12,晚間,95,91
+TW2024,TW,2024,party,民進黨,single,775,13,倒數,92,90
+TW2024,TW,2024,party,民進黨,single,775,14,高雄,90,56
+TW2024,TW,2024,party,民進黨,single,775,15,掃街,85,62
+TW2024,TW,2024,party,民進黨,single,775,16,大家,84,69
+TW2024,TW,2024,party,民進黨,single,775,17,輔選,77,60
+TW2024,TW,2024,party,民進黨,single,775,18,國會,77,58
+TW2024,TW,2024,party,民進黨,single,775,19,支持者,76,60
+TW2024,TW,2024,party,民進黨,single,775,20,正副,75,72
+TW2024,TW,2024,party,民進黨,single,775,21,拜票,75,57
+TW2024,TW,2024,party,民進黨,single,775,22,最後,75,68
+TW2024,TW,2024,party,民進黨,single,775,23,侯友宜,74,43
+TW2024,TW,2024,party,民進黨,single,775,24,鄉親,71,54
+TW2024,TW,2024,party,民進黨,single,775,25,活動,71,61
+TW2024,TW,2024,party,民進黨,single,775,26,舉辦,69,64
+TW2024,TW,2024,party,民進黨,single,775,27,一起,69,59
+TW2024,TW,2024,party,民進黨,single,775,28,國家,69,47
+TW2024,TW,2024,party,民進黨,single,775,29,出席,67,60
+TW2024,TW,2024,party,民進黨,single,775,30,站台,67,62
+TW2024,TW,2024,party,民進黨,single,775,31,民主,65,46
+TW2024,TW,2024,party,民進黨,single,775,32,賴蕭配,65,53
+TW2024,TW,2024,party,民進黨,single,775,33,成立,63,51
+TW2024,TW,2024,party,民進黨,single,775,34,民眾,63,53
+TW2024,TW,2024,party,民進黨,single,775,35,老家,63,46
+TW2024,TW,2024,party,民進黨,single,775,36,選前,61,48
+TW2024,TW,2024,party,民進黨,single,775,37,希望,59,56
+TW2024,TW,2024,party,民進黨,single,775,38,美德,59,46
+TW2024,TW,2024,party,民進黨,single,775,39,進入,59,57
+TW2024,TW,2024,party,民進黨,single,775,40,就是,59,52
+TW2024,TW,2024,party,民進黨,single,775,41,市長,57,51
+TW2024,TW,2024,party,民進黨,single,775,42,萬里老家,57,46
+TW2024,TW,2024,party,民進黨,single,775,43,連任,56,47
+TW2024,TW,2024,party,民進黨,single,775,44,車隊,55,42
+TW2024,TW,2024,party,民進黨,single,775,45,全國,54,43
+TW2024,TW,2024,party,民進黨,single,775,46,影片,54,36
+TW2024,TW,2024,party,民進黨,single,775,47,台北,53,50
+TW2024,TW,2024,party,民進黨,single,775,48,未來,53,44
+TW2024,TW,2024,party,民進黨,single,775,49,路口,53,29
+TW2024,TW,2024,party,民進黨,single,775,50,第二,52,50
+TW2024,TW,2024,party,國民黨,single,540,1,侯友宜,588,266
+TW2024,TW,2024,party,國民黨,single,540,2,立委,316,219
+TW2024,TW,2024,party,國民黨,single,540,3,趙少康,283,140
+TW2024,TW,2024,party,國民黨,single,540,4,選區,111,90
+TW2024,TW,2024,party,國民黨,single,540,5,市長,101,73
+TW2024,TW,2024,party,國民黨,single,540,6,造勢,97,70
+TW2024,TW,2024,party,國民黨,single,540,7,高雄,89,52
+TW2024,TW,2024,party,國民黨,single,540,8,韓國瑜,88,42
+TW2024,TW,2024,party,國民黨,single,540,9,中國,73,42
+TW2024,TW,2024,party,國民黨,single,540,10,賴清德,66,36
+TW2024,TW,2024,party,國民黨,single,540,11,青年,65,33
+TW2024,TW,2024,party,國民黨,single,540,12,台北,63,57
+TW2024,TW,2024,party,國民黨,single,540,13,支持者,62,45
+TW2024,TW,2024,party,國民黨,single,540,14,支持,60,51
+TW2024,TW,2024,party,國民黨,single,540,15,政治,59,41
+TW2024,TW,2024,party,國民黨,single,540,16,倒數,58,57
+TW2024,TW,2024,party,國民黨,single,540,17,掃街,57,42
+TW2024,TW,2024,party,國民黨,single,540,18,最後,55,46
+TW2024,TW,2024,party,國民黨,single,540,19,朱立倫,54,35
+TW2024,TW,2024,party,國民黨,single,540,20,主席,53,49
+TW2024,TW,2024,party,國民黨,single,540,21,學生,51,32
+TW2024,TW,2024,party,國民黨,single,540,22,北市,50,45
+TW2024,TW,2024,party,國民黨,single,540,23,成立,49,42
+TW2024,TW,2024,party,國民黨,single,540,24,舉行,49,46
+TW2024,TW,2024,party,國民黨,single,540,25,站台,47,40
+TW2024,TW,2024,party,國民黨,single,540,26,現場,46,34
+TW2024,TW,2024,party,國民黨,single,540,27,就是,46,38
+TW2024,TW,2024,party,國民黨,single,540,28,里長,45,21
+TW2024,TW,2024,party,國民黨,single,540,29,下午,45,42
+TW2024,TW,2024,party,國民黨,single,540,30,選前,45,37
+TW2024,TW,2024,party,國民黨,single,540,31,分區,44,38
+TW2024,TW,2024,party,國民黨,single,540,32,藍營,43,33
+TW2024,TW,2024,party,國民黨,single,540,33,晚間,43,42
+TW2024,TW,2024,party,國民黨,single,540,34,台北市,42,37
+TW2024,TW,2024,party,國民黨,single,540,35,政府,41,31
+TW2024,TW,2024,party,國民黨,single,540,36,侯康,41,35
+TW2024,TW,2024,party,國民黨,single,540,37,舉辦,40,39
+TW2024,TW,2024,party,國民黨,single,540,38,輔選,40,33
+TW2024,TW,2024,party,國民黨,single,540,39,萬人,40,27
+TW2024,TW,2024,party,國民黨,single,540,40,參選,39,24
+TW2024,TW,2024,party,國民黨,single,540,41,一定,39,32
+TW2024,TW,2024,party,國民黨,single,540,42,人民,39,33
+TW2024,TW,2024,party,國民黨,single,540,43,車隊,39,28
+TW2024,TW,2024,party,國民黨,single,540,44,拜票,39,27
+TW2024,TW,2024,party,國民黨,single,540,45,凱旋,39,17
+TW2024,TW,2024,party,國民黨,single,540,46,接受,38,34
+TW2024,TW,2024,party,國民黨,single,540,47,不要,38,28
+TW2024,TW,2024,party,國民黨,single,540,48,大家,38,34
+TW2024,TW,2024,party,國民黨,single,540,49,新北,38,31
+TW2024,TW,2024,party,國民黨,single,540,50,前往,37,33
+TW2024,TW,2024,party,民眾黨,single,257,1,柯文哲,429,184
+TW2024,TW,2024,party,民眾黨,single,257,2,吳欣盈,130,58
+TW2024,TW,2024,party,民眾黨,single,257,3,立委,101,70
+TW2024,TW,2024,party,民眾黨,single,257,4,造勢,73,47
+TW2024,TW,2024,party,民眾黨,single,257,5,支持者,47,36
+TW2024,TW,2024,party,民眾黨,single,257,6,分區,45,34
+TW2024,TW,2024,party,民眾黨,single,257,7,現場,44,32
+TW2024,TW,2024,party,民眾黨,single,257,8,黃國昌,40,18
+TW2024,TW,2024,party,民眾黨,single,257,9,晚間,37,25
+TW2024,TW,2024,party,民眾黨,single,257,10,倒數,35,35
+TW2024,TW,2024,party,民眾黨,single,257,11,中國,35,21
+TW2024,TW,2024,party,民眾黨,single,257,12,舉辦,33,33
+TW2024,TW,2024,party,民眾黨,single,257,13,桃園,32,23
+TW2024,TW,2024,party,民眾黨,single,257,14,就是,30,25
+TW2024,TW,2024,party,民眾黨,single,257,15,下午,30,28
+TW2024,TW,2024,party,民眾黨,single,257,16,政策,29,20
+TW2024,TW,2024,party,民眾黨,single,257,17,民眾,29,23
+TW2024,TW,2024,party,民眾黨,single,257,18,掃街,29,22
+TW2024,TW,2024,party,民眾黨,single,257,19,拜票,28,22
+TW2024,TW,2024,party,民眾黨,single,257,20,政治,28,21
+TW2024,TW,2024,party,民眾黨,single,257,21,媒體,27,23
+TW2024,TW,2024,party,民眾黨,single,257,22,藍綠,27,17
+TW2024,TW,2024,party,民眾黨,single,257,23,萬人,27,16
+TW2024,TW,2024,party,民眾黨,single,257,24,農地,27,15
+TW2024,TW,2024,party,民眾黨,single,257,25,活動,27,21
+TW2024,TW,2024,party,民眾黨,single,257,26,凱道,27,15
+TW2024,TW,2024,party,民眾黨,single,257,27,接受,26,25
+TW2024,TW,2024,party,民眾黨,single,257,28,台北,25,24
+TW2024,TW,2024,party,民眾黨,single,257,29,民調,25,11
+TW2024,TW,2024,party,民眾黨,single,257,30,記者會,25,20
+TW2024,TW,2024,party,民眾黨,single,257,31,黃珊珊,25,15
+TW2024,TW,2024,party,民眾黨,single,257,32,新竹市,25,19
+TW2024,TW,2024,party,民眾黨,single,257,33,外交部,25,9
+TW2024,TW,2024,party,民眾黨,single,257,34,最後,23,19
+TW2024,TW,2024,party,民眾黨,single,257,35,支持,21,19
+TW2024,TW,2024,party,民眾黨,single,257,36,高雄,21,14
+TW2024,TW,2024,party,民眾黨,single,257,37,辯論會,20,14
+TW2024,TW,2024,party,民眾黨,single,257,38,政見發表,20,17
+TW2024,TW,2024,party,民眾黨,single,257,39,之夜,20,17
+TW2024,TW,2024,party,民眾黨,single,257,40,市長,19,17
+TW2024,TW,2024,party,民眾黨,single,257,41,新竹,19,13
+TW2024,TW,2024,party,民眾黨,single,257,42,登場,19,16
+TW2024,TW,2024,party,民眾黨,single,257,43,人數,19,12
+TW2024,TW,2024,party,民眾黨,single,257,44,大家,18,14
+TW2024,TW,2024,party,民眾黨,single,257,45,問題,18,13
+TW2024,TW,2024,party,民眾黨,single,257,46,電視,18,14
+TW2024,TW,2024,party,民眾黨,single,257,47,佩琪,18,10
+TW2024,TW,2024,party,民眾黨,single,257,48,國家,18,16
+TW2024,TW,2024,party,民眾黨,single,257,49,今晚,18,18
+TW2024,TW,2024,party,民眾黨,single,257,50,外交,18,11
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,1,立委,865,505
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,2,賴清德,825,442
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,3,侯友宜,707,397
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,4,柯文哲,649,313
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,5,趙少康,380,188
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,6,選區,266,188
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,7,蕭美琴,166,87
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,8,支持,165,130
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,9,中國,162,88
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,10,造勢,159,112
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,11,發言人,139,124
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,12,批評,137,127
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,13,就是,130,112
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,14,民調,125,67
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,15,記者會,117,109
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,16,新北,112,81
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,17,市長,112,94
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,18,分區,109,86
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,19,韓國瑜,107,53
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,20,倒數,103,102
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,21,北市,102,96
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,22,對手,100,79
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,23,藍綠,99,78
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,24,指控,94,82
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,25,政見會,94,69
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,26,爭議,90,74
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,27,選前,88,68
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,28,政見發表,88,76
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,29,最後,86,75
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,30,執政,86,67
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,31,媒體,86,67
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,32,主席,85,80
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,33,政府,85,72
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,34,登場,85,79
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,35,吳欣盈,84,46
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,36,接受,82,76
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,37,台南,82,46
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,38,違建,80,53
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,39,站台,79,63
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,40,政策,79,56
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,41,問題,79,66
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,42,台北市,78,69
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,43,朱立倫,78,42
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,44,總部,76,72
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,45,辯論會,76,63
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,46,抹黑,75,60
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,47,兩岸,75,51
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,48,政治,74,61
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,49,蔡英文,73,57
+TW2024,TW,2024,party,CO_MENTION,co_mention,1138,50,台北,72,63
+US2024,US,2024,candidate,Kamala Harris,single,242,1,biden,55,33
+US2024,US,2024,candidate,Kamala Harris,single,242,2,michigan,40,25
+US2024,US,2024,candidate,Kamala Harris,single,242,3,state,29,21
+US2024,US,2024,candidate,Kamala Harris,single,242,4,rally,27,20
+US2024,US,2024,candidate,Kamala Harris,single,242,5,support,24,21
+US2024,US,2024,candidate,Kamala Harris,single,242,6,battleground,24,22
+US2024,US,2024,candidate,Kamala Harris,single,242,7,pennsylvania,24,16
+US2024,US,2024,candidate,Kamala Harris,single,242,8,obama,23,14
+US2024,US,2024,candidate,Kamala Harris,single,242,9,hurricane,23,17
+US2024,US,2024,candidate,Kamala Harris,single,242,10,media,22,17
+US2024,US,2024,candidate,Kamala Harris,single,242,11,fox,21,15
+US2024,US,2024,candidate,Kamala Harris,single,242,12,house,20,14
+US2024,US,2024,candidate,Kamala Harris,single,242,13,democrats,20,19
+US2024,US,2024,candidate,Kamala Harris,single,242,14,out,20,20
+US2024,US,2024,candidate,Kamala Harris,single,242,15,care,19,9
+US2024,US,2024,candidate,Kamala Harris,single,242,16,democratic,19,18
+US2024,US,2024,candidate,Kamala Harris,single,242,17,states,19,16
+US2024,US,2024,candidate,Kamala Harris,single,242,18,republican,17,15
+US2024,US,2024,candidate,Kamala Harris,single,242,19,helene,17,14
+US2024,US,2024,candidate,Kamala Harris,single,242,20,would,17,16
+US2024,US,2024,candidate,Kamala Harris,single,242,21,women,17,12
+US2024,US,2024,candidate,Kamala Harris,single,242,22,cbs,17,12
+US2024,US,2024,candidate,Kamala Harris,single,242,23,white,16,12
+US2024,US,2024,candidate,Kamala Harris,single,242,24,cheney,16,9
+US2024,US,2024,candidate,Kamala Harris,single,242,25,trail,16,15
+US2024,US,2024,candidate,Kamala Harris,single,242,26,north,16,11
+US2024,US,2024,candidate,Kamala Harris,single,242,27,carolina,16,11
+US2024,US,2024,candidate,Kamala Harris,single,242,28,georgia,16,11
+US2024,US,2024,candidate,Kamala Harris,single,242,29,interviews,16,12
+US2024,US,2024,candidate,Kamala Harris,single,242,30,show,16,13
+US2024,US,2024,candidate,Kamala Harris,single,242,31,night,15,13
+US2024,US,2024,candidate,Kamala Harris,single,242,32,final,15,13
+US2024,US,2024,candidate,Kamala Harris,single,242,33,home,14,11
+US2024,US,2024,candidate,Kamala Harris,single,242,34,medicare,14,10
+US2024,US,2024,candidate,Kamala Harris,single,242,35,win,14,13
+US2024,US,2024,candidate,Kamala Harris,single,242,36,arab,14,9
+US2024,US,2024,candidate,Kamala Harris,single,242,37,swing,14,12
+US2024,US,2024,candidate,Kamala Harris,single,242,38,israel,13,10
+US2024,US,2024,candidate,Kamala Harris,single,242,39,politics,13,9
+US2024,US,2024,candidate,Kamala Harris,single,242,40,liz,13,9
+US2024,US,2024,candidate,Kamala Harris,single,242,41,plan,13,9
+US2024,US,2024,candidate,Kamala Harris,single,242,42,black,13,10
+US2024,US,2024,candidate,Kamala Harris,single,242,43,abortion,13,10
+US2024,US,2024,candidate,Kamala Harris,single,242,44,americans,13,11
+US2024,US,2024,candidate,Kamala Harris,single,242,45,minutes,13,10
+US2024,US,2024,candidate,Kamala Harris,single,242,46,national,12,8
+US2024,US,2024,candidate,Kamala Harris,single,242,47,tim,12,10
+US2024,US,2024,candidate,Kamala Harris,single,242,48,popular,12,10
+US2024,US,2024,candidate,Kamala Harris,single,242,49,help,12,11
+US2024,US,2024,candidate,Kamala Harris,single,242,50,gop,12,8
+US2024,US,2024,candidate,Donald Trump,single,487,1,rally,107,73
+US2024,US,2024,candidate,Donald Trump,single,487,2,pennsylvania,66,46
+US2024,US,2024,candidate,Donald Trump,single,487,3,biden,60,41
+US2024,US,2024,candidate,Donald Trump,single,487,4,state,59,44
+US2024,US,2024,candidate,Donald Trump,single,487,5,musk,55,30
+US2024,US,2024,candidate,Donald Trump,single,487,6,house,50,41
+US2024,US,2024,candidate,Donald Trump,single,487,7,case,49,29
+US2024,US,2024,candidate,Donald Trump,single,487,8,republican,44,39
+US2024,US,2024,candidate,Donald Trump,single,487,9,assassination,39,34
+US2024,US,2024,candidate,Donald Trump,single,487,10,hurricane,38,22
+US2024,US,2024,candidate,Donald Trump,single,487,11,claims,38,30
+US2024,US,2024,candidate,Donald Trump,single,487,12,elon,37,29
+US2024,US,2024,candidate,Donald Trump,single,487,13,out,37,33
+US2024,US,2024,candidate,Donald Trump,single,487,14,judge,34,19
+US2024,US,2024,candidate,Donald Trump,single,487,15,special,33,24
+US2024,US,2024,candidate,Donald Trump,single,487,16,georgia,33,22
+US2024,US,2024,candidate,Donald Trump,single,487,17,white,33,27
+US2024,US,2024,candidate,Donald Trump,single,487,18,debate,31,25
+US2024,US,2024,candidate,Donald Trump,single,487,19,would,31,25
+US2024,US,2024,candidate,Donald Trump,single,487,20,support,31,25
+US2024,US,2024,candidate,Donald Trump,single,487,21,attempt,31,28
+US2024,US,2024,candidate,Donald Trump,single,487,22,abortion,30,18
+US2024,US,2024,candidate,Donald Trump,single,487,23,counsel,30,21
+US2024,US,2024,candidate,Donald Trump,single,487,24,smith,30,21
+US2024,US,2024,candidate,Donald Trump,single,487,25,gop,29,26
+US2024,US,2024,candidate,Donald Trump,single,487,26,supporters,28,24
+US2024,US,2024,candidate,Donald Trump,single,487,27,jack,27,20
+US2024,US,2024,candidate,Donald Trump,single,487,28,key,26,22
+US2024,US,2024,candidate,Donald Trump,single,487,29,butler,26,18
+US2024,US,2024,candidate,Donald Trump,single,487,30,town,26,18
+US2024,US,2024,candidate,Donald Trump,single,487,31,gov,25,21
+US2024,US,2024,candidate,Donald Trump,single,487,32,helene,25,16
+US2024,US,2024,candidate,Donald Trump,single,487,33,republicans,25,20
+US2024,US,2024,candidate,Donald Trump,single,487,34,event,24,19
+US2024,US,2024,candidate,Donald Trump,single,487,35,filing,23,17
+US2024,US,2024,candidate,Donald Trump,single,487,36,melania,23,14
+US2024,US,2024,candidate,Donald Trump,single,487,37,could,23,21
+US2024,US,2024,candidate,Donald Trump,single,487,38,democrats,23,19
+US2024,US,2024,candidate,Donald Trump,single,487,39,remarks,23,21
+US2024,US,2024,candidate,Donald Trump,single,487,40,security,23,19
+US2024,US,2024,candidate,Donald Trump,single,487,41,cbs,23,19
+US2024,US,2024,candidate,Donald Trump,single,487,42,court,22,18
+US2024,US,2024,candidate,Donald Trump,single,487,43,walz,22,14
+US2024,US,2024,candidate,Donald Trump,single,487,44,again,21,18
+US2024,US,2024,candidate,Donald Trump,single,487,45,rights,21,17
+US2024,US,2024,candidate,Donald Trump,single,487,46,site,21,17
+US2024,US,2024,candidate,Donald Trump,single,487,47,final,21,17
+US2024,US,2024,candidate,Donald Trump,single,487,48,race,21,17
+US2024,US,2024,candidate,Donald Trump,single,487,49,comments,21,18
+US2024,US,2024,candidate,Donald Trump,single,487,50,york,21,14
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,1,race,62,51
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,2,states,61,47
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,3,battleground,60,49
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,4,poll,54,33
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,5,state,53,40
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,6,pennsylvania,53,36
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,7,could,47,34
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,8,final,47,43
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,9,biden,44,32
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,10,while,44,40
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,11,out,43,35
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,12,rally,43,31
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,13,cbs,37,29
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,14,michigan,35,27
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,15,key,33,28
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,16,trail,32,32
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,17,closing,30,27
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,18,weeks,28,24
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,19,swing,28,23
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,20,shows,28,26
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,21,republican,28,25
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,22,house,26,23
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,23,georgia,26,19
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,24,cheney,25,13
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,25,support,24,20
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,26,polls,24,23
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,27,black,24,12
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,28,would,23,19
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,29,white,23,21
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,30,until,22,18
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,31,remarks,22,20
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,32,hurricane,21,14
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,33,health,20,13
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,34,show,19,18
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,35,liz,19,12
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,36,here,19,15
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,37,plans,19,16
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,38,helene,19,14
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,39,issues,19,14
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,40,democratic,19,18
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,41,lead,18,13
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,42,wisconsin,18,15
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,43,ahead,18,15
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,44,republicans,17,15
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,45,north,17,14
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,46,leading,17,16
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,47,supporters,17,16
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,48,carolina,16,13
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,49,back,16,13
+US2024,US,2024,candidate,CO_MENTION,co_mention,369,50,attacks,16,15
+US2024,US,2024,party,Democratic Party,single,99,1,harris,65,37
+US2024,US,2024,party,Democratic Party,single,99,2,trump,48,29
+US2024,US,2024,party,Democratic Party,single,99,3,house,28,23
+US2024,US,2024,party,Democratic Party,single,99,4,kamala,25,22
+US2024,US,2024,party,Democratic Party,single,99,5,state,23,16
+US2024,US,2024,party,Democratic Party,single,99,6,sen,14,8
+US2024,US,2024,party,Democratic Party,single,99,7,race,14,11
+US2024,US,2024,party,Democratic Party,single,99,8,white,13,10
+US2024,US,2024,party,Democratic Party,single,99,9,swing,13,11
+US2024,US,2024,party,Democratic Party,single,99,10,arizona,12,7
+US2024,US,2024,party,Democratic Party,single,99,11,senate,12,8
+US2024,US,2024,party,Democratic Party,single,99,12,black,12,6
+US2024,US,2024,party,Democratic Party,single,99,13,biden,11,6
+US2024,US,2024,party,Democratic Party,single,99,14,nation,10,7
+US2024,US,2024,party,Democratic Party,single,99,15,michigan,10,5
+US2024,US,2024,party,Democratic Party,single,99,16,states,10,7
+US2024,US,2024,party,Democratic Party,single,99,17,rep,9,8
+US2024,US,2024,party,Democratic Party,single,99,18,face,9,6
+US2024,US,2024,party,Democratic Party,single,99,19,donald,9,8
+US2024,US,2024,party,Democratic Party,single,99,20,rights,9,5
+US2024,US,2024,party,Democratic Party,single,99,21,cbs,9,4
+US2024,US,2024,party,Democratic Party,single,99,22,rally,9,8
+US2024,US,2024,party,Democratic Party,single,99,23,carolina,9,6
+US2024,US,2024,party,Democratic Party,single,99,24,margaret,8,5
+US2024,US,2024,party,Democratic Party,single,99,25,brennan,8,5
+US2024,US,2024,party,Democratic Party,single,99,26,win,8,8
+US2024,US,2024,party,Democratic Party,single,99,27,political,8,8
+US2024,US,2024,party,Democratic Party,single,99,28,out,8,8
+US2024,US,2024,party,Democratic Party,single,99,29,support,8,8
+US2024,US,2024,party,Democratic Party,single,99,30,men,8,4
+US2024,US,2024,party,Democratic Party,single,99,31,helene,8,5
+US2024,US,2024,party,Democratic Party,single,99,32,oct,7,5
+US2024,US,2024,party,Democratic Party,single,99,33,abortion,7,5
+US2024,US,2024,party,Democratic Party,single,99,34,office,7,5
+US2024,US,2024,party,Democratic Party,single,99,35,congress,7,7
+US2024,US,2024,party,Democratic Party,single,99,36,obama,7,4
+US2024,US,2024,party,Democratic Party,single,99,37,north,7,5
+US2024,US,2024,party,Democratic Party,single,99,38,bill,7,5
+US2024,US,2024,party,Democratic Party,single,99,39,poll,7,3
+US2024,US,2024,party,Democratic Party,single,99,40,all,6,4
+US2024,US,2024,party,Democratic Party,single,99,41,transcript,6,3
+US2024,US,2024,party,Democratic Party,single,99,42,any,6,6
+US2024,US,2024,party,Democratic Party,single,99,43,message,6,5
+US2024,US,2024,party,Democratic Party,single,99,44,final,6,6
+US2024,US,2024,party,Democratic Party,single,99,45,away,6,3
+US2024,US,2024,party,Democratic Party,single,99,46,could,6,5
+US2024,US,2024,party,Democratic Party,single,99,47,rural,6,3
+US2024,US,2024,party,Democratic Party,single,99,48,groups,6,4
+US2024,US,2024,party,Democratic Party,single,99,49,south,6,4
+US2024,US,2024,party,Democratic Party,single,99,50,johnson,6,3
+US2024,US,2024,party,Republican Party,single,265,1,trump,160,102
+US2024,US,2024,party,Republican Party,single,265,2,harris,96,56
+US2024,US,2024,party,Republican Party,single,265,3,vance,62,36
+US2024,US,2024,party,Republican Party,single,265,4,sen,60,47
+US2024,US,2024,party,Republican Party,single,265,5,senate,60,34
+US2024,US,2024,party,Republican Party,single,265,6,house,48,31
+US2024,US,2024,party,Republican Party,single,265,7,state,45,37
+US2024,US,2024,party,Republican Party,single,265,8,donald,43,41
+US2024,US,2024,party,Republican Party,single,265,9,rep,41,33
+US2024,US,2024,party,Republican Party,single,265,10,debate,40,27
+US2024,US,2024,party,Republican Party,single,265,11,face,39,27
+US2024,US,2024,party,Republican Party,single,265,12,kamala,36,33
+US2024,US,2024,party,Republican Party,single,265,13,cheney,35,20
+US2024,US,2024,party,Republican Party,single,265,14,race,34,22
+US2024,US,2024,party,Republican Party,single,265,15,nation,32,21
+US2024,US,2024,party,Republican Party,single,265,16,biden,32,21
+US2024,US,2024,party,Republican Party,single,265,17,margaret,31,19
+US2024,US,2024,party,Republican Party,single,265,18,brennan,31,19
+US2024,US,2024,party,Republican Party,single,265,19,liz,29,19
+US2024,US,2024,party,Republican Party,single,265,20,democratic,25,24
+US2024,US,2024,party,Republican Party,single,265,21,ohio,24,20
+US2024,US,2024,party,Republican Party,single,265,22,out,23,20
+US2024,US,2024,party,Republican Party,single,265,23,ballots,21,13
+US2024,US,2024,party,Republican Party,single,265,24,walz,20,12
+US2024,US,2024,party,Republican Party,single,265,25,court,19,11
+US2024,US,2024,party,Republican Party,single,265,26,pennsylvania,19,16
+US2024,US,2024,party,Republican Party,single,265,27,rally,19,13
+US2024,US,2024,party,Republican Party,single,265,28,fox,19,18
+US2024,US,2024,party,Republican Party,single,265,29,wisconsin,18,13
+US2024,US,2024,party,Republican Party,single,265,30,hurricane,18,15
+US2024,US,2024,party,Republican Party,single,265,31,cbs,18,13
+US2024,US,2024,party,Republican Party,single,265,32,support,18,15
+US2024,US,2024,party,Republican Party,single,265,33,arizona,18,13
+US2024,US,2024,party,Republican Party,single,265,34,battleground,18,16
+US2024,US,2024,party,Republican Party,single,265,35,tim,18,14
+US2024,US,2024,party,Republican Party,single,265,36,abortion,17,12
+US2024,US,2024,party,Republican Party,single,265,37,oct,17,10
+US2024,US,2024,party,Republican Party,single,265,38,states,17,16
+US2024,US,2024,party,Republican Party,single,265,39,political,17,16
+US2024,US,2024,party,Republican Party,single,265,40,york,16,14
+US2024,US,2024,party,Republican Party,single,265,41,claims,16,12
+US2024,US,2024,party,Republican Party,single,265,42,gov,16,13
+US2024,US,2024,party,Republican Party,single,265,43,georgia,16,9
+US2024,US,2024,party,Republican Party,single,265,44,mike,15,13
+US2024,US,2024,party,Republican Party,single,265,45,could,15,12
+US2024,US,2024,party,Republican Party,single,265,46,win,15,13
+US2024,US,2024,party,Republican Party,single,265,47,lake,15,8
+US2024,US,2024,party,Republican Party,single,265,48,key,15,13
+US2024,US,2024,party,Republican Party,single,265,49,north,14,11
+US2024,US,2024,party,Republican Party,single,265,50,carolina,14,11
+US2024,US,2024,party,CO_MENTION,co_mention,48,1,senate,19,11
+US2024,US,2024,party,CO_MENTION,co_mention,48,2,trump,17,12
+US2024,US,2024,party,CO_MENTION,co_mention,48,3,harris,13,10
+US2024,US,2024,party,CO_MENTION,co_mention,48,4,state,11,10
+US2024,US,2024,party,CO_MENTION,co_mention,48,5,race,10,8
+US2024,US,2024,party,CO_MENTION,co_mention,48,6,states,10,8
+US2024,US,2024,party,CO_MENTION,co_mention,48,7,house,10,7
+US2024,US,2024,party,CO_MENTION,co_mention,48,8,debate,9,6
+US2024,US,2024,party,CO_MENTION,co_mention,48,9,races,9,6
+US2024,US,2024,party,CO_MENTION,co_mention,48,10,control,8,6
+US2024,US,2024,party,CO_MENTION,co_mention,48,11,georgia,8,5
+US2024,US,2024,party,CO_MENTION,co_mention,48,12,could,7,6
+US2024,US,2024,party,CO_MENTION,co_mention,48,13,rep,7,6
+US2024,US,2024,party,CO_MENTION,co_mention,48,14,battleground,7,5
+US2024,US,2024,party,CO_MENTION,co_mention,48,15,issues,6,5
+US2024,US,2024,party,CO_MENTION,co_mention,48,16,all,6,5
+US2024,US,2024,party,CO_MENTION,co_mention,48,17,donald,6,6
+US2024,US,2024,party,CO_MENTION,co_mention,48,18,sen,6,5
+US2024,US,2024,party,CO_MENTION,co_mention,48,19,vance,5,3
+US2024,US,2024,party,CO_MENTION,co_mention,48,20,cbs,5,4
+US2024,US,2024,party,CO_MENTION,co_mention,48,21,face,5,4
+US2024,US,2024,party,CO_MENTION,co_mention,48,22,impact,5,4
+US2024,US,2024,party,CO_MENTION,co_mention,48,23,majority,5,4
+US2024,US,2024,party,CO_MENTION,co_mention,48,24,win,5,5
+US2024,US,2024,party,CO_MENTION,co_mention,48,25,ohio,5,3
+US2024,US,2024,party,CO_MENTION,co_mention,48,26,try,5,5
+US2024,US,2024,party,CO_MENTION,co_mention,48,27,cheney,5,2
+US2024,US,2024,party,CO_MENTION,co_mention,48,28,poll,4,3
+US2024,US,2024,party,CO_MENTION,co_mention,48,29,nation,4,3
+US2024,US,2024,party,CO_MENTION,co_mention,48,30,lawler,4,2
+US2024,US,2024,party,CO_MENTION,co_mention,48,31,york,4,3
+US2024,US,2024,party,CO_MENTION,co_mention,48,32,needs,4,3
+US2024,US,2024,party,CO_MENTION,co_mention,48,33,officials,4,3
+US2024,US,2024,party,CO_MENTION,co_mention,48,34,way,4,4
+US2024,US,2024,party,CO_MENTION,co_mention,48,35,political,4,3
+US2024,US,2024,party,CO_MENTION,co_mention,48,36,while,4,4
+US2024,US,2024,party,CO_MENTION,co_mention,48,37,early,4,3
+US2024,US,2024,party,CO_MENTION,co_mention,48,38,contest,4,4
+US2024,US,2024,party,CO_MENTION,co_mention,48,39,montana,4,2
+US2024,US,2024,party,CO_MENTION,co_mention,48,40,red,4,4
+US2024,US,2024,party,CO_MENTION,co_mention,48,41,texas,4,2
+US2024,US,2024,party,CO_MENTION,co_mention,48,42,pennsylvania,4,2
+US2024,US,2024,party,CO_MENTION,co_mention,48,43,pro-choice,4,2
+US2024,US,2024,party,CO_MENTION,co_mention,48,44,tim,3,3
+US2024,US,2024,party,CO_MENTION,co_mention,48,45,walz,3,2
+US2024,US,2024,party,CO_MENTION,co_mention,48,46,lake,3,2
+US2024,US,2024,party,CO_MENTION,co_mention,48,47,gallego,3,2
+US2024,US,2024,party,CO_MENTION,co_mention,48,48,immigration,3,2
+US2024,US,2024,party,CO_MENTION,co_mention,48,49,arizona,3,2
+US2024,US,2024,party,CO_MENTION,co_mention,48,50,seat,3,3

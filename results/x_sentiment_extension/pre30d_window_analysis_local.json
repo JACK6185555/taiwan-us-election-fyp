@@ -1,0 +1,2572 @@
+{
+  "TW2016": {
+    "country": "TW",
+    "year": 2016,
+    "window_local": "2015-12-17..2016-01-15",
+    "election_day": "2016-01-16",
+    "timezone": "Asia/Taipei",
+    "n_unique_posts": 38,
+    "n_entity_rows": 40,
+    "overall_mean": -0.3867,
+    "days": [
+      "2016-01-05",
+      "2016-01-06",
+      "2016-01-15"
+    ],
+    "n_days": 3,
+    "day_counts": {
+      "2016-01-05": 13,
+      "2016-01-06": 8,
+      "2016-01-15": 17
+    },
+    "hashtags_raw_top": [
+      [
+        "myudn",
+        3
+      ],
+      [
+        "蔡英文",
+        3
+      ],
+      [
+        "朱立倫",
+        3
+      ],
+      [
+        "2016總統大選",
+        2
+      ],
+      [
+        "大中華",
+        1
+      ],
+      [
+        "Evangelion",
+        1
+      ],
+      [
+        "新世紀福音戰士",
+        1
+      ],
+      [
+        "國民黨",
+        1
+      ],
+      [
+        "選舉",
+        1
+      ],
+      [
+        "政治NTD",
+        1
+      ]
+    ],
+    "hashtags_folded_top": [
+      [
+        "myudn",
+        3
+      ],
+      [
+        "蔡英文",
+        3
+      ],
+      [
+        "朱立倫",
+        3
+      ],
+      [
+        "2016總統大選",
+        2
+      ],
+      [
+        "大中華",
+        1
+      ],
+      [
+        "evangelion",
+        1
+      ],
+      [
+        "新世紀福音戰士",
+        1
+      ],
+      [
+        "國民黨",
+        1
+      ],
+      [
+        "選舉",
+        1
+      ],
+      [
+        "政治ntd",
+        1
+      ]
+    ],
+    "n_with_hashtag": 7,
+    "waves": {
+      "expansion_2016": 17,
+      "expansion_30d_fill": 21
+    },
+    "pct_pos": 0.2895,
+    "pct_neg": 0.7105,
+    "dpp_n": 12,
+    "dpp_mean": -0.5881,
+    "kmt_n": 16,
+    "kmt_mean": -0.3646,
+    "dpp_minus_kmt": -0.2235,
+    "win_side": "DPP",
+    "lose_side": "KMT",
+    "win_mean": -0.5881,
+    "win_n": 12,
+    "lose_mean": -0.3646,
+    "lose_n": 16,
+    "camp_diff_win_minus_lose": -0.2235,
+    "top20": [
+      {
+        "post_id": "687996488673181696",
+        "local_date": "2016-01-15",
+        "utc": "2016-01-15T13:55:19.000Z",
+        "entity": "宋楚瑜",
+        "side": "PFP",
+        "sentiment": -0.843,
+        "engagement": 2,
+        "like_count": 1,
+        "retweet_count": 0,
+        "username": "dryadb43738",
+        "name": "最後一哩鹿( ⓛ ω ⓛ🌈)🌸 ",
+        "followers": null,
+        "text_preview": "今天和香港同事聊到投票，問他對這次選舉有什麼感覺。  「我覺得宋楚瑜好可憐每次都選不到，我都想投他了。」"
+      },
+      {
+        "post_id": "688016537387724800",
+        "local_date": "2016-01-15",
+        "utc": "2016-01-15T15:14:59.000Z",
+        "entity": "宋楚瑜",
+        "side": "PFP",
+        "sentiment": -0.86,
+        "engagement": 1,
+        "like_count": 1,
+        "retweet_count": 0,
+        "username": "newtalk_tw",
+        "name": "Newtalk 新聞｜Newtalk news",
+        "followers": null,
+        "text_preview": "宋楚瑜說，當選後要推動二輪選舉制，讓真正擁有過半數民意的總統來領導國家，才不會陷於政黨惡鬥，讓人才「都出不來」。"
+      },
+      {
+        "post_id": "684388764962152448",
+        "local_date": "2016-01-05",
+        "utc": "2016-01-05T14:59:31.000Z",
+        "entity": "朱立倫",
+        "side": "KMT",
+        "sentiment": -0.139,
+        "engagement": 1,
+        "like_count": 1,
+        "retweet_count": 0,
+        "username": "udn_tw",
+        "name": "聯合新聞網",
+        "followers": null,
+        "text_preview": "「支持朱立倫，就是支持馬英九」看板 板橋現蹤: 「支持朱立倫，就是支持馬英九」總統級新型反輔選看板現身新北市板橋區，市議員何博文今天在新北市議會後方、文化路巷內懸掛1面藍底白字的大型看板，他晚間表示，國民黨總統候選人朱立倫行事風格…"
+      },
+      {
+        "post_id": "684388760612683776",
+        "local_date": "2016-01-05",
+        "utc": "2016-01-05T14:59:30.000Z",
+        "entity": "朱立倫",
+        "side": "KMT",
+        "sentiment": -0.86,
+        "engagement": 1,
+        "like_count": 1,
+        "retweet_count": 0,
+        "username": "udn_tw",
+        "name": "聯合新聞網",
+        "followers": null,
+        "text_preview": "呼喚沉默力量 胡志強：放棄會更生氣: 國民黨總統候選人朱立倫競選總部主委胡志強今晚在中天電視「新聞深喉嚨」對談時，向藍營支持者喊話說，不論失望票、憤怒票、抗議票，「生氣不能放棄，放棄會更生氣。」有人說，國民黨不倒，台灣不會好，胡志…"
+      },
+      {
+        "post_id": "684355035329900545",
+        "local_date": "2016-01-05",
+        "utc": "2016-01-05T12:45:29.000Z",
+        "entity": "朱立倫",
+        "side": "KMT",
+        "sentiment": -1.0,
+        "engagement": 1,
+        "like_count": 1,
+        "retweet_count": 0,
+        "username": "udn_tw",
+        "name": "聯合新聞網",
+        "followers": null,
+        "text_preview": "民進黨：朱立倫縱容國民黨餐會賄選: 萬人餐會是「尾牙」？民進黨律師團召集人顧立雄律師、反賄選督導小組執行長連立堅律師、立委李應元及黨發言人邱莉莉5日再度召開記者會，先質疑，距離大選只剩下11天，近期卻連續爆發多起賄選案件，但國民黨…"
+      },
+      {
+        "post_id": "684295031893716992",
+        "local_date": "2016-01-05",
+        "utc": "2016-01-05T08:47:03.000Z",
+        "entity": "朱立倫",
+        "side": "KMT",
+        "sentiment": -0.855,
+        "engagement": 1,
+        "like_count": 1,
+        "retweet_count": 0,
+        "username": "udn_tw",
+        "name": "聯合新聞網",
+        "followers": null,
+        "text_preview": "朱立倫：應還給台灣慰安婦一個公道: 國民黨總統候選人朱立倫今天表示，慰安婦是人權議題，也是歷史真相議題，政府與各黨派都應團結起來，強烈要求日本還給台灣慰安婦一個公道。..."
+      },
+      {
+        "post_id": "688026270429491200",
+        "local_date": "2016-01-15",
+        "utc": "2016-01-15T15:53:40.000Z",
+        "entity": "朱立倫",
+        "side": "KMT",
+        "sentiment": -0.72,
+        "engagement": 0,
+        "like_count": 0,
+        "retweet_count": 0,
+        "username": "SixDNews",
+        "name": "明镜新闻台（明镜集团）",
+        "followers": null,
+        "text_preview": "向泛藍喊話   朱立倫：只要分裂就會失敗: 選前之夜最後催票，中國國民黨總統候選人朱立倫今天向泛藍喊話，過去20年來只要分裂，就會失敗，大家系出同源、莫忘初衷，呼籲大家團結支持朱立倫、國民黨。  國民黨的選前之夜在新北市..."
+      },
+      {
+        "post_id": "688024710915985409",
+        "local_date": "2016-01-15",
+        "utc": "2016-01-15T15:47:28.000Z",
+        "entity": "朱立倫",
+        "side": "KMT",
+        "sentiment": 1.0,
+        "engagement": 0,
+        "like_count": 0,
+        "retweet_count": 0,
+        "username": "udn_tw",
+        "name": "聯合新聞網",
+        "followers": null,
+        "text_preview": "朱選前之夜╱朱立倫選前新北造勢 周美青獻擁抱: 選前之夜國民黨總統候選人朱立倫在新北舉辦造勢大會，總統夫人周美青現身擁抱朱立倫與妻子高婉倩場面溫馨，最後眾人一同大合唱營造團結氣勢。..."
+      },
+      {
+        "post_id": "688010333122854918",
+        "local_date": "2016-01-15",
+        "utc": "2016-01-15T14:50:20.000Z",
+        "entity": "朱立倫",
+        "side": "KMT",
+        "sentiment": -0.765,
+        "engagement": 0,
+        "like_count": 0,
+        "retweet_count": 0,
+        "username": "rthk_news",
+        "name": "香港電台新聞頻道",
+        "followers": null,
+        "text_preview": "朱立倫：明天選舉關乎台灣及下一代未來 #大中華  \nFri, 15 Jan 2016 22:45:30 +0800"
+      },
+      {
+        "post_id": "688009578114629633",
+        "local_date": "2016-01-15",
+        "utc": "2016-01-15T14:47:20.000Z",
+        "entity": "朱立倫",
+        "side": "KMT",
+        "sentiment": 1.0,
+        "engagement": 0,
+        "like_count": 0,
+        "retweet_count": 0,
+        "username": "AllTheNewsIsNow",
+        "name": "🈂️🍆✊🤜🏾The Ambiguously Gay Duo Movie🤛🏾✊🍆🈂️",
+        "followers": null,
+        "text_preview": "#myudn 朱立倫選前新北造勢 周美青獻擁抱: 選前之夜國民黨總統候選人朱立倫在新北舉辦造勢大會，總統夫人周美青現身擁抱朱立倫與妻子高婉倩場面溫馨，最後眾人一同大合唱營造團結氣勢。..."
+      },
+      {
+        "post_id": "688007770889654272",
+        "local_date": "2016-01-15",
+        "utc": "2016-01-15T14:40:09.000Z",
+        "entity": "朱立倫",
+        "side": "KMT",
+        "sentiment": -0.86,
+        "engagement": 0,
+        "like_count": 0,
+        "retweet_count": 0,
+        "username": "jessling86",
+        "name": "I Love TVB",
+        "followers": null,
+        "text_preview": "訴求泛藍團結 朱喊話：選後找回親民黨和新黨: 選前最後一夜，國民黨今晚在新北市舉辦造勢晚會，國民黨總統候選人朱立倫向親民黨、新黨等泛藍陣營喊話，呼"
+      },
+      {
+        "post_id": "688004312396517376",
+        "local_date": "2016-01-15",
+        "utc": "2016-01-15T14:26:25.000Z",
+        "entity": "宋楚瑜",
+        "side": "PFP",
+        "sentiment": 1.0,
+        "engagement": 0,
+        "like_count": 0,
+        "retweet_count": 0,
+        "username": "you665353",
+        "name": "海藍天",
+        "followers": null,
+        "text_preview": "台灣全民百姓為了台灣全民百姓孩子們有好將來好未來不管1月16日雨下的有多大請多穿保暖衣帶著雨傘或穿雨衣一定要去投選我們的總統宋楚瑜宋幸福台灣全民百姓孩子們宋福宋加油  謝謝台灣全民百姓為台灣全民百姓孩子們有好將來好未來..."
+      },
+      {
+        "post_id": "687993704892612609",
+        "local_date": "2016-01-15",
+        "utc": "2016-01-15T13:44:16.000Z",
+        "entity": "宋楚瑜",
+        "side": "PFP",
+        "sentiment": 1.0,
+        "engagement": 0,
+        "like_count": 0,
+        "retweet_count": 0,
+        "username": "AllTheNewsIsNow",
+        "name": "🈂️🍆✊🤜🏾The Ambiguously Gay Duo Movie🤛🏾✊🍆🈂️",
+        "followers": null,
+        "text_preview": "#myudn 李鴻源轟藍綠 投宋瑩配買橘色保險: 親民黨正副總統候選人宋瑩配，今晚在台北田徑場舉辦選前之夜，內政部前部長、宋楚瑜團隊幕僚李鴻源喊話，「16年前，民進黨當選，你們贏了嗎？8年前，國民黨當選，你們贏了嗎」，希..."
+      },
+      {
+        "post_id": "687981136040071168",
+        "local_date": "2016-01-15",
+        "utc": "2016-01-15T12:54:19.000Z",
+        "entity": "宋楚瑜",
+        "side": "PFP",
+        "sentiment": 0.139,
+        "engagement": 0,
+        "like_count": 0,
+        "retweet_count": 0,
+        "username": "ud83xji4g",
+        "name": "Cow Lo",
+        "followers": null,
+        "text_preview": "2016總統大選／宋楚瑜 徐欣瑩 選前之夜"
+      },
+      {
+        "post_id": "687974017756610560",
+        "local_date": "2016-01-15",
+        "utc": "2016-01-15T12:26:02.000Z",
+        "entity": "宋楚瑜",
+        "side": "PFP",
+        "sentiment": -0.999,
+        "engagement": 0,
+        "like_count": 0,
+        "retweet_count": 0,
+        "username": "SixDNews",
+        "name": "明镜新闻台（明镜集团）",
+        "followers": null,
+        "text_preview": "台灣總統大選選前之夜：宋楚瑜陣營力圖最後衝刺: 《明鏡郵報》駐台北記者　郭欣華  台灣總統大選進入最後倒數計時，記者來到候選人宋楚瑜選前之夜造勢晚會謝場，除了黨工把握最後機會將募款小物清空外，現場也已部署警力，目前晚會已..."
+      },
+      {
+        "post_id": "687973196734177280",
+        "local_date": "2016-01-15",
+        "utc": "2016-01-15T12:22:46.000Z",
+        "entity": "宋楚瑜",
+        "side": "PFP",
+        "sentiment": 0.139,
+        "engagement": 0,
+        "like_count": 0,
+        "retweet_count": 0,
+        "username": "t84001211",
+        "name": "唐友平",
+        "followers": null,
+        "text_preview": "2016總統大選／宋楚瑜 徐欣瑩 選前之夜"
+      },
+      {
+        "post_id": "687970477193625600",
+        "local_date": "2016-01-15",
+        "utc": "2016-01-15T12:11:58.000Z",
+        "entity": "宋楚瑜",
+        "side": "PFP",
+        "sentiment": -0.825,
+        "engagement": 0,
+        "like_count": 0,
+        "retweet_count": 0,
+        "username": "MingJingNews",
+        "name": "明鏡新聞網",
+        "followers": null,
+        "text_preview": "台灣總統大選選前之夜：宋楚瑜陣營力圖最後衝刺: 宋營把握造勢晚會的最後機會將募款小物清空。   宋楚瑜選前造勢晚會已佈署警力。 宋營選前之夜即將於七點開始，現場舞台進行最後彩排。 現場湧進多輛從台南新營北上參加宋營選前之..."
+      },
+      {
+        "post_id": "687963502250573825",
+        "local_date": "2016-01-15",
+        "utc": "2016-01-15T11:44:15.000Z",
+        "entity": "宋楚瑜",
+        "side": "PFP",
+        "sentiment": -0.825,
+        "engagement": 0,
+        "like_count": 0,
+        "retweet_count": 0,
+        "username": "MingXingNews",
+        "name": "世界名人網",
+        "followers": null,
+        "text_preview": "台灣總統大選選前之夜：宋楚瑜陣營力圖最後衝刺: 宋營把握造勢晚會的最後機會將募款小物清空。   宋楚瑜選前造勢晚會已佈署警力。 宋營選前之夜即將於七點開始，現場舞台進行最後彩排。 現場湧進多輛從台南新營北上參加宋營選前之..."
+      },
+      {
+        "post_id": "687960298154676224",
+        "local_date": "2016-01-15",
+        "utc": "2016-01-15T11:31:31.000Z",
+        "entity": "宋楚瑜",
+        "side": "PFP",
+        "sentiment": -1.0,
+        "engagement": 0,
+        "like_count": 0,
+        "retweet_count": 0,
+        "username": "wh07101234",
+        "name": "Morita",
+        "followers": null,
+        "text_preview": "【選前之夜】  幾個月以來的選舉路，也終於要畫下句點。  這一夜，讓我們手牽手，心連心，風雨生信心。我們永遠不會忘記我們為何而戰，為誰而戰。  改變 從自己開始  3號宋楚瑜  跟我一起來吧!..."
+      },
+      {
+        "post_id": "687954420617719809",
+        "local_date": "2016-01-15",
+        "utc": "2016-01-15T11:08:10.000Z",
+        "entity": "宋楚瑜",
+        "side": "PFP",
+        "sentiment": 0.905,
+        "engagement": 0,
+        "like_count": 0,
+        "retweet_count": 0,
+        "username": "jessling86",
+        "name": "I Love TVB",
+        "followers": null,
+        "text_preview": "宋瑩配造勢晚會今晚7時登場 宋鎮邁再為爸站台: 親民黨總統候選人宋楚瑜與民國黨副總統候選人徐欣瑩「宋瑩配」，今晚7時將在台北田徑場舉行選前之夜造勢晚"
+      }
+    ]
+  },
+  "TW2020": {
+    "country": "TW",
+    "year": 2020,
+    "window_local": "2019-12-12..2020-01-10",
+    "election_day": "2020-01-11",
+    "timezone": "Asia/Taipei",
+    "n_unique_posts": 192,
+    "n_entity_rows": 211,
+    "overall_mean": -0.4257,
+    "days": [
+      "2020-01-01",
+      "2020-01-02",
+      "2020-01-03",
+      "2020-01-04",
+      "2020-01-05",
+      "2020-01-06",
+      "2020-01-07",
+      "2020-01-08",
+      "2020-01-09",
+      "2020-01-10"
+    ],
+    "n_days": 10,
+    "day_counts": {
+      "2020-01-01": 8,
+      "2020-01-02": 6,
+      "2020-01-03": 7,
+      "2020-01-04": 2,
+      "2020-01-05": 1,
+      "2020-01-06": 3,
+      "2020-01-07": 4,
+      "2020-01-08": 3,
+      "2020-01-09": 28,
+      "2020-01-10": 130
+    },
+    "hashtags_raw_top": [
+      [
+        "蔡英文",
+        12
+      ],
+      [
+        "台灣選舉",
+        10
+      ],
+      [
+        "民進黨",
+        9
+      ],
+      [
+        "TaiwanElection",
+        7
+      ],
+      [
+        "台灣大選",
+        7
+      ],
+      [
+        "韓國瑜",
+        6
+      ],
+      [
+        "台灣",
+        5
+      ],
+      [
+        "國民黨",
+        4
+      ],
+      [
+        "Taiwan2020",
+        3
+      ],
+      [
+        "TaiwanVotes",
+        3
+      ]
+    ],
+    "hashtags_folded_top": [
+      [
+        "蔡英文",
+        12
+      ],
+      [
+        "台灣選舉",
+        10
+      ],
+      [
+        "民進黨",
+        9
+      ],
+      [
+        "taiwanelection",
+        7
+      ],
+      [
+        "台灣大選",
+        7
+      ],
+      [
+        "韓國瑜",
+        6
+      ],
+      [
+        "台灣",
+        5
+      ],
+      [
+        "國民黨",
+        4
+      ],
+      [
+        "taiwan2020",
+        3
+      ],
+      [
+        "taiwanvotes",
+        3
+      ]
+    ],
+    "n_with_hashtag": 62,
+    "waves": {
+      "pilot_2020_2024": 10,
+      "expansion_more_pages_2020_2024": 168,
+      "expansion_30d_fill": 14
+    },
+    "pct_pos": 0.2396,
+    "pct_neg": 0.7448,
+    "dpp_n": 88,
+    "dpp_mean": -0.3932,
+    "kmt_n": 47,
+    "kmt_mean": -0.4149,
+    "dpp_minus_kmt": 0.0217,
+    "win_side": "DPP",
+    "lose_side": "KMT",
+    "win_mean": -0.3932,
+    "win_n": 88,
+    "lose_mean": -0.4149,
+    "lose_n": 47,
+    "camp_diff_win_minus_lose": 0.0217,
+    "top20": [
+      {
+        "post_id": "1215658045369245696",
+        "local_date": "2020-01-10",
+        "utc": "2020-01-10T15:33:58.000Z",
+        "entity": "蔡英文",
+        "side": "DPP",
+        "sentiment": -0.86,
+        "engagement": 794,
+        "like_count": 708,
+        "retweet_count": 10,
+        "username": "Anze_Ke",
+        "name": "zeze",
+        "followers": null,
+        "text_preview": "明天都乖乖回去投票！ 總統3號當選就抽人伸進來取暖🍆  #0111返鄉投票 #年輕人投起來 #總統投3號蔡英文🏳️‍🌈"
+      },
+      {
+        "post_id": "1214952005178970113",
+        "local_date": "2020-01-09",
+        "utc": "2020-01-08T16:48:25.000Z",
+        "entity": "兩岸",
+        "side": "TOPIC",
+        "sentiment": -1.0,
+        "engagement": 740,
+        "like_count": 463,
+        "retweet_count": 78,
+        "username": "RealHaonian",
+        "name": "Real 辛灏年",
+        "followers": null,
+        "text_preview": "台灣大選到了。 許多台友問我這個沒有選舉權的人，要我表示看法。 我想反正都要捱兩邊罵，那就再捱一次吧！ 我的意見是： 從國民黨的歷史功績和行政能力看，應該選國民黨。至於韓是個什麼貨色，也就不用管了。 從目前的抗共立場和兩岸政策看，應該選民進黨，至於蔡英文是不是要台獨，那就暫且不問吧！"
+      },
+      {
+        "post_id": "1212390754187956226",
+        "local_date": "2020-01-01",
+        "utc": "2020-01-01T15:10:55.000Z",
+        "entity": "蔡英文",
+        "side": "DPP",
+        "sentiment": -0.969,
+        "engagement": 689,
+        "like_count": 572,
+        "retweet_count": 86,
+        "username": "ltshijie",
+        "name": "LT 視界",
+        "followers": 380032,
+        "text_preview": "這個「小女生」日後體現出的堅毅，讓很多他的男性對手汗顏。蔡英文如果為了連任，本可以將很多有爭議的法案放在第二個任期再推出，但是蔡英文似乎看到有比選舉更重要的國家利益。比如年金改革、同性婚姻、反滲透法等。"
+      },
+      {
+        "post_id": "1215640962241679361",
+        "local_date": "2020-01-10",
+        "utc": "2020-01-10T14:26:05.000Z",
+        "entity": "經濟",
+        "side": "TOPIC",
+        "sentiment": -1.0,
+        "engagement": 370,
+        "like_count": 331,
+        "retweet_count": 37,
+        "username": "sukiyakiaki",
+        "name": "伊坂蟹太郎🌈",
+        "followers": null,
+        "text_preview": "現在看東京電視台的新聞節目，竟然直接開一個專題在探討台灣去年開始台商回流，經濟轉好的現象，從中國觀光客減少，總觀光人口卻依然增長，到工廠用地需求大增這種關鍵細部都講到了，接著第二則直接現場連線駐台特派記者，切入明天的大選，影片「只有」播放蔡英文的造勢大會演講片段"
+      },
+      {
+        "post_id": "1215606760204931073",
+        "local_date": "2020-01-10",
+        "utc": "2020-01-10T12:10:11.000Z",
+        "entity": "民進黨",
+        "side": "DPP",
+        "sentiment": -0.995,
+        "engagement": 287,
+        "like_count": 232,
+        "retweet_count": 40,
+        "username": "caojitw",
+        "name": "草祭",
+        "followers": null,
+        "text_preview": "台灣有小英這麽親民、可愛的總統，是全體台灣人的福氣! 幸虧有了小英，台灣這幾年才沒被習共的\"一國兩制\"强奸成功，保住了台灣的民主自由，沒讓台灣變成香港，幷使台灣經濟成長重新成爲亞洲四小龍之首，也使台灣在國際上日益受到美、日、歐盟等西方國家的尊重。 票投小英和民進黨，台灣才能更繁榮!"
+      },
+      {
+        "post_id": "1215593283017007106",
+        "local_date": "2020-01-10",
+        "utc": "2020-01-10T11:16:37.000Z",
+        "entity": "民進黨",
+        "side": "DPP",
+        "sentiment": -0.906,
+        "engagement": 282,
+        "like_count": 228,
+        "retweet_count": 40,
+        "username": "caojitw",
+        "name": "草祭",
+        "followers": null,
+        "text_preview": "明天是台灣大選日，是台灣實現民主以來最重要的一次選舉，它不僅關係到台灣的未來，更關乎台灣年青人的未來。爲了不讓今日香港變成明日台灣，不讓中共以\"一國兩制\"統一台灣，每個台灣年青人一定要出來投票，將你們對台灣和自由民主的愛，轉化爲每一張選票，票投小英和民進黨，下架國民黨，與中共説NO。"
+      },
+      {
+        "post_id": "1215594646295826432",
+        "local_date": "2020-01-10",
+        "utc": "2020-01-10T11:22:02.000Z",
+        "entity": "國民黨",
+        "side": "KMT",
+        "sentiment": 0.86,
+        "engagement": 211,
+        "like_count": 165,
+        "retweet_count": 43,
+        "username": "phiphicake",
+        "name": "錐錐島的小安",
+        "followers": null,
+        "text_preview": "昨天韓國瑜評論美國和伊拉克關係，說穆罕默德是文盲。  今天蔡正元評論王立強案，說澳洲人的祖先是罪犯，罪犯的後代，還包庇騙子。  不要說如果選上總統就代表國家了，這些國民黨人根本應該要被禁止跟外國人講話。"
+      },
+      {
+        "post_id": "1215653512194846721",
+        "local_date": "2020-01-10",
+        "utc": "2020-01-10T15:15:57.000Z",
+        "entity": "民進黨",
+        "side": "DPP",
+        "sentiment": -0.346,
+        "engagement": 110,
+        "like_count": 89,
+        "retweet_count": 18,
+        "username": "tw_reporter_org",
+        "name": "報導者 The Reporter",
+        "followers": null,
+        "text_preview": "#即時【#蔡英文 台北選前之夜 呼籲支持者團結不要分票】 民進黨今晚同時在北中南三地舉辦造勢晚會，總統候選人蔡英文則在高雄場演講結束後直奔台北，她在凱達格蘭大道「團結台灣民主勝利之夜」晚會上，細數政績，高喊「3張選票顧台灣」，籲支持者不要分散力量，團結支持「護國保台第一品牌」民進黨。"
+      },
+      {
+        "post_id": "1215605784198840321",
+        "local_date": "2020-01-10",
+        "utc": "2020-01-10T12:06:18.000Z",
+        "entity": "民進黨",
+        "side": "DPP",
+        "sentiment": -1.0,
+        "engagement": 99,
+        "like_count": 72,
+        "retweet_count": 20,
+        "username": "PassionTimes",
+        "name": "PassionTimes 熱血時報",
+        "followers": null,
+        "text_preview": "【台灣大選直擊：蔡英文造勢大會】凱道爆滿  台灣總統大選將於明日舉行，民進黨候選人蔡英文今晚在台北的凱達格蘭大道舉行造勢大會。  雖然未正式開始，但現場已經塞爆。（6:40 PM）"
+      },
+      {
+        "post_id": "1215619291996880896",
+        "local_date": "2020-01-10",
+        "utc": "2020-01-10T12:59:58.000Z",
+        "entity": "民進黨",
+        "side": "DPP",
+        "sentiment": -0.989,
+        "engagement": 87,
+        "like_count": 68,
+        "retweet_count": 11,
+        "username": "ltshijie",
+        "name": "LT 視界",
+        "followers": 380032,
+        "text_preview": "1.11台灣大選就要開始了。這次台灣選票內容很多，有台灣網友推薦了一個幫助記憶的提示：圓周率，3.14 即總統投票3號（蔡英文賴清德），政黨投票14號（民進黨）"
+      },
+      {
+        "post_id": "1215662955171176448",
+        "local_date": "2020-01-10",
+        "utc": "2020-01-10T15:53:29.000Z",
+        "entity": "蔡英文",
+        "side": "DPP",
+        "sentiment": 1.0,
+        "engagement": 80,
+        "like_count": 62,
+        "retweet_count": 14,
+        "username": "ttingxiao",
+        "name": "小婷",
+        "followers": null,
+        "text_preview": "蔡英文拜票籲勿仇恨 掃街遇民眾撐香港  週五，蔡英文回防雙北，進行最後的車隊掃街，途中還有人拿著Stand With Hongkong的橫幅撐香港。蔡英文呼籲選民不要仇恨對手的支持者，要用愛和團結來選舉。"
+      },
+      {
+        "post_id": "1215655615764357121",
+        "local_date": "2020-01-10",
+        "utc": "2020-01-10T15:24:19.000Z",
+        "entity": "民進黨",
+        "side": "DPP",
+        "sentiment": -1.0,
+        "engagement": 76,
+        "like_count": 68,
+        "retweet_count": 5,
+        "username": "JamesHsiehtw",
+        "name": "James Hsieh",
+        "followers": null,
+        "text_preview": "我想你們一定不懂住在藍獸人聖盔谷的感受  有個蔡沐霖可以投就已經是台灣贏了  過去幾次選舉都是立委選單直接蓋某人臉蓋得滿滿的  感謝民進黨給我一個可以投的正確對象"
+      },
+      {
+        "post_id": "1215656591346659328",
+        "local_date": "2020-01-10",
+        "utc": "2020-01-10T15:28:11.000Z",
+        "entity": "民進黨",
+        "side": "DPP",
+        "sentiment": -1.0,
+        "engagement": 67,
+        "like_count": 51,
+        "retweet_count": 15,
+        "username": "PassionTimes",
+        "name": "PassionTimes 熱血時報",
+        "followers": null,
+        "text_preview": "【蔡英文造勢大會】蔡英文出場  台灣總統大選將於明日舉行，民進黨候選人蔡英文今晚在台北的凱達格蘭大道舉行造勢大會。  大會高潮當然時競逐連任的蔡英文，以及副總統候選人賴清德出場。（9:55 PM）  #台灣選舉 #TaiwanElection"
+      },
+      {
+        "post_id": "1215593107078598662",
+        "local_date": "2020-01-10",
+        "utc": "2020-01-10T11:15:56.000Z",
+        "entity": "國民黨",
+        "side": "KMT",
+        "sentiment": 0.91,
+        "engagement": 67,
+        "like_count": 45,
+        "retweet_count": 9,
+        "username": "kuomintang",
+        "name": "中國國民黨 KMT",
+        "followers": null,
+        "text_preview": "It’s tomorrow. We need your votes to make changes in Taiwan.  Get Out the Vote!  總統 請投 2號國政配 政黨票 請投 9號中國國民黨   #TaiwanElection #MakeTsaiStepDown"
+      },
+      {
+        "post_id": "1215638162602545152",
+        "local_date": "2020-01-10",
+        "utc": "2020-01-10T14:14:58.000Z",
+        "entity": "民進黨",
+        "side": "DPP",
+        "sentiment": -0.823,
+        "engagement": 48,
+        "like_count": 36,
+        "retweet_count": 9,
+        "username": "BobFu4China",
+        "name": "Bob Fu 傅希秋",
+        "followers": null,
+        "text_preview": "台灣媒體配圖報導我們的觀選團：「蔡英文選前之夜 美國觀選人團到場觀看   民進黨總統候選人蔡英文選前之夜大造勢，下午時分美國觀選人團葉望輝等人到場觀看。記者許正宏／攝影」Taiwan Media reports about our delegation"
+      },
+      {
+        "post_id": "1215642965965754369",
+        "local_date": "2020-01-10",
+        "utc": "2020-01-10T14:34:03.000Z",
+        "entity": "民進黨",
+        "side": "DPP",
+        "sentiment": -0.963,
+        "engagement": 47,
+        "like_count": 34,
+        "retweet_count": 12,
+        "username": "d5b5a945198f44d",
+        "name": "只是個丁丁",
+        "followers": null,
+        "text_preview": "引文：目前大選最大的變數並不是得票率，而是立委席次，國民黨與民進黨膠著的十多席立委，只要些微的差距，就可能產生天翻地覆的結果，其中的關鍵之一在於反同勢力對於民進黨的反撲，經過前年公投的廣泛動員後，雙方壁壘分明，耳語動員依舊十分有效。"
+      },
+      {
+        "post_id": "1215619282932944897",
+        "local_date": "2020-01-10",
+        "utc": "2020-01-10T12:59:56.000Z",
+        "entity": "民進黨",
+        "side": "DPP",
+        "sentiment": -0.414,
+        "engagement": 42,
+        "like_count": 32,
+        "retweet_count": 8,
+        "username": "kocstar_wang",
+        "name": "kocstar wang",
+        "followers": null,
+        "text_preview": "為何要投政黨票及立委給民進黨？總統是民進黨的小英，那國會呢？立委難道還是要投以中國優先的國民黨嗎？ 圖一"
+      },
+      {
+        "post_id": "1215493414235459585",
+        "local_date": "2020-01-10",
+        "utc": "2020-01-10T04:39:47.000Z",
+        "entity": "經濟",
+        "side": "TOPIC",
+        "sentiment": -1.0,
+        "engagement": 31,
+        "like_count": 23,
+        "retweet_count": 7,
+        "username": "TISAtoromi",
+        "name": "長輩圖 vol.2",
+        "followers": null,
+        "text_preview": "報給長輩知！  ▶︎經濟部：…1月11日，也就是這個禮拜六舉行。而當你去投票時，台電公司會用以下方式，全力確保供電穩定： 　 1⃣ 編組應變小組 2⃣ 完成事前巡檢 3⃣ 備妥搶修人力 4⃣ 進駐選務機關　 5⃣ 設置緊急發電機  ⚠ P.S. 台電將在不影響同仁選舉投票權益下，安排各單位人員以輪班方式進駐支援。"
+      },
+      {
+        "post_id": "1215313667635286016",
+        "local_date": "2020-01-10",
+        "utc": "2020-01-09T16:45:32.000Z",
+        "entity": "經濟",
+        "side": "TOPIC",
+        "sentiment": -1.0,
+        "engagement": 30,
+        "like_count": 24,
+        "retweet_count": 2,
+        "username": "sumtingwong2019",
+        "name": "Jon Chan",
+        "followers": null,
+        "text_preview": "又一個避孕套被唾棄，台灣選總統你去幹嘛呢，回來做天使吧，千億黃色經濟圈，區議會立法會文宣工會組織大把工作等著你呢。"
+      },
+      {
+        "post_id": "1215153915420979200",
+        "local_date": "2020-01-09",
+        "utc": "2020-01-09T06:10:44.000Z",
+        "entity": "經濟",
+        "side": "TOPIC",
+        "sentiment": -1.0,
+        "engagement": 26,
+        "like_count": 21,
+        "retweet_count": 5,
+        "username": "hooPOJ",
+        "name": "Hō͘",
+        "followers": null,
+        "text_preview": "三組總統候選人，投誰？  投給有“台籍”候選人、正副都是的那一組，台灣人永遠的家就是台灣。  如果讓河南人或湖南人上位，就等著看台灣被貿易戰後的支那拖垮，等著比馬八年更壞的經濟，加上更嚴重的支那人滲透。  投給台灣人，才能證明“台灣是台灣人的台灣。”、“台灣人不是中共的龜孫子”。"
+      }
+    ]
+  },
+  "TW2024": {
+    "country": "TW",
+    "year": 2024,
+    "window_local": "2023-12-14..2024-01-12",
+    "election_day": "2024-01-13",
+    "timezone": "Asia/Taipei",
+    "n_unique_posts": 328,
+    "n_entity_rows": 389,
+    "overall_mean": -0.662,
+    "days": [
+      "2024-01-03",
+      "2024-01-04",
+      "2024-01-11",
+      "2024-01-12"
+    ],
+    "n_days": 4,
+    "day_counts": {
+      "2024-01-03": 9,
+      "2024-01-04": 35,
+      "2024-01-11": 2,
+      "2024-01-12": 282
+    },
+    "hashtags_raw_top": [
+      [
+        "三票民進黨",
+        32
+      ],
+      [
+        "柯文哲",
+        26
+      ],
+      [
+        "台灣大選",
+        25
+      ],
+      [
+        "賴清德",
+        21
+      ],
+      [
+        "侯友宜",
+        20
+      ],
+      [
+        "滅共是台灣唯一出路",
+        15
+      ],
+      [
+        "交棒篇",
+        12
+      ],
+      [
+        "美德贏台灣",
+        10
+      ],
+      [
+        "台灣",
+        10
+      ],
+      [
+        "在路上",
+        9
+      ]
+    ],
+    "hashtags_folded_top": [
+      [
+        "三票民進黨",
+        32
+      ],
+      [
+        "柯文哲",
+        26
+      ],
+      [
+        "台灣大選",
+        25
+      ],
+      [
+        "賴清德",
+        21
+      ],
+      [
+        "侯友宜",
+        20
+      ],
+      [
+        "滅共是台灣唯一出路",
+        15
+      ],
+      [
+        "交棒篇",
+        12
+      ],
+      [
+        "美德贏台灣",
+        10
+      ],
+      [
+        "台灣",
+        10
+      ],
+      [
+        "在路上",
+        9
+      ]
+    ],
+    "n_with_hashtag": 133,
+    "waves": {
+      "pilot_2020_2024": 99,
+      "expansion_more_pages_2020_2024": 185,
+      "expansion_30d_fill": 44
+    },
+    "pct_pos": 0.1402,
+    "pct_neg": 0.8567,
+    "dpp_n": 137,
+    "dpp_mean": -0.6739,
+    "kmt_n": 119,
+    "kmt_mean": -0.619,
+    "dpp_minus_kmt": -0.0549,
+    "win_side": "DPP",
+    "lose_side": "KMT",
+    "win_mean": -0.6739,
+    "win_n": 137,
+    "lose_mean": -0.619,
+    "lose_n": 119,
+    "camp_diff_win_minus_lose": -0.0549,
+    "top20": [
+      {
+        "post_id": "1742615919388446994",
+        "local_date": "2024-01-04",
+        "utc": "2024-01-03T18:36:26.000Z",
+        "entity": "侯友宜",
+        "side": "KMT",
+        "sentiment": -1.0,
+        "engagement": 7504,
+        "like_count": 5939,
+        "retweet_count": 1417,
+        "username": "winosaur32286",
+        "name": "Winosaur",
+        "followers": null,
+        "text_preview": "很多人不知道，當年採取強勢攻堅抓鄭南榕，害他自焚而死的，就是侯友宜。  鄭南榕用生命爭取捍衛台灣人有言論自由。 經過這麼多年，我們的確有了各種自由，能投票、甚至「人類自由指數」拿到亞洲第一。  但當年的加害者，厚著臉皮選總統。 沒有一句歉意。 不諷刺嗎? 畸形的國家，畸形的國民黨。"
+      },
+      {
+        "post_id": "1745824668840550639",
+        "local_date": "2024-01-12",
+        "utc": "2024-01-12T15:06:51.000Z",
+        "entity": "民進黨",
+        "side": "DPP",
+        "sentiment": -0.985,
+        "engagement": 3849,
+        "like_count": 3676,
+        "retweet_count": 113,
+        "username": "winosaur32286",
+        "name": "Winosaur",
+        "followers": null,
+        "text_preview": "各位觀眾！這位即將是我國副總統！❤️  #三票民進黨"
+      },
+      {
+        "post_id": "1745806991069741494",
+        "local_date": "2024-01-12",
+        "utc": "2024-01-12T13:56:36.000Z",
+        "entity": "柯文哲",
+        "side": "TPP",
+        "sentiment": -0.486,
+        "engagement": 2381,
+        "like_count": 1919,
+        "retweet_count": 126,
+        "username": "KP_Taiwan",
+        "name": "柯文哲 Ko Wen-Je",
+        "followers": null,
+        "text_preview": "投票前這一夜，我們終於來到總統府前的凱道上，小草們圍繞著景福門，一路佈滿信義路、仁愛路。"
+      },
+      {
+        "post_id": "1745810297275969615",
+        "local_date": "2024-01-12",
+        "utc": "2024-01-12T14:09:45.000Z",
+        "entity": "國民黨",
+        "side": "KMT",
+        "sentiment": -0.86,
+        "engagement": 2314,
+        "like_count": 2101,
+        "retweet_count": 147,
+        "username": "KTCho_TW",
+        "name": "卓冠廷 Cho Kuan-Ting",
+        "followers": null,
+        "text_preview": "環島一趟，看見狹縫之中也有川流。  這一趟共計100個小時、1000多公里、歷經五天四夜的環島行，在今天畫下了句點。  很累嗎？我覺得超累的。阿川更累。 但值得嗎？我其實沒有猶豫，真的很值得。  就像 #小英總統"
+      },
+      {
+        "post_id": "1745813760777109557",
+        "local_date": "2024-01-12",
+        "utc": "2024-01-12T14:23:30.000Z",
+        "entity": "民進黨",
+        "side": "DPP",
+        "sentiment": -1.0,
+        "engagement": 1228,
+        "like_count": 1201,
+        "retweet_count": 18,
+        "username": "thehollowwomen",
+        "name": "空心小海豹",
+        "followers": null,
+        "text_preview": "為了自己的身心狀況穩定，我這次選舉都沒有向任何人拉票（很抱歉） 但現在就是最後了，必須要來亮票 因為絕對不想看到韓國瑜當立法院長，我的選票集中給民進黨  總統✌️賴蕭 立委✌️鄭運鵬 政黨票🤙民進黨  明天一起去投票吧。"
+      },
+      {
+        "post_id": "1745828015886733371",
+        "local_date": "2024-01-12",
+        "utc": "2024-01-12T15:20:09.000Z",
+        "entity": "國民黨",
+        "side": "KMT",
+        "sentiment": -0.842,
+        "engagement": 1102,
+        "like_count": 991,
+        "retweet_count": 50,
+        "username": "wenzhaocomment",
+        "name": "文昭談古論今",
+        "followers": null,
+        "text_preview": "今晚（1月12日）是台灣的選前之夜，也是選舉嘉年華的高潮，藍綠白三方都有大規模造勢活動，都卯足了勁兒。我也卯足了勁兒，幾個黨的造勢現場都挨個兒跑了一遍，發現幾個黨的現場各有特色。這是國民黨在新北市板橋區的造勢現場。"
+      },
+      {
+        "post_id": "1745824395556458561",
+        "local_date": "2024-01-12",
+        "utc": "2024-01-12T15:05:46.000Z",
+        "entity": "民進黨",
+        "side": "DPP",
+        "sentiment": -0.947,
+        "engagement": 936,
+        "like_count": 876,
+        "retweet_count": 54,
+        "username": "WeicheHuang",
+        "name": "黃偉哲 Weiche Huang",
+        "followers": null,
+        "text_preview": "再過一小時 晚上十二點後就不能進行任何宣傳 最後這一小時 我們一起靜靜地，思考一下  有人認為，選舉是激情 有人認為，選舉是歡笑 有人認為，選舉是想發洩什麼  這些可能都對，也可能不只這些  投票，是讓期盼化為現實，讓好的成果繼續茁壯 投票，是拒絕惡意的侵擾，守護珍惜的人事與物"
+      },
+      {
+        "post_id": "1745837489410167018",
+        "local_date": "2024-01-12",
+        "utc": "2024-01-12T15:57:48.000Z",
+        "entity": "民進黨",
+        "side": "DPP",
+        "sentiment": -1.0,
+        "engagement": 882,
+        "like_count": 850,
+        "retweet_count": null,
+        "username": null,
+        "name": null,
+        "followers": null,
+        "text_preview": "罷韓大遊行4年了，高雄人不要韓國瑜！  台南人也不要謝龍介，萬年議員選不上立委，市長也無望！  台南高雄都不要的垃圾，你們收嗎？國民黨故意列在不分區直接塞給全台灣就是一種羞辱！  明天，再讓我們贏一次！  #三票民進黨信賴清德挺蕭美琴送王義川進國會"
+      },
+      {
+        "post_id": "1745777706875166968",
+        "local_date": "2024-01-12",
+        "utc": "2024-01-12T12:00:14.000Z",
+        "entity": "侯友宜",
+        "side": "KMT",
+        "sentiment": 1.0,
+        "engagement": 780,
+        "like_count": 598,
+        "retweet_count": null,
+        "username": null,
+        "name": null,
+        "followers": null,
+        "text_preview": "台湾大选投票将于1月13日进行，赖清德—萧美琴组合能否延续民进党执政，还是将由侯友宜—赵少康组合带领国民党重新上台，亦或是民众党的柯文哲—吴欣盈组合写下历史新一页？  BBC News 中文在台湾与你一起见证。我们将在周六台北时间18:30开始直播报导。欢迎锁定YouTube页面："
+      },
+      {
+        "post_id": "1745811730540986461",
+        "local_date": "2024-01-12",
+        "utc": "2024-01-12T14:15:26.000Z",
+        "entity": "民進黨",
+        "side": "DPP",
+        "sentiment": -1.0,
+        "engagement": 765,
+        "like_count": 623,
+        "retweet_count": 140,
+        "username": "woonuh",
+        "name": "𝙒",
+        "followers": null,
+        "text_preview": "「如果你會緊張 明天就一定要出門投票 　如果你很焦慮 現在就去拉票 　去投票才會贏 去投票我們就會贏  　世界的台灣就差你這一票 　一起走 一起拼 一起贏 　台灣要贏 民主要贏」  明天出門投票！三票民進黨！  總統票 ② 賴清德蕭美琴 立委票： 民進黨推薦候選人 政黨票 ⑥ 民進黨"
+      },
+      {
+        "post_id": "1745465653753262212",
+        "local_date": "2024-01-11",
+        "utc": "2024-01-11T15:20:15.000Z",
+        "entity": "兩岸",
+        "side": "TOPIC",
+        "sentiment": -0.86,
+        "engagement": 633,
+        "like_count": 548,
+        "retweet_count": 76,
+        "username": "watchoutTW",
+        "name": "沃草 Watchout",
+        "followers": null,
+        "text_preview": "#20200111歷史上的今天 ● 民進黨總統蔡英文以史上最高得票817萬票連任 ● ​ ​2024大選倒數2天，今天同時也是四年前2020大選的投票日。 ​ 📊2020年1月11日舉行第15任總統副總統選舉，也是台灣第7次的公民直選總統副總統。 ​ 結果，由民主進步黨推出的 #蔡英文、 #賴清德「英德配」以 817"
+      },
+      {
+        "post_id": "1745813922765316224",
+        "local_date": "2024-01-12",
+        "utc": "2024-01-12T14:24:09.000Z",
+        "entity": "民進黨",
+        "side": "DPP",
+        "sentiment": -0.999,
+        "engagement": 463,
+        "like_count": 429,
+        "retweet_count": 26,
+        "username": "Andyhsu38318000",
+        "name": "Andy hsu 🇺🇦",
+        "followers": null,
+        "text_preview": "去投票、就會贏！  有路咱沿路唱歌、無路咱蹽溪過嶺！  這條民主路，需要你我的一票！ #三票民進黨 #總統請投2號賴清德蕭美琴 #政黨票請投6號民進黨"
+      },
+      {
+        "post_id": "1742682248636461153",
+        "local_date": "2024-01-04",
+        "utc": "2024-01-03T23:00:00.000Z",
+        "entity": "賴清德",
+        "side": "DPP",
+        "sentiment": 0.901,
+        "engagement": 418,
+        "like_count": 336,
+        "retweet_count": 63,
+        "username": "twsunflower1450",
+        "name": "福爾摩沙向日葵",
+        "followers": 7428,
+        "text_preview": "賴清德表示，國民黨用中國介入這場選舉，全國民眾都看得很清楚，中國介入台灣的選舉不是只有這一次，但這一次是最嚴重的....  希望全國民眾父老鄉親堅定站出來，用神聖的選票，選對的人、走對的路，讓台灣繼續向前邁進。"
+      },
+      {
+        "post_id": "1745837267372114340",
+        "local_date": "2024-01-12",
+        "utc": "2024-01-12T15:56:55.000Z",
+        "entity": "民進黨",
+        "side": "DPP",
+        "sentiment": -0.987,
+        "engagement": 400,
+        "like_count": 389,
+        "retweet_count": null,
+        "username": null,
+        "name": null,
+        "followers": null,
+        "text_preview": "晚安台灣 一切平安  希望有一天不用再因亡國感投票 ✌️ #三票民進黨"
+      },
+      {
+        "post_id": "1745826125706829998",
+        "local_date": "2024-01-12",
+        "utc": "2024-01-12T15:12:38.000Z",
+        "entity": "國民黨",
+        "side": "KMT",
+        "sentiment": -1.0,
+        "engagement": 394,
+        "like_count": 322,
+        "retweet_count": 68,
+        "username": "epicurea_n",
+        "name": "E.",
+        "followers": null,
+        "text_preview": "「關注集中於台灣總統選舉 依結果恐成為韓國半導體產業機會」 「台灣選舉D-1 反中 親中 勢均力敵直至末盤」 「台灣選舉D-1 民進黨 vs 國民黨 末盤全力宣傳戰」 「明日美中代理戰台灣選舉 全世界安全經濟依結果動盪」 「台灣大選D-1 國際情勢依結果而有巨變」  這是韓國各家媒體的標題 你的選票很重要！"
+      },
+      {
+        "post_id": "1745827480022450293",
+        "local_date": "2024-01-12",
+        "utc": "2024-01-12T15:18:01.000Z",
+        "entity": "民進黨",
+        "side": "DPP",
+        "sentiment": 0.964,
+        "engagement": 389,
+        "like_count": 345,
+        "retweet_count": 40,
+        "username": "divid1245",
+        "name": "大和限時麵",
+        "followers": null,
+        "text_preview": "這個時代的年輕人們，似乎愈來愈難說出自己喜歡什麼。  就像在一群朋友面前，有人問你晚餐要吃什麼的時候，會下意識的回答：「都可以。」  深怕說出自己的想法之後，會連帶影響到其他人。  所以會習慣性的先等待，察言觀色之後，再讓其他人來主導事情的走向。  但，試著想像一個情境"
+      },
+      {
+        "post_id": "1745835171767845279",
+        "local_date": "2024-01-12",
+        "utc": "2024-01-12T15:48:35.000Z",
+        "entity": "賴清德",
+        "side": "DPP",
+        "sentiment": -1.0,
+        "engagement": 350,
+        "like_count": 333,
+        "retweet_count": null,
+        "username": null,
+        "name": null,
+        "followers": null,
+        "text_preview": "今天發最後一篇文。  我家人提到的賴清德鐵粉跟他拉票說「台灣人就是要投賴清德」。  我完全理解，只有賴清德會為台灣挺身而出。我希望台灣能一直是台灣人的台灣，我們都要負責任投下台灣的未來。  1/13出門投票。  三票民進黨，美德贏台灣。"
+      },
+      {
+        "post_id": "1745757145415757866",
+        "local_date": "2024-01-12",
+        "utc": "2024-01-12T10:38:32.000Z",
+        "entity": "兩岸",
+        "side": "TOPIC",
+        "sentiment": -0.997,
+        "engagement": 296,
+        "like_count": 279,
+        "retweet_count": 11,
+        "username": "winder368",
+        "name": "貴智",
+        "followers": null,
+        "text_preview": "你各位啊，祁家威歸隊了！！ #賴蕭配 #美德配  再過不到22小時就要開票啦！"
+      },
+      {
+        "post_id": "1745704069099122811",
+        "local_date": "2024-01-12",
+        "utc": "2024-01-12T07:07:38.000Z",
+        "entity": "侯友宜",
+        "side": "KMT",
+        "sentiment": -1.0,
+        "engagement": 251,
+        "like_count": 201,
+        "retweet_count": 49,
+        "username": "watchoutTW",
+        "name": "沃草 Watchout",
+        "followers": null,
+        "text_preview": "曹興誠：受中共操縱的政黨想取得台灣政權，讓臺灣變成香港、接受一國兩制 ​ 前中國國民黨總統 #馬英九 日前接受德國媒體《 #德國之聲》訪談，表示「習近平是否像拜登所說的是個獨裁者，在兩岸關係中並不重要」、「無論臺灣如何自衛都永遠無法抵禦與大陸的戰爭」，甚至提到「"
+      },
+      {
+        "post_id": "1745836777393549816",
+        "local_date": "2024-01-12",
+        "utc": "2024-01-12T15:54:58.000Z",
+        "entity": "民進黨",
+        "side": "DPP",
+        "sentiment": -1.0,
+        "engagement": 239,
+        "like_count": 223,
+        "retweet_count": 16,
+        "username": "YFtoBTS",
+        "name": "Young Forever BTS",
+        "followers": null,
+        "text_preview": "這次選舉攸關台灣未來，在這裡誠摯的拜託大家，請慎重思考後為台灣投下寶貴的一票，我們不要為了仇恨而投票。讓我們一起為自己心愛的國家，投下這一票。  羅智成「我心有所愛，不忍讓世界傾敗」  #三票民進黨  #美德贏台灣"
+      }
+    ]
+  },
+  "US2016": {
+    "country": "US",
+    "year": 2016,
+    "window_local": "2016-10-09..2016-11-07",
+    "election_day": "2016-11-08",
+    "timezone": "America/New_York",
+    "n_unique_posts": 131,
+    "n_entity_rows": 136,
+    "overall_mean": 0.0385,
+    "days": [
+      "2016-10-28",
+      "2016-11-07"
+    ],
+    "n_days": 2,
+    "day_counts": {
+      "2016-10-28": 48,
+      "2016-11-07": 83
+    },
+    "hashtags_raw_top": [
+      [
+        "Clinton",
+        5
+      ],
+      [
+        "Democrats",
+        5
+      ],
+      [
+        "MAGA",
+        4
+      ],
+      [
+        "Trump",
+        4
+      ],
+      [
+        "Election",
+        3
+      ],
+      [
+        "election",
+        3
+      ],
+      [
+        "election2016",
+        2
+      ],
+      [
+        "Vote",
+        2
+      ],
+      [
+        "VoteBlue",
+        2
+      ],
+      [
+        "CrookedHillary",
+        2
+      ]
+    ],
+    "hashtags_folded_top": [
+      [
+        "trump",
+        7
+      ],
+      [
+        "clinton",
+        6
+      ],
+      [
+        "election",
+        6
+      ],
+      [
+        "democrats",
+        6
+      ],
+      [
+        "maga",
+        4
+      ],
+      [
+        "election2016",
+        3
+      ],
+      [
+        "vote",
+        2
+      ],
+      [
+        "voteblue",
+        2
+      ],
+      [
+        "crookedhillary",
+        2
+      ],
+      [
+        "hillary",
+        2
+      ]
+    ],
+    "n_with_hashtag": 33,
+    "waves": {
+      "expansion_2016": 83,
+      "expansion_30d_fill": 48
+    },
+    "pct_pos": 0.374,
+    "pct_neg": 0.2977,
+    "dem_n": 71,
+    "dem_mean": 0.0775,
+    "gop_n": 65,
+    "gop_mean": 0.0064,
+    "dem_minus_gop": 0.0712,
+    "win_side": "GOP",
+    "lose_side": "DEM",
+    "win_mean": 0.0064,
+    "win_n": 65,
+    "lose_mean": 0.0775,
+    "lose_n": 71,
+    "camp_diff_win_minus_lose": -0.0711,
+    "top20": [
+      {
+        "post_id": "792150465983111168",
+        "local_date": "2016-10-28",
+        "utc": "2016-10-28T23:46:03.000Z",
+        "entity": "Trump",
+        "side": "GOP",
+        "sentiment": -0.852,
+        "engagement": 4164,
+        "like_count": 1877,
+        "retweet_count": 1887,
+        "username": "JenniferJJacobs",
+        "name": "Jennifer Jacobs",
+        "followers": 364814,
+        "text_preview": "Trump supporter Terri Rote arrested for voter fraud, a felony, for casting two ballots in the general election."
+      },
+      {
+        "post_id": "795777240780959744",
+        "local_date": "2016-11-07",
+        "utc": "2016-11-07T23:57:33.000Z",
+        "entity": "Trump",
+        "side": "GOP",
+        "sentiment": -0.542,
+        "engagement": 1488,
+        "like_count": 500,
+        "retweet_count": 900,
+        "username": "______LA_____",
+        "name": "صفير",
+        "followers": null,
+        "text_preview": "Fuck Trump Fuck Hillary but vote for that hoe Hillary."
+      },
+      {
+        "post_id": "795777796157149184",
+        "local_date": "2016-11-07",
+        "utc": "2016-11-07T23:59:46.000Z",
+        "entity": "Clinton",
+        "side": "DEM",
+        "sentiment": 0.0,
+        "engagement": 374,
+        "like_count": 223,
+        "retweet_count": 148,
+        "username": "bayleegriffinx",
+        "name": "bay",
+        "followers": null,
+        "text_preview": "Think about this before you vote for Hillary Clinton."
+      },
+      {
+        "post_id": "792147735143075840",
+        "local_date": "2016-10-28",
+        "utc": "2016-10-28T23:35:12.000Z",
+        "entity": "Trump",
+        "side": "GOP",
+        "sentiment": -0.737,
+        "engagement": 299,
+        "like_count": 157,
+        "retweet_count": 122,
+        "username": "JeffersonObama",
+        "name": "Jeff Gauvin",
+        "followers": 21702,
+        "text_preview": "FBI does nothing as Russian Intelligence interferes in the US election on behalf of Trump, but goes batshit over Weiner's dick pics."
+      },
+      {
+        "post_id": "792152229012762624",
+        "local_date": "2016-10-28",
+        "utc": "2016-10-28T23:53:03.000Z",
+        "entity": "Clinton",
+        "side": "DEM",
+        "sentiment": 0.0,
+        "engagement": 272,
+        "like_count": 136,
+        "retweet_count": 121,
+        "username": "JeffersonObama",
+        "name": "Jeff Gauvin",
+        "followers": 21702,
+        "text_preview": "Clinton wasn't informed by FBI, nor the U.S President. White House found out by media reports. Pure political kabuki theater."
+      },
+      {
+        "post_id": "795777417411325954",
+        "local_date": "2016-11-07",
+        "utc": "2016-11-07T23:58:15.000Z",
+        "entity": "Democrats",
+        "side": "DEM",
+        "sentiment": -0.71,
+        "engagement": 261,
+        "like_count": 125,
+        "retweet_count": 124,
+        "username": "SilERabbit",
+        "name": "Parody of a Parody",
+        "followers": null,
+        "text_preview": "Hillary and Democrats have lost their way. Documented proof of election rigging + debate cheating by DNC chair @donnabrazile. Still employed"
+      },
+      {
+        "post_id": "792153638860890112",
+        "local_date": "2016-10-28",
+        "utc": "2016-10-28T23:58:39.000Z",
+        "entity": "Trump",
+        "side": "GOP",
+        "sentiment": -0.318,
+        "engagement": 217,
+        "like_count": 153,
+        "retweet_count": 52,
+        "username": "Taniel",
+        "name": "Taniel",
+        "followers": 129938,
+        "text_preview": "Election fraud remains rare. Trumpeting a case bc it involves a Trump voter no help—GOP wld be happy to use it to push restrictive measures."
+      },
+      {
+        "post_id": "795775513042288642",
+        "local_date": "2016-11-07",
+        "utc": "2016-11-07T23:50:41.000Z",
+        "entity": "Republicans",
+        "side": "GOP",
+        "sentiment": 0.0,
+        "engagement": 138,
+        "like_count": 73,
+        "retweet_count": 55,
+        "username": "PpollingNumbers",
+        "name": "Political Polls",
+        "followers": null,
+        "text_preview": "Generic Congressional Vote:  Fox News: Republicans 46% (+1) Democrats 45%  FPU/RKM/Boston Herald: Republicans 46% (+1) Democrats 45%"
+      },
+      {
+        "post_id": "792151709128626176",
+        "local_date": "2016-10-28",
+        "utc": "2016-10-28T23:50:59.000Z",
+        "entity": "Trump",
+        "side": "GOP",
+        "sentiment": -0.402,
+        "engagement": 82,
+        "like_count": 33,
+        "retweet_count": 32,
+        "username": "WestWingReport",
+        "name": "West Wing Report (Edited by Paul Brandus)",
+        "followers": 311243,
+        "text_preview": "Voter fraud case in swing-state Iowa -- Trump supporter busted for trying to vote twice"
+      },
+      {
+        "post_id": "792153899566235649",
+        "local_date": "2016-10-28",
+        "utc": "2016-10-28T23:59:41.000Z",
+        "entity": "Trump",
+        "side": "GOP",
+        "sentiment": -0.1,
+        "engagement": 78,
+        "like_count": 26,
+        "retweet_count": 27,
+        "username": "thedailybeast",
+        "name": "The Daily Beast",
+        "followers": 1267709,
+        "text_preview": "After weeks of railing against the \"rigged\" election, Trump now says it \"might not be as rigged as I thought\":"
+      },
+      {
+        "post_id": "795777808941416448",
+        "local_date": "2016-11-07",
+        "utc": "2016-11-07T23:59:49.000Z",
+        "entity": "Trump",
+        "side": "GOP",
+        "sentiment": 0.586,
+        "engagement": 76,
+        "like_count": 31,
+        "retweet_count": 24,
+        "username": "TIME",
+        "name": "TIME",
+        "followers": null,
+        "text_preview": "Donald Trump in 2012: GOP must pass immigration reform if it wants to win another election"
+      },
+      {
+        "post_id": "795776848634531840",
+        "local_date": "2016-11-07",
+        "utc": "2016-11-07T23:56:00.000Z",
+        "entity": "Clinton",
+        "side": "DEM",
+        "sentiment": 0.0,
+        "engagement": 75,
+        "like_count": 48,
+        "retweet_count": 24,
+        "username": "HillaryforCO",
+        "name": "Hillary for Colorado",
+        "followers": null,
+        "text_preview": "\"This election means the world. Because in a real sense it does. Hillary Clinton understands that.\"—@AlGore in Boulder #HILLorado"
+      },
+      {
+        "post_id": "795777474508431360",
+        "local_date": "2016-11-07",
+        "utc": "2016-11-07T23:58:29.000Z",
+        "entity": "Trump",
+        "side": "GOP",
+        "sentiment": -0.55,
+        "engagement": 73,
+        "like_count": 53,
+        "retweet_count": 4,
+        "username": "CarterCruise",
+        "name": "carter “cool girl” cruise",
+        "followers": null,
+        "text_preview": "Imagine the type of person that was going to vote for Trump but only didn't for a free blowjob 😷"
+      },
+      {
+        "post_id": "792148662063288320",
+        "local_date": "2016-10-28",
+        "utc": "2016-10-28T23:38:53.000Z",
+        "entity": "Trump",
+        "side": "GOP",
+        "sentiment": -0.44,
+        "engagement": 59,
+        "like_count": 28,
+        "retweet_count": 24,
+        "username": "LRBitisnot",
+        "name": "Jeff Thomas Black",
+        "followers": 24160,
+        "text_preview": "The REAL and enduring scandal of this, and maybe ANY, presidential election. Trump is a con-artist to the core."
+      },
+      {
+        "post_id": "795777517609242625",
+        "local_date": "2016-11-07",
+        "utc": "2016-11-07T23:58:39.000Z",
+        "entity": "Trump",
+        "side": "GOP",
+        "sentiment": 0.719,
+        "engagement": 57,
+        "like_count": 32,
+        "retweet_count": 25,
+        "username": "HouseCracka",
+        "name": "Oligarch Kabuki",
+        "followers": null,
+        "text_preview": "DONALD TRUMP WRAPS IN SCRANTON PA TO A PACKED HOUSE AND WILD CHEERS!!!!!  VOTE TRUMP TOMORROW AMERICA!!!!!!!!"
+      },
+      {
+        "post_id": "795776796578881536",
+        "local_date": "2016-11-07",
+        "utc": "2016-11-07T23:55:47.000Z",
+        "entity": "Trump",
+        "side": "GOP",
+        "sentiment": 0.0,
+        "engagement": 51,
+        "like_count": 32,
+        "retweet_count": 19,
+        "username": "airamgallegoss",
+        "name": "airam",
+        "followers": null,
+        "text_preview": "Get out and vote unless your voting for trump then stay home"
+      },
+      {
+        "post_id": "792152323434749952",
+        "local_date": "2016-10-28",
+        "utc": "2016-10-28T23:53:26.000Z",
+        "entity": "Clinton",
+        "side": "DEM",
+        "sentiment": 0.178,
+        "engagement": 50,
+        "like_count": 31,
+        "retweet_count": 10,
+        "username": "CIAspygirl",
+        "name": "🌻 Emily Brandwin 🌻",
+        "followers": 81063,
+        "text_preview": "Make it stop, I can't take anymore of this Trump/Clinton drama. Is there an election safe word?"
+      },
+      {
+        "post_id": "792147875463659520",
+        "local_date": "2016-10-28",
+        "utc": "2016-10-28T23:35:45.000Z",
+        "entity": "Trump",
+        "side": "GOP",
+        "sentiment": 0.34,
+        "engagement": 49,
+        "like_count": 26,
+        "retweet_count": 22,
+        "username": "TrumpBritain",
+        "name": "Britain For Trump",
+        "followers": 1092,
+        "text_preview": "NEW Daily Poll: Trump support increasing massively as Hillary's corruption is exposed by the FBI  WHO are you going to VOTE for?   #MAGA"
+      },
+      {
+        "post_id": "792147327700041729",
+        "local_date": "2016-10-28",
+        "utc": "2016-10-28T23:33:34.000Z",
+        "entity": "Trump",
+        "side": "GOP",
+        "sentiment": -0.25,
+        "engagement": 47,
+        "like_count": 20,
+        "retweet_count": 24,
+        "username": "alfonslopeztena",
+        "name": "Alfons López Tena 🦇",
+        "followers": 181166,
+        "text_preview": "Trump said yesterday that the election should be cancelled and given to him. Here is today's polling:"
+      },
+      {
+        "post_id": "792147423397281792",
+        "local_date": "2016-10-28",
+        "utc": "2016-10-28T23:33:57.000Z",
+        "entity": "Trump",
+        "side": "GOP",
+        "sentiment": 0.0,
+        "engagement": 38,
+        "like_count": 18,
+        "retweet_count": 17,
+        "username": "XNSNews",
+        "name": "🇺🇸XNSNews🇺🇸",
+        "followers": 72892,
+        "text_preview": "DEVELOPING: Many now predicting historic landslide for @realDonaldTrump simular to the 1980 election for Reagan... #MAGA #TRUMP #Vote"
+      }
+    ]
+  },
+  "US2020": {
+    "country": "US",
+    "year": 2020,
+    "window_local": "2020-10-04..2020-11-02",
+    "election_day": "2020-11-03",
+    "timezone": "America/New_York",
+    "n_unique_posts": 378,
+    "n_entity_rows": 407,
+    "overall_mean": 0.0689,
+    "days": [
+      "2020-10-23",
+      "2020-11-02"
+    ],
+    "n_days": 2,
+    "day_counts": {
+      "2020-10-23": 44,
+      "2020-11-02": 334
+    },
+    "hashtags_raw_top": [
+      [
+        "VOTE",
+        25
+      ],
+      [
+        "vote",
+        8
+      ],
+      [
+        "Election2020",
+        6
+      ],
+      [
+        "election2020",
+        5
+      ],
+      [
+        "Vote",
+        5
+      ],
+      [
+        "Trump2020LandslideVictory",
+        5
+      ],
+      [
+        "immigration",
+        5
+      ],
+      [
+        "Trump",
+        4
+      ],
+      [
+        "Democrats",
+        4
+      ],
+      [
+        "ElectionDay",
+        4
+      ]
+    ],
+    "hashtags_folded_top": [
+      [
+        "vote",
+        38
+      ],
+      [
+        "election2020",
+        11
+      ],
+      [
+        "immigration",
+        6
+      ],
+      [
+        "republicans",
+        5
+      ],
+      [
+        "trump2020landslidevictory",
+        5
+      ],
+      [
+        "trump",
+        4
+      ],
+      [
+        "democrats",
+        4
+      ],
+      [
+        "electionday",
+        4
+      ],
+      [
+        "electiontwitter",
+        3
+      ],
+      [
+        "biden",
+        3
+      ]
+    ],
+    "n_with_hashtag": 104,
+    "waves": {
+      "pilot_2020_2024": 76,
+      "expansion_more_pages_2020_2024": 258,
+      "expansion_30d_fill": 44
+    },
+    "pct_pos": 0.4815,
+    "pct_neg": 0.3624,
+    "dem_n": 159,
+    "dem_mean": 0.0803,
+    "gop_n": 165,
+    "gop_mean": 0.0739,
+    "dem_minus_gop": 0.0065,
+    "win_side": "DEM",
+    "lose_side": "GOP",
+    "win_mean": 0.0803,
+    "win_n": 159,
+    "lose_mean": 0.0739,
+    "lose_n": 165,
+    "camp_diff_win_minus_lose": 0.0064,
+    "top20": [
+      {
+        "post_id": "1319784786349690880",
+        "local_date": "2020-10-23",
+        "utc": "2020-10-23T23:36:28.000Z",
+        "entity": "Trump",
+        "side": "GOP",
+        "sentiment": 0.44,
+        "engagement": 9187,
+        "like_count": 5712,
+        "retweet_count": 692,
+        "username": "JackPosobiec",
+        "name": "Jack Posobiec",
+        "followers": 3251923,
+        "text_preview": "Question for swing state Trump supporters:   Have you received Republican text messages offering you information how to make a plan to vote?"
+      },
+      {
+        "post_id": "1319789697393217537",
+        "local_date": "2020-10-23",
+        "utc": "2020-10-23T23:55:59.000Z",
+        "entity": "Biden",
+        "side": "DEM",
+        "sentiment": 0.679,
+        "engagement": 4486,
+        "like_count": 3212,
+        "retweet_count": 1044,
+        "username": "KelemenCari",
+        "name": "Cari Kelemen",
+        "followers": 192506,
+        "text_preview": "WHOA! President Trump played a VIDEO on a jumbotron of Joe Biden saying he would put a freeze on Social Security at his rally in FLORIDA!"
+      },
+      {
+        "post_id": "1319783391043125249",
+        "local_date": "2020-10-23",
+        "utc": "2020-10-23T23:30:55.000Z",
+        "entity": "Trump",
+        "side": "GOP",
+        "sentiment": 0.44,
+        "engagement": 3376,
+        "like_count": 2841,
+        "retweet_count": 346,
+        "username": "catturd2",
+        "name": "Catturd ™",
+        "followers": 4039401,
+        "text_preview": "A President Trump rally is better than a rock concert."
+      },
+      {
+        "post_id": "1323410901412704256",
+        "local_date": "2020-11-02",
+        "utc": "2020-11-02T23:45:21.000Z",
+        "entity": "economy",
+        "side": "TOPIC",
+        "sentiment": -0.807,
+        "engagement": 2903,
+        "like_count": 2340,
+        "retweet_count": 421,
+        "username": "wkamaubell",
+        "name": "W. Kamau Bell",
+        "followers": null,
+        "text_preview": "Trump's advisors: \"Mr. President, we have no good closing argument. You've ruined the economy, our reputation overseas, the pandemic response. &amp; You literally toured the countr"
+      },
+      {
+        "post_id": "1323413484948885504",
+        "local_date": "2020-11-02",
+        "utc": "2020-11-02T23:55:37.000Z",
+        "entity": "Democrats",
+        "side": "DEM",
+        "sentiment": 0.0,
+        "engagement": 2628,
+        "like_count": 1114,
+        "retweet_count": 70,
+        "username": "CNN",
+        "name": "CNN",
+        "followers": null,
+        "text_preview": "First lady Melania Trump gave her fourth solo campaign speech on Monday afternoon in Huntersville, North Carolina. She slammed Democrats in remarks that touched on Covid-19, the mi"
+      },
+      {
+        "post_id": "1323411705330831361",
+        "local_date": "2020-11-02",
+        "utc": "2020-11-02T23:48:33.000Z",
+        "entity": "Republicans",
+        "side": "GOP",
+        "sentiment": 0.904,
+        "engagement": 2606,
+        "like_count": 2096,
+        "retweet_count": 409,
+        "username": "AccountableGOP",
+        "name": "Republican Accountability",
+        "followers": null,
+        "text_preview": "\"I'm a lifelong Republican voting for Joe Biden.\"  \"My vote today is meant to send a message to my fellow Republicans that our party CAN find its way back. It's time to return to t"
+      },
+      {
+        "post_id": "1319783294670548992",
+        "local_date": "2020-10-23",
+        "utc": "2020-10-23T23:30:32.000Z",
+        "entity": "Trump",
+        "side": "GOP",
+        "sentiment": 0.0,
+        "engagement": 2526,
+        "like_count": 1977,
+        "retweet_count": 399,
+        "username": "theblaze",
+        "name": "TheBlaze",
+        "followers": 1042451,
+        "text_preview": "Rasmussen poll says 46% of black voters approve of President Trump"
+      },
+      {
+        "post_id": "1323413160393641985",
+        "local_date": "2020-11-02",
+        "utc": "2020-11-02T23:54:19.000Z",
+        "entity": "Democrats",
+        "side": "DEM",
+        "sentiment": -0.128,
+        "engagement": 1896,
+        "like_count": 1437,
+        "retweet_count": 270,
+        "username": "MSNOWNews",
+        "name": "MS NOW",
+        "followers": null,
+        "text_preview": "“Imagine if I had gone around ... ‘Yeah, intimidate folks. We’re going to send folks out and make sure it's harder for them to vote.’ People would have said--Democrats would have s"
+      },
+      {
+        "post_id": "1323412847347552256",
+        "local_date": "2020-11-02",
+        "utc": "2020-11-02T23:53:05.000Z",
+        "entity": "Trump",
+        "side": "GOP",
+        "sentiment": 0.0,
+        "engagement": 1636,
+        "like_count": 1008,
+        "retweet_count": 54,
+        "username": "ArtThePatriot_",
+        "name": "Art The Patriot 🇺🇸",
+        "followers": null,
+        "text_preview": "How many votes do you think President Trump will get tomorrow?"
+      },
+      {
+        "post_id": "1319790075912294400",
+        "local_date": "2020-10-23",
+        "utc": "2020-10-23T23:57:29.000Z",
+        "entity": "Trump",
+        "side": "GOP",
+        "sentiment": 0.586,
+        "engagement": 1182,
+        "like_count": 1090,
+        "retweet_count": 60,
+        "username": "ArtThePatriot_",
+        "name": "Art The Patriot 🇺🇸",
+        "followers": null,
+        "text_preview": "President Trump will win and the swamp knows it."
+      },
+      {
+        "post_id": "1319789651503337474",
+        "local_date": "2020-10-23",
+        "utc": "2020-10-23T23:55:48.000Z",
+        "entity": "Trump",
+        "side": "GOP",
+        "sentiment": 0.0,
+        "engagement": 1044,
+        "like_count": 849,
+        "retweet_count": 166,
+        "username": "jiggyjayy2",
+        "name": "FUCKJIGGYJAYY2",
+        "followers": 339450,
+        "text_preview": "If Trump can be president with ZERO prerequisites...why do EYE have to go to law school to be q lawyer... something not adding up"
+      },
+      {
+        "post_id": "1319788278808195075",
+        "local_date": "2020-10-23",
+        "utc": "2020-10-23T23:50:20.000Z",
+        "entity": "Biden",
+        "side": "DEM",
+        "sentiment": 0.55,
+        "engagement": 980,
+        "like_count": 719,
+        "retweet_count": 178,
+        "username": "drawandstrike",
+        "name": "Brian Cates - Political Columnist & Pundit",
+        "followers": 324389,
+        "text_preview": "Be honest here.   How many “I used to hate Trump &amp; didn’t vote for him last time but am enthusiastically voting for him now” testimonials have you seen in the past 2 years?   A"
+      },
+      {
+        "post_id": "1319786846646390785",
+        "local_date": "2020-10-23",
+        "utc": "2020-10-23T23:44:39.000Z",
+        "entity": "Biden",
+        "side": "DEM",
+        "sentiment": 0.0,
+        "engagement": 941,
+        "like_count": 791,
+        "retweet_count": 101,
+        "username": "BreitbartNews",
+        "name": "Breitbart News",
+        "followers": 2463088,
+        "text_preview": "Sen. Mike Lee (R-UT) declared the final presidential debate between President Donald Trump and former Vice President Joe Biden a “definite victory” for Trump."
+      },
+      {
+        "post_id": "1319784427422126081",
+        "local_date": "2020-10-23",
+        "utc": "2020-10-23T23:35:02.000Z",
+        "entity": "Trump",
+        "side": "GOP",
+        "sentiment": -0.649,
+        "engagement": 933,
+        "like_count": 791,
+        "retweet_count": 123,
+        "username": "TheRealHoarse",
+        "name": "The Hoarse Whisperer",
+        "followers": 355114,
+        "text_preview": "Sullivan is dragging Barr around by his hair for trying the ridiculous stunt of seeking to dismiss Flynn’s guilty plea.  Among other things, Sullivan’s maneuvers somewhat reduce th"
+      },
+      {
+        "post_id": "1323414420320624640",
+        "local_date": "2020-11-02",
+        "utc": "2020-11-02T23:59:20.000Z",
+        "entity": "Trump",
+        "side": "GOP",
+        "sentiment": 0.293,
+        "engagement": 895,
+        "like_count": 693,
+        "retweet_count": 164,
+        "username": "GaryPeters",
+        "name": "Gary Peters",
+        "followers": null,
+        "text_preview": "My opponent just joined Trump on stage at a rally in Michigan.  Once again, he lobbed false attacks against me and doubled down on his 2000% support for Trump.  Tomorrow’s election"
+      },
+      {
+        "post_id": "1323411723957739522",
+        "local_date": "2020-11-02",
+        "utc": "2020-11-02T23:48:37.000Z",
+        "entity": "Trump",
+        "side": "GOP",
+        "sentiment": 0.923,
+        "engagement": 679,
+        "like_count": 636,
+        "retweet_count": 15,
+        "username": "ForecasterEnten",
+        "name": "(((Harry Enten)))",
+        "followers": null,
+        "text_preview": "Truly unbelievable that in an email I just received the person selling me on IBD/Tipp poll tries to claim credit for their 2016 poll. The poll had Trump winning the popular vote. U"
+      },
+      {
+        "post_id": "1319786934227640320",
+        "local_date": "2020-10-23",
+        "utc": "2020-10-23T23:45:00.000Z",
+        "entity": "Trump",
+        "side": "GOP",
+        "sentiment": -0.459,
+        "engagement": 607,
+        "like_count": 186,
+        "retweet_count": 67,
+        "username": "CTVNews",
+        "name": "CTV News",
+        "followers": 2504134,
+        "text_preview": "U.S. President Donald Trump attacked Sen. Kamala Harris at his latest campaign rally saying, \"we're not going to have a socialist president, especially any female.\"  More here:"
+      },
+      {
+        "post_id": "1319784860492402688",
+        "local_date": "2020-10-23",
+        "utc": "2020-10-23T23:36:45.000Z",
+        "entity": "Trump",
+        "side": "GOP",
+        "sentiment": -0.657,
+        "engagement": 495,
+        "like_count": 330,
+        "retweet_count": 124,
+        "username": "DrDenaGrayson",
+        "name": "Dena Grayson, MD, PhD drdenagrayson.bsky.social",
+        "followers": 245977,
+        "text_preview": "Another deadly plot against Democrats has been foiled.  *Never* before Trump have we seen so much violence directed toward elected leaders and candidates.  Yet the @GOP remains com"
+      },
+      {
+        "post_id": "1319785801610260480",
+        "local_date": "2020-10-23",
+        "utc": "2020-10-23T23:40:30.000Z",
+        "entity": "Trump",
+        "side": "GOP",
+        "sentiment": 0.0,
+        "engagement": 455,
+        "like_count": 399,
+        "retweet_count": 37,
+        "username": "MichaelCoudrey",
+        "name": "Mike Coudrey",
+        "followers": 275383,
+        "text_preview": "I voted for President Donald J. Trump 🇺🇸"
+      },
+      {
+        "post_id": "1319790484248793089",
+        "local_date": "2020-10-23",
+        "utc": "2020-10-23T23:59:06.000Z",
+        "entity": "Biden",
+        "side": "DEM",
+        "sentiment": 0.128,
+        "engagement": 417,
+        "like_count": 276,
+        "retweet_count": 23,
+        "username": "wsbtv",
+        "name": "WSB-TV",
+        "followers": 1160043,
+        "text_preview": "President Trump widens lead over Joe Biden in latest exclusive Channel 2 poll"
+      }
+    ]
+  },
+  "US2024": {
+    "country": "US",
+    "year": 2024,
+    "window_local": "2024-10-06..2024-11-04",
+    "election_day": "2024-11-05",
+    "timezone": "America/New_York",
+    "n_unique_posts": 438,
+    "n_entity_rows": 477,
+    "overall_mean": 0.0535,
+    "days": [
+      "2024-10-25",
+      "2024-11-04"
+    ],
+    "n_days": 2,
+    "day_counts": {
+      "2024-10-25": 41,
+      "2024-11-04": 397
+    },
+    "hashtags_raw_top": [
+      [
+        "Election2024",
+        12
+      ],
+      [
+        "ElectionDay",
+        6
+      ],
+      [
+        "VoteKamala",
+        6
+      ],
+      [
+        "Vote2024",
+        5
+      ],
+      [
+        "MAGA",
+        4
+      ],
+      [
+        "trump",
+        4
+      ],
+      [
+        "election",
+        4
+      ],
+      [
+        "Republicans",
+        3
+      ],
+      [
+        "Trump",
+        3
+      ],
+      [
+        "Trump2024",
+        3
+      ]
+    ],
+    "hashtags_folded_top": [
+      [
+        "election2024",
+        13
+      ],
+      [
+        "trump",
+        8
+      ],
+      [
+        "electionday",
+        6
+      ],
+      [
+        "votekamala",
+        6
+      ],
+      [
+        "democrats",
+        6
+      ],
+      [
+        "vote",
+        6
+      ],
+      [
+        "vote2024",
+        5
+      ],
+      [
+        "maga",
+        5
+      ],
+      [
+        "election",
+        5
+      ],
+      [
+        "republicans",
+        4
+      ]
+    ],
+    "n_with_hashtag": 61,
+    "waves": {
+      "pilot_2020_2024": 154,
+      "expansion_more_pages_2020_2024": 243,
+      "expansion_30d_fill": 41
+    },
+    "pct_pos": 0.4932,
+    "pct_neg": 0.3973,
+    "dem_n": 173,
+    "dem_mean": 0.0982,
+    "gop_n": 175,
+    "gop_mean": 0.1343,
+    "dem_minus_gop": -0.0361,
+    "win_side": "GOP",
+    "lose_side": "DEM",
+    "win_mean": 0.1343,
+    "win_n": 175,
+    "lose_mean": 0.0982,
+    "lose_n": 173,
+    "camp_diff_win_minus_lose": 0.0361,
+    "top20": [
+      {
+        "post_id": "1853585861679489393",
+        "local_date": "2024-11-04",
+        "utc": "2024-11-04T23:51:22.000Z",
+        "entity": "Trump",
+        "side": "GOP",
+        "sentiment": 0.382,
+        "engagement": 157666,
+        "like_count": 90291,
+        "retweet_count": 4471,
+        "username": "usanewshq",
+        "name": "USA NEWS 🇺🇸",
+        "followers": null,
+        "text_preview": "🚨BREAKING: Barbra Streisand and Cher say they will leave the United States if Donald Trump becomes President.  What's your reaction?"
+      },
+      {
+        "post_id": "1849963656651603977",
+        "local_date": "2024-10-25",
+        "utc": "2024-10-25T23:58:01.000Z",
+        "entity": "Harris",
+        "side": "DEM",
+        "sentiment": 0.484,
+        "engagement": 45811,
+        "like_count": 33607,
+        "retweet_count": 7892,
+        "username": "DemocraticWins",
+        "name": "Democratic Wins Media",
+        "followers": 795693,
+        "text_preview": "BREAKING: Analysts are calling Kamala Harris’ rally with Beyoncé tonight one of the most electric rallies in American history.  Democrats could not be more fired up to elect Kamala"
+      },
+      {
+        "post_id": "1849962008675782719",
+        "local_date": "2024-10-25",
+        "utc": "2024-10-25T23:51:28.000Z",
+        "entity": "Harris",
+        "side": "DEM",
+        "sentiment": 0.585,
+        "engagement": 34917,
+        "like_count": 27702,
+        "retweet_count": 4480,
+        "username": "Victorshi2020",
+        "name": "Victor Shi",
+        "followers": 296303,
+        "text_preview": "Pure joy and energy at the Kamala Harris rally in Houston, Texas. Republicans don’t know what’s coming their way this election. Never seen anything like this before."
+      },
+      {
+        "post_id": "1853587520933573025",
+        "local_date": "2024-11-04",
+        "utc": "2024-11-04T23:57:57.000Z",
+        "entity": "Trump",
+        "side": "GOP",
+        "sentiment": 0.202,
+        "engagement": 14846,
+        "like_count": 12406,
+        "retweet_count": 2376,
+        "username": "BrettFavre",
+        "name": "Brett Favre",
+        "followers": null,
+        "text_preview": "It's important that everyone get off the sidelines and vote for President Donald J. Trump tomorrow. 🇺🇸🇺🇸🇺🇸  Click here to find your Election Day voting location."
+      },
+      {
+        "post_id": "1853587049124929840",
+        "local_date": "2024-11-04",
+        "utc": "2024-11-04T23:56:05.000Z",
+        "entity": "Trump",
+        "side": "GOP",
+        "sentiment": 0.604,
+        "engagement": 10774,
+        "like_count": 9159,
+        "retweet_count": 1490,
+        "username": "joelpollak",
+        "name": "Joel Pollak",
+        "followers": null,
+        "text_preview": "To my fellow Jewish voters: it’s OK to vote for Trump. The argument, if you have to have one, is simple: four years of peace."
+      },
+      {
+        "post_id": "1853587276850225292",
+        "local_date": "2024-11-04",
+        "utc": "2024-11-04T23:56:59.000Z",
+        "entity": "Trump",
+        "side": "GOP",
+        "sentiment": 0.9,
+        "engagement": 10396,
+        "like_count": 8359,
+        "retweet_count": 1747,
+        "username": "LisaMarieBoothe",
+        "name": "Lisa Boothe",
+        "followers": null,
+        "text_preview": "If you haven't done so, vote for Donald Trump on Election Day. We have an opportunity to restore our country and to restore sanity. We know it can be better because it WAS better u"
+      },
+      {
+        "post_id": "1853585482468442126",
+        "local_date": "2024-11-04",
+        "utc": "2024-11-04T23:49:51.000Z",
+        "entity": "Harris",
+        "side": "DEM",
+        "sentiment": 0.605,
+        "engagement": 8576,
+        "like_count": 6558,
+        "retweet_count": 1882,
+        "username": "KanekoaTheGreat",
+        "name": "KanekoaTheGreat",
+        "followers": null,
+        "text_preview": "🚨Joe Rogan and Elon Musk call out Barack Obama, Kamala Harris, and the Democrat Party for pushing the 'Very Fine People' hoax, the 'Liz Cheney Execution' hoax, and the 'Whether Wom"
+      },
+      {
+        "post_id": "1853584603786736021",
+        "local_date": "2024-11-04",
+        "utc": "2024-11-04T23:46:22.000Z",
+        "entity": "Trump",
+        "side": "GOP",
+        "sentiment": -0.496,
+        "engagement": 8279,
+        "like_count": 5041,
+        "retweet_count": 2771,
+        "username": "LauraLoomer",
+        "name": "Laura Loomer",
+        "followers": null,
+        "text_preview": "Bookmark this tweet for when @RepRaskin refuses to accept the results of the election tomorrow and calls upon the Democrat base to riot in the streets violently.   I have never see"
+      },
+      {
+        "post_id": "1849964132205768882",
+        "local_date": "2024-10-25",
+        "utc": "2024-10-25T23:59:54.000Z",
+        "entity": "Trump",
+        "side": "GOP",
+        "sentiment": -0.052,
+        "engagement": 8226,
+        "like_count": 7515,
+        "retweet_count": 549,
+        "username": "johnnymaga",
+        "name": "johnny maga",
+        "followers": 289328,
+        "text_preview": "It’s looking like Kamala is surrendering Nevada to Trump with 10 days left until the election.  This is insane."
+      },
+      {
+        "post_id": "1853585542421651613",
+        "local_date": "2024-11-04",
+        "utc": "2024-11-04T23:50:05.000Z",
+        "entity": "Democrats",
+        "side": "DEM",
+        "sentiment": 0.625,
+        "engagement": 8038,
+        "like_count": 6139,
+        "retweet_count": 1697,
+        "username": "LauraLoomer",
+        "name": "Laura Loomer",
+        "followers": null,
+        "text_preview": "President Trump’s campaign posted this on Tik Tok.   Democrats want to take away all of your joy."
+      },
+      {
+        "post_id": "1849959175243354221",
+        "local_date": "2024-10-25",
+        "utc": "2024-10-25T23:40:12.000Z",
+        "entity": "Harris",
+        "side": "DEM",
+        "sentiment": 0.25,
+        "engagement": 7162,
+        "like_count": 4113,
+        "retweet_count": 1285,
+        "username": "TaraBull",
+        "name": "TaraBull",
+        "followers": 1474409,
+        "text_preview": "Leonardo Dicaprio just endorsed KamaIa Harris for President. Does this sway your vote?"
+      },
+      {
+        "post_id": "1849960157309968501",
+        "local_date": "2024-10-25",
+        "utc": "2024-10-25T23:44:06.000Z",
+        "entity": "Harris",
+        "side": "DEM",
+        "sentiment": 0.527,
+        "engagement": 7128,
+        "like_count": 6293,
+        "retweet_count": 498,
+        "username": "PopCrave",
+        "name": "Pop Crave",
+        "followers": 7892915,
+        "text_preview": "Leonardo DiCaprio endorses Kamala Harris for President:  \"Donald Trump continues to deny the facts. He continues to deny the science…We need a bold step forward to save our economy"
+      },
+      {
+        "post_id": "1849959053675593757",
+        "local_date": "2024-10-25",
+        "utc": "2024-10-25T23:39:43.000Z",
+        "entity": "Trump",
+        "side": "GOP",
+        "sentiment": -0.553,
+        "engagement": 7039,
+        "like_count": 5569,
+        "retweet_count": 1357,
+        "username": "BoLoudon",
+        "name": "Bo Loudon",
+        "followers": 323914,
+        "text_preview": "🚨WOW! RIGHTFUL PRESIDENT TRUMP JUST CONCLUDED HIS 3 HOUR PODCAST WITH JOE ROGAN!  Kamala could NEVER last this long in an interview!  This is the BIGGEST PODCAST IN THE WORLD!🔥"
+      },
+      {
+        "post_id": "1853585030456680498",
+        "local_date": "2024-11-04",
+        "utc": "2024-11-04T23:48:03.000Z",
+        "entity": "Trump",
+        "side": "GOP",
+        "sentiment": -0.287,
+        "engagement": 5813,
+        "like_count": 5224,
+        "retweet_count": 460,
+        "username": "Cernovich",
+        "name": "Cernovich",
+        "followers": null,
+        "text_preview": "If we get Trump over the line, half of you people will hate me immediately. As you did in 2017. I don’t vote for the man. I don’t idol worship. He will immediately be overrun with "
+      },
+      {
+        "post_id": "1853585492052255205",
+        "local_date": "2024-11-04",
+        "utc": "2024-11-04T23:49:53.000Z",
+        "entity": "Trump",
+        "side": "GOP",
+        "sentiment": 0.665,
+        "engagement": 5321,
+        "like_count": 4579,
+        "retweet_count": 487,
+        "username": "robertsepehr",
+        "name": "Robert Sepehr",
+        "followers": null,
+        "text_preview": "Is there anyone in LA that wants to vote for Trump but does not have a ride? I am operating a free Tesla Uber service for one night only."
+      },
+      {
+        "post_id": "1853587528705835021",
+        "local_date": "2024-11-04",
+        "utc": "2024-11-04T23:57:59.000Z",
+        "entity": "Democrats",
+        "side": "DEM",
+        "sentiment": 0.258,
+        "engagement": 4899,
+        "like_count": 3918,
+        "retweet_count": 839,
+        "username": "DerenicByrd",
+        "name": "Derenic Byrd",
+        "followers": null,
+        "text_preview": "Democrats: \"Kamala Harris wasn't President, you can't blame her for the last 3.5 years.\"  Literally Biden: “We’re singing from the same song sheet. She helped pass all the laws. Sh"
+      },
+      {
+        "post_id": "1853587225012846747",
+        "local_date": "2024-11-04",
+        "utc": "2024-11-04T23:56:47.000Z",
+        "entity": "Democrats",
+        "side": "DEM",
+        "sentiment": -0.202,
+        "engagement": 4600,
+        "like_count": 4420,
+        "retweet_count": 149,
+        "username": "SwannMarcus89",
+        "name": "Swann Marcus",
+        "followers": null,
+        "text_preview": "Believing the Democrats are going to steal the election but voting for them anyway out of sheer spite for Elon Musk is one of the funniest median voter moments in history"
+      },
+      {
+        "post_id": "1849961951935320376",
+        "local_date": "2024-10-25",
+        "utc": "2024-10-25T23:51:14.000Z",
+        "entity": "Trump",
+        "side": "GOP",
+        "sentiment": 0.954,
+        "engagement": 4317,
+        "like_count": 3264,
+        "retweet_count": 865,
+        "username": "cb_doge",
+        "name": "DogeDesigner",
+        "followers": 1902475,
+        "text_preview": "ELON MUSK: \"I strongly believe that President Trump is a path to an exciting, inspiring future.  And I hope you agree and you will obviously vote in favor of him and also get your "
+      },
+      {
+        "post_id": "1853584758065742307",
+        "local_date": "2024-11-04",
+        "utc": "2024-11-04T23:46:58.000Z",
+        "entity": "Trump",
+        "side": "GOP",
+        "sentiment": 0.836,
+        "engagement": 4196,
+        "like_count": 3414,
+        "retweet_count": 516,
+        "username": "FoxNews",
+        "name": "Fox News",
+        "followers": null,
+        "text_preview": "FINAL PITCH: @Riley_Gaines_ shares strong message encouraging all men to get out vote for Trump, reiterating the stakes couldn't be higher this election."
+      },
+      {
+        "post_id": "1849962121213436363",
+        "local_date": "2024-10-25",
+        "utc": "2024-10-25T23:51:54.000Z",
+        "entity": "Harris",
+        "side": "DEM",
+        "sentiment": 0.758,
+        "engagement": 3966,
+        "like_count": 2381,
+        "retweet_count": 222,
+        "username": "MsWinterrrr",
+        "name": "Miss Winter",
+        "followers": 50870,
+        "text_preview": "Do you think Kamala Harris is gonna win the 2024 election.   Yes or No?"
+      }
+    ]
+  }
+}

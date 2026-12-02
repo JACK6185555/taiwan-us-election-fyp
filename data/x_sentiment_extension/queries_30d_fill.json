@@ -1,0 +1,85 @@
+{
+  "wave": "expansion_30d_fill",
+  "collected": "2026-11-30",
+  "note": "One mid-window official public-search page per leading candidate, because recency-sorted late-window pages clustered on election eve. Not a web crawler.",
+  "x_api_calls_successful": 11,
+  "queries": [
+    {
+      "file_stem": "tw2016_tsai_30d_mid",
+      "entity": "蔡英文",
+      "start_time": "2015-12-27T00:00:00Z",
+      "end_time": "2016-01-06T00:00:00Z",
+      "query": "蔡英文 (總統 OR 大選 OR 選舉) lang:zh -is:retweet -is:reply"
+    },
+    {
+      "file_stem": "tw2016_chu_30d_mid",
+      "entity": "朱立倫",
+      "start_time": "2015-12-27T00:00:00Z",
+      "end_time": "2016-01-06T00:00:00Z",
+      "query": "朱立倫 (總統 OR 大選 OR 選舉) lang:zh -is:retweet -is:reply"
+    },
+    {
+      "file_stem": "tw2020_tsai_30d_mid",
+      "entity": "蔡英文",
+      "start_time": "2019-12-22T00:00:00Z",
+      "end_time": "2020-01-02T00:00:00Z",
+      "query": "蔡英文 (總統 OR 大選 OR 選舉) lang:zh -is:retweet -is:reply"
+    },
+    {
+      "file_stem": "tw2024_lai_30d_mid",
+      "entity": "賴清德",
+      "start_time": "2023-12-24T00:00:00Z",
+      "end_time": "2024-01-04T00:00:00Z",
+      "query": "賴清德 (總統 OR 大選 OR 選舉) lang:zh -is:retweet -is:reply"
+    },
+    {
+      "file_stem": "tw2024_hou_30d_mid",
+      "entity": "侯友宜",
+      "start_time": "2023-12-24T00:00:00Z",
+      "end_time": "2024-01-04T00:00:00Z",
+      "query": "侯友宜 (總統 OR 大選 OR 選舉) lang:zh -is:retweet -is:reply"
+    },
+    {
+      "file_stem": "us2016_trump_30d_mid",
+      "entity": "Trump",
+      "start_time": "2016-10-19T00:00:00Z",
+      "end_time": "2016-10-29T00:00:00Z",
+      "query": "Trump (election OR president OR vote) lang:en -is:retweet -is:reply"
+    },
+    {
+      "file_stem": "us2016_clinton_30d_mid",
+      "entity": "Clinton",
+      "start_time": "2016-10-19T00:00:00Z",
+      "end_time": "2016-10-29T00:00:00Z",
+      "query": "(\"Hillary Clinton\" OR Clinton) (election OR president OR vote) lang:en -is:retweet -is:reply"
+    },
+    {
+      "file_stem": "us2020_biden_30d_mid",
+      "entity": "Biden",
+      "start_time": "2020-10-14T00:00:00Z",
+      "end_time": "2020-10-24T00:00:00Z",
+      "query": "Biden (election OR president OR vote) lang:en -is:retweet -is:reply"
+    },
+    {
+      "file_stem": "us2020_trump_30d_mid",
+      "entity": "Trump",
+      "start_time": "2020-10-14T00:00:00Z",
+      "end_time": "2020-10-24T00:00:00Z",
+      "query": "Trump (election OR president OR vote) lang:en -is:retweet -is:reply"
+    },
+    {
+      "file_stem": "us2024_harris_30d_mid",
+      "entity": "Harris",
+      "start_time": "2024-10-16T00:00:00Z",
+      "end_time": "2024-10-26T00:00:00Z",
+      "query": "Harris (election OR president OR vote) lang:en -is:retweet -is:reply"
+    },
+    {
+      "file_stem": "us2024_trump_30d_mid",
+      "entity": "Trump",
+      "start_time": "2024-10-16T00:00:00Z",
+      "end_time": "2024-10-26T00:00:00Z",
+      "query": "Trump (election OR president OR vote) lang:en -is:retweet -is:reply"
+    }
+  ]
+}

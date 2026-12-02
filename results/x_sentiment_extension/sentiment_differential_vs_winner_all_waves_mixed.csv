@@ -1,0 +1,7 @@
+country,election_year,metric,diff,dpp_mean,kmt_mean,dpp_n,kmt_n,dem_mean,gop_mean,dem_n,gop_n,person_dpp_mean,person_kmt_mean,national_winner_side,national_winner,dpp_vote_share,kmt_vote_share,dem_two_party_actual,diff_sign_matches_winner,note
+TW,2016,mean_sent_DPP_minus_KMT_volume_weighted,0.0438,-0.4917,-0.5355,155,149,,,,,-0.4406,-0.5185,DPP,蔡英文,0.561234,0.310409,,True,Expansion 2016 (analogous queries; small n; not a replica of 2020/2024 wording); X TW user base skewed; not causal
+TW,2020,mean_sent_DPP_minus_KMT_volume_weighted,0.0781,-0.5449,-0.6229,278,246,,,,,-0.4962,-0.6584,DPP,蔡英文,0.571307,0.386137,,True,Pilot sample (≤2 pages/entity); X TW user base skewed; not causal
+TW,2024,mean_sent_DPP_minus_KMT_volume_weighted,0.0676,-0.6027,-0.6704,346,275,,,,,-0.5194,-0.5589,DPP,賴清德,0.400503,0.3349,,True,Pilot sample (≤2 pages/entity); X TW user base skewed; not causal
+US,2016,mean_sent_DEM_minus_GOP_volume_weighted,0.025,,,,,0.0804,0.0555,207,217,,,GOP,Trump,,,0.511043,False,Expansion 2016 (analogous queries; not a replica of 2020/2024 wording); English VADER; X platform skew; not causal
+US,2020,mean_sent_DEM_minus_GOP_volume_weighted,0.0122,,,,,0.0477,0.0355,298,313,,,DEM,Biden,,,0.522578,True,Pilot sample; English VADER; X platform skew; not causal
+US,2024,mean_sent_DEM_minus_GOP_volume_weighted,-0.0053,,,,,0.0757,0.081,325,330,,,GOP,Trump,,,0.492378,True,Pilot sample; English VADER; X platform skew; not causal

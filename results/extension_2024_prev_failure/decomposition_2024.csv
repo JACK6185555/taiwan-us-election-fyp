@@ -1,0 +1,6 @@
+item,mae,note,is_forecast,uses_2024_outcome,value
+Prev_MAE_2024,0.159638,上屆民進黨得票直接當預測；核心設定鎖定數字 0.1596（四捨五入）,False,False,
+national_DPP_swing_2020_to_2024,,全國民進黨得票由 0.5713 降至 0.4005,False,True,-0.170804
+oracle_uniform_national_swing_MAE,0.025540,解釋用：把實際全國擺動平均加到每縣上屆得票。用了 2024 全國結果，不是預測。,False,True,
+oracle_known_TPP_plus_2020_two_party_split_MAE,0.038790,解釋用：假設已知 2024 各縣民眾黨得票，並沿用 2020 民進／國民兩黨分裂。用了 2024 民眾黨得票，不是預測。,False,True,
+share_of_2024_Prev_MAE_accounted_by_national_shift,,1 −（均勻全國擺動後剩餘 MAE／Prev MAE）。約八成以上誤差來自全國層級失準。,False,True,0.840012

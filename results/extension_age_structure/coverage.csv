@@ -1,0 +1,13 @@
+country,election_year,vote_panel_counties,matched,unmatched,unmatched_states,note
+US,2008,3110,3110,0,,
+US,2012,3111,3111,0,,
+US,2016,3111,3111,0,,
+US,2020,3111,3111,0,,
+US,2024,3112,3104,8,CT,Vintage 2024 uses Jan 1 2024 boundaries (CT planning regions may not match older county FIPS)
+TW,2000,22,22,0,,22 縣市全部對到投票面板
+TW,2004,22,22,0,,22 縣市全部對到投票面板
+TW,2008,22,22,0,,22 縣市全部對到投票面板
+TW,2012,22,22,0,,22 縣市全部對到投票面板
+TW,2016,22,22,0,,22 縣市全部對到投票面板
+TW,2020,22,22,0,,22 縣市全部對到投票面板
+TW,2024,22,22,0,,22 縣市全部對到投票面板

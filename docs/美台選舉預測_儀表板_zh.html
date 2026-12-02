@@ -1,1106 +1,682 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>美台選舉預測研究｜畢業論文分析報告（易讀版）</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>美台選舉預測研究｜2026-12-02 教師匯報</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-
 :root {
-  --bg: #04070f;
-  --panel: rgba(11, 25, 47, 0.72);
-  --panel-2: rgba(16, 34, 62, 0.9);
-  --line: rgba(96, 180, 255, 0.20);
-  --line-strong: rgba(96, 180, 255, 0.42);
-  --accent: #36c8ff;
+  --bg: #050914;
+  --bg-2: #0a1324;
+  --panel: rgba(12, 24, 46, 0.78);
+  --line: rgba(120, 180, 255, 0.18);
+  --line-strong: rgba(120, 180, 255, 0.4);
+  --accent: #3ec8ff;
   --violet: #8f6bff;
-  --gold: #ffc66b;
-  --green: #46e6a5;
-  --red: #ff5f6d;
-  --text-main: #eaf3ff;
-  --text-muted: #8ea2c6;
-  --text-dark: #eaf3ff; /* 暗色介面下嘅主文字顏色（保留原名，方便原有樣式引用） */
-  --base-font: 19px;
+  --gold: #ffc56b;
+  --green: #3ee6a8;
+  --red: #ff6b78;
+  --dpp: #16a34a;
+  --text: #eef4ff;
+  --muted: #93a6c8;
+  --core: #3ee6a8;
+  --ext: #ffc56b;
+  --nav-h: 64px;
+  --base: 18px;
 }
 * { box-sizing: border-box; }
-html { font-size: var(--base-font); }
+html { font-size: var(--base); scroll-behavior: smooth; }
 body {
   margin: 0;
-  font-family: "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", sans-serif;
   background:
-    radial-gradient(1100px 700px at 88% -12%, rgba(139,107,255,0.18), transparent 62%),
-    radial-gradient(950px 680px at -12% 110%, rgba(54,200,255,0.16), transparent 56%),
-    radial-gradient(700px 520px at 48% 135%, rgba(70,230,165,0.09), transparent 60%),
-    linear-gradient(160deg, #050a16 0%, #060d1f 45%, #04070f 100%);
+    radial-gradient(1000px 640px at 90% -10%, rgba(143,107,255,.16), transparent 60%),
+    radial-gradient(900px 600px at -10% 110%, rgba(62,200,255,.12), transparent 55%),
+    linear-gradient(165deg, #050914 0%, #07101e 50%, #050914 100%);
   background-attachment: fixed;
-  color: var(--text-main);
-  display: flex;
-  min-height: 100vh;
-  line-height: 1.75;
+  color: var(--text);
+  line-height: 1.65;
 }
-/* 背景網格線 */
 body::before {
   content: "";
-  position: fixed;
-  inset: 0;
+  position: fixed; inset: 0;
   background-image:
-    linear-gradient(rgba(96,180,255,0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(96,180,255,0.05) 1px, transparent 1px);
-  background-size: 44px 44px;
-  pointer-events: none;
-  z-index: 0;
+    linear-gradient(rgba(96,180,255,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(96,180,255,.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none; z-index: 0;
 }
-::selection { background: rgba(54,200,255,0.35); }
-::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-track { background: #050a16; }
-::-webkit-scrollbar-thumb { background: rgba(96,180,255,0.28); border-radius: 5px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(96,180,255,0.45); }
-
-/* ---------- 側邊欄 ---------- */
-.sidebar {
-  width: 300px;
-  flex-shrink: 0;
-  background: linear-gradient(180deg, rgba(10,22,42,0.96), rgba(7,14,28,0.96));
-  border-right: 1px solid var(--line);
-  color: #dbe7ff;
-  padding: 22px 14px;
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  overflow-y: auto;
-  z-index: 2;
-}
-.sidebar::-webkit-scrollbar { width: 8px; }
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 4px 8px 20px 8px;
+a { color: var(--accent); }
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  backdrop-filter: blur(14px);
+  background: rgba(5,9,20,.88);
   border-bottom: 1px solid var(--line);
-  margin-bottom: 16px;
 }
-.brand .flag { font-size: 30px; filter: drop-shadow(0 0 10px rgba(255,200,90,0.5)); }
-.brand-text { font-size: 0.98rem; line-height: 1.45; color: #b9c9e6; }
-.brand-text b {
-  display: block;
-  font-size: 1.12rem;
-  margin-bottom: 2px;
-  background: linear-gradient(90deg, var(--accent), var(--violet));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
+.topbar-inner {
+  max-width: 1200px; margin: 0 auto;
+  padding: 8px 24px 6px;
 }
-.fontctl { display: flex; gap: 8px; margin-bottom: 18px; padding: 0 8px; }
+.top-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.brand { display: flex; flex-direction: column; min-width: 0; }
+.brand b { font-size: .95rem; letter-spacing: .02em; }
+.brand span { font-size: .72rem; color: var(--muted); }
+.fontctl { display: flex; gap: 6px; flex-shrink: 0; }
 .fontctl button {
-  flex: 1;
-  background: rgba(20,40,72,0.6);
-  color: var(--text-main);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 10px 0;
-  font-size: 1.05rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: border-color .15s, box-shadow .15s;
+  background: rgba(20,40,72,.7); color: var(--text);
+  border: 1px solid var(--line); border-radius: 8px;
+  padding: 4px 10px; font-weight: 700; cursor: pointer; font-size: .85rem;
 }
-.fontctl button:hover { border-color: var(--line-strong); box-shadow: 0 0 14px rgba(54,200,255,0.25); }
-.nav-btn {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  text-align: left;
-  background: transparent;
-  border: 1px solid transparent;
-  color: #c3d2ee;
-  padding: 14px 14px;
-  border-radius: 10px;
-  font-size: 1.0rem;
-  font-weight: 600;
-  cursor: pointer;
-  margin-bottom: 6px;
-  transition: background .15s, color .15s, border-color .15s, box-shadow .15s;
-  line-height: 1.4;
+.fontctl button:hover { border-color: var(--line-strong); }
+nav.brief-nav {
+  display: flex; flex-wrap: wrap; gap: 4px 2px;
+  padding-top: 4px;
 }
-.nav-btn .ic { font-size: 1.25rem; width: 26px; text-align: center; flex-shrink: 0; }
-.nav-btn:hover { background: rgba(54,200,255,0.08); color: #fff; }
-.nav-btn.active {
-  background: linear-gradient(90deg, rgba(54,200,255,0.22), rgba(143,107,255,0.18));
-  border-color: rgba(54,200,255,0.5);
-  color: #fff;
-  box-shadow: 0 0 18px rgba(54,200,255,0.28), inset 0 0 0 1px rgba(54,200,255,0.08);
+nav.brief-nav a {
+  color: #c5d4ee; text-decoration: none;
+  font-size: .78rem; font-weight: 600;
+  padding: 6px 9px; border-radius: 8px;
+  border: 1px solid transparent; white-space: nowrap;
 }
-
-/* ---------- 主內容 ---------- */
-.main {
-  flex: 1;
-  position: relative;
-  z-index: 1;
-  padding: 26px 40px 90px 40px;
-  max-width: 1460px;
+nav.brief-nav a .n { color: var(--accent); margin-right: 4px; font-variant-numeric: tabular-nums; }
+nav.brief-nav a.ext .n { color: var(--ext); }
+nav.brief-nav a:hover { background: rgba(62,200,255,.1); color: #fff; }
+nav.brief-nav a.active {
+  background: linear-gradient(90deg, rgba(62,200,255,.22), rgba(143,107,255,.16));
+  border-color: rgba(62,200,255,.45); color: #fff;
 }
-.panel { display: none; animation: fade 0.25s ease; }
-.panel.active { display: block; }
-@keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-
-/* ---------- 大屏標題列 ---------- */
-.dash-header {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 22px;
-  margin: 6px 0 26px 0;
-  padding: 26px 30px;
-  text-align: center;
-  background:
-    linear-gradient(180deg, rgba(16,34,62,0.55), rgba(8,16,32,0.35)),
-    radial-gradient(520px 170px at 50% 0%, rgba(54,200,255,0.10), transparent 70%);
+nav.brief-nav .sep {
+  width: 1px; background: var(--line-strong); margin: 4px 6px; align-self: stretch;
+}
+.wrap { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 28px 24px 80px; }
+section.slide {
+  margin: 0 0 42px;
+  padding: 32px 36px 36px;
+  background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 18px;
+  scroll-margin-top: calc(var(--nav-h) + 28px);
+  box-shadow: 0 12px 40px rgba(0,0,0,.25);
 }
-.dash-title h1 {
-  margin: 0;
-  font-size: 2.1rem;
-  font-weight: 900;
-  letter-spacing: 2px;
-  line-height: 1.3;
-  background: linear-gradient(180deg, #ffffff 0%, #bfe6ff 55%, #7db8ff 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-  filter: drop-shadow(0 0 18px rgba(54,200,255,0.35));
+.kicker {
+  display: flex; align-items: center; gap: 10px;
+  font-size: .78rem; font-weight: 700; letter-spacing: .08em;
+  text-transform: none; color: var(--muted); margin: 0 0 8px;
 }
-.dash-sub {
-  margin: 8px 0 0 0;
-  font-size: 1.02rem;
-  letter-spacing: 6px;
-  color: var(--text-muted);
+.pill {
+  display: inline-block; font-size: .68rem; font-weight: 800;
+  letter-spacing: .06em; padding: 3px 8px; border-radius: 999px;
+  border: 1px solid currentColor;
 }
-.dash-wing { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-.wing-line {
-  width: 110px; height: 2px;
-  background: linear-gradient(90deg, transparent, var(--accent));
-  box-shadow: 0 0 10px rgba(54,200,255,0.7);
+.pill.core { color: var(--core); background: rgba(62,230,168,.1); }
+.pill.ext { color: var(--ext); background: rgba(255,197,107,.1); }
+h1 { font-size: 2.05rem; line-height: 1.25; margin: 0 0 10px; letter-spacing: .01em; }
+h2 { font-size: 1.55rem; line-height: 1.3; margin: 0 0 12px; font-weight: 800; }
+h3 { font-size: 1.05rem; margin: 22px 0 8px; font-weight: 700; color: #dce7fb; }
+.caption { font-size: 1.02rem; color: #d5e2f7; margin: 0 0 18px; max-width: 58em; }
+.caveat {
+  margin: 14px 0 0; font-size: .88rem; color: var(--muted);
+  border-left: 3px solid var(--gold); padding: 2px 0 2px 12px;
 }
-.dash-wing.right .wing-line { background: linear-gradient(90deg, var(--accent), transparent); }
-.wing-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
-.dash-wing.right .wing-dot { order: -1; }
-
-/* ---------- 朗讀控制列 ---------- */
-.audio-bar {
-  position: sticky;
-  top: 14px;
-  z-index: 50;
-  background: rgba(11,25,47,0.88);
-  border: 1px solid rgba(255,196,107,0.35);
-  border-radius: 14px;
-  padding: 13px 18px;
-  margin-bottom: 26px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  box-shadow: 0 8px 28px rgba(0,0,0,0.4);
-}
-.audio-bar .voice-status {
-  font-size: 0.9rem;
-  color: var(--text-muted);
-  flex-basis: 100%;
-  order: 3;
-  line-height: 1.5;
-}
-.audio-btn {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  border: 1px solid rgba(54,200,255,0.4);
-  border-radius: 10px;
-  padding: 11px 18px;
-  font-size: 1.02rem;
-  font-weight: 700;
-  cursor: pointer;
-  color: #fff;
-  background: linear-gradient(135deg, rgba(54,200,255,0.28), rgba(143,107,255,0.22));
-  transition: filter .15s, box-shadow .15s;
-}
-.audio-btn.secondary { background: rgba(120,135,160,0.22); border-color: rgba(160,180,210,0.3); }
-.audio-btn.speed { background: rgba(255,196,107,0.18); border-color: rgba(255,196,107,0.4); }
-.audio-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-.audio-btn:hover:not(:disabled) { filter: brightness(1.15); box-shadow: 0 0 16px rgba(54,200,255,0.3); }
-.tts-reading {
-  background: rgba(255,196,107,0.16) !important;
-  border-radius: 8px;
-  box-shadow: 0 0 0 3px rgba(255,196,107,0.45), 0 0 22px rgba(255,196,107,0.25);
-  transition: background 0.15s;
-}
-
-/* ---------- 文字 ---------- */
-h2 {
-  position: relative;
-  font-size: 1.85rem;
-  margin: 0 0 16px 0;
-  color: var(--text-main);
-  font-weight: 800;
-  letter-spacing: 1px;
-  padding-left: 18px;
-}
-h2::before {
-  content: "";
-  position: absolute;
-  left: 0; top: 10px; bottom: 10px;
-  width: 5px;
-  border-radius: 3px;
-  background: linear-gradient(180deg, var(--accent), var(--violet));
-  box-shadow: 0 0 12px rgba(54,200,255,0.6);
-}
-h3 { font-size: 1.28rem; margin: 34px 0 14px 0; color: var(--text-main); font-weight: 700; }
-.lede {
-  font-size: 1.05rem;
-  color: #d7e4ff;
-  line-height: 1.85;
-  max-width: 900px;
-  background: rgba(16,34,62,0.35);
-  border: 1px solid var(--line);
+.finding {
+  margin: 18px 0 0;
+  padding: 16px 18px;
   border-radius: 12px;
-  padding: 16px 18px;
+  background: linear-gradient(90deg, rgba(62,200,255,.12), rgba(62,230,168,.08));
+  border: 1px solid rgba(62,200,255,.35);
+  font-size: 1.12rem; font-weight: 600; line-height: 1.55;
 }
-.note {
-  font-size: 0.98rem;
-  color: #e8f2ff;
-  background: rgba(255,196,107,0.08);
-  border: 1px solid rgba(255,196,107,0.28);
-  border-left: 5px solid var(--gold);
-  padding: 16px 18px;
-  border-radius: 10px;
-  margin-top: 22px;
-  line-height: 1.8;
+.meta { color: var(--muted); font-size: .9rem; margin: 0 0 16px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+@media (max-width: 900px) {
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  section.slide { padding: 22px 18px; }
 }
-.src-links { font-size: 0.92rem; color: var(--text-muted); margin: 12px 0 22px 0; line-height: 2; }
-.src-links span { font-weight: 700; margin-right: 8px; color: var(--accent); }
-.src-links a { color: var(--accent); text-decoration: underline; text-decoration-color: rgba(54,200,255,0.5); margin-right: 16px; }
-.toc-list { font-size: 1.03rem; line-height: 2.15; color: var(--text-main); padding-left: 24px; }
-.toc-list b { color: var(--accent); }
-.toc-list li::marker { color: var(--accent); }
-
-/* ---------- 數據卡片 ---------- */
-.stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 26px 0; }
-.stat-grid.three { grid-template-columns: repeat(1, 1fr); }
-@media (min-width: 700px) {
-  .stat-grid { grid-template-columns: repeat(4, 1fr); }
-  .stat-grid.three { grid-template-columns: repeat(3, 1fr); }
+.stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 8px 0 20px; }
+@media (max-width: 800px) { .stat-row { grid-template-columns: 1fr 1fr; } }
+.stat {
+  background: rgba(8,16,32,.55); border: 1px solid var(--line);
+  border-radius: 12px; padding: 12px 14px;
 }
-.stat-card {
-  position: relative;
-  background: linear-gradient(160deg, rgba(17,36,66,0.85), rgba(9,20,40,0.85));
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 20px 16px;
-  text-align: center;
-  overflow: hidden;
-  transition: border-color .2s, box-shadow .2s, transform .2s;
+.stat .num { font-size: 1.55rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+.stat .num.best { color: var(--green); }
+.stat .num.warn { color: var(--gold); }
+.stat .num.bad { color: var(--red); }
+.stat .lbl { font-size: .78rem; color: var(--muted); margin-top: 2px; }
+figure.chart { margin: 0; }
+figure.chart figcaption {
+  font-size: .82rem; color: var(--muted); margin: 0 0 8px; font-weight: 600;
 }
-.stat-card:hover {
-  border-color: var(--line-strong);
-  box-shadow: 0 0 22px rgba(54,200,255,0.16);
-  transform: translateY(-2px);
+.bars { display: flex; flex-direction: column; gap: 8px; }
+.bar-row { display: grid; grid-template-columns: 9.5em 1fr 5.2em; align-items: center; gap: 10px; }
+.bar-row.tight { grid-template-columns: 6.2em 1fr 4.6em; }
+.bar-row.county { grid-template-columns: 4.6em 1fr 4.2em; gap: 8px; }
+.bar-row .lab { font-size: .88rem; text-align: right; color: #d7e3f8; line-height: 1.25; }
+.bar-row.county .lab { font-size: .8rem; }
+.track { height: 18px; background: rgba(255,255,255,.06); border-radius: 999px; overflow: hidden; }
+.bar-row.county .track { height: 12px; }
+.fill { height: 100%; border-radius: 999px; }
+.fill.best { background: linear-gradient(90deg, #1fa971, var(--green)); }
+.fill.mid { background: linear-gradient(90deg, #2a6aa8, var(--accent)); }
+.fill.warm { background: linear-gradient(90deg, #b8842a, var(--gold)); }
+.fill.bad { background: linear-gradient(90deg, #b43b48, var(--red)); }
+.fill.prev { background: linear-gradient(90deg, #1fa971, var(--green)); }
+.fill.poll { background: linear-gradient(90deg, #2a6aa8, var(--accent)); }
+.fill.pos { background: linear-gradient(90deg, #1fa971, var(--green)); }
+.fill.neg { background: linear-gradient(90deg, #b43b48, var(--red)); }
+.bar-row .val { font-variant-numeric: tabular-nums; font-size: .88rem; font-weight: 700; }
+.pair-year { margin-bottom: 10px; }
+.pair-year .yr { font-weight: 700; font-size: .9rem; margin-bottom: 4px; color: #cfe0fb; }
+.signed { display: grid; grid-template-columns: 9.2em 1fr 5.2em; align-items: center; gap: 10px; margin: 7px 0; }
+.signed .axis {
+  position: relative; height: 18px; background: rgba(255,255,255,.06); border-radius: 999px;
 }
-.stat-card::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 3px;
-  background: linear-gradient(90deg, transparent, var(--accent), transparent);
-  opacity: 0.85;
+.signed .axis::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: rgba(255,255,255,.35);
 }
-.stat-card::after {
-  content: "";
-  position: absolute;
-  left: 50%; top: -45%;
-  width: 220px; height: 220px;
-  transform: translateX(-50%);
-  background: radial-gradient(closest-side, rgba(54,200,255,0.18), transparent);
-  pointer-events: none;
+.signed .posbar, .signed .negbar {
+  position: absolute; top: 0; bottom: 0; border-radius: 999px;
 }
-.stat-num {
-  position: relative;
-  font-size: 1.7rem;
-  font-weight: 900;
-  color: var(--accent);
-  text-shadow: 0 0 18px rgba(54,200,255,0.45);
+.signed .posbar { left: 50%; background: linear-gradient(90deg, #1fa971, var(--green)); }
+.signed .negbar { right: 50%; background: linear-gradient(90deg, var(--red), #b43b48); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 4px; }
+.chip {
+  font-size: .78rem; padding: 4px 9px; border-radius: 999px;
+  background: rgba(255,255,255,.06); border: 1px solid var(--line); color: #d5e2f6;
 }
-.stat-label {
-  position: relative;
-  font-size: 0.93rem;
-  color: #bcd0ee;
-  margin-top: 8px;
-  line-height: 1.5;
+.chip.group { border-color: rgba(62,200,255,.4); color: var(--accent); background: rgba(62,200,255,.08); font-weight: 700; }
+.mini { font-size: .82rem; color: var(--muted); margin: 0 0 8px; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: .78rem; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.best td { color: var(--green); font-weight: 700; }
+.tag { font-size: .72rem; font-weight: 800; padding: 1px 7px; border-radius: 999px; }
+.tag.ok { color: var(--green); border: 1px solid rgba(62,230,168,.5); }
+.tag.no { color: var(--red); border: 1px solid rgba(255,107,120,.5); }
+details {
+  margin-top: 16px; border-top: 1px dashed var(--line); padding-top: 10px;
 }
-
-/* ---------- 圖表卡片 ---------- */
-.chart-grid { display: grid; grid-template-columns: 1fr; gap: 22px; margin: 22px 0; }
-@media (min-width: 900px) {
-  .chart-grid { grid-template-columns: 1fr 1fr; }
+details summary {
+  cursor: pointer; color: var(--accent); font-weight: 600; font-size: .9rem;
 }
-figure.chart {
-  margin: 0;
-  background: linear-gradient(160deg, rgba(15,32,60,0.72), rgba(8,18,36,0.72));
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 14px;
-  transition: border-color .2s, box-shadow .2s, transform .2s;
+details .inner { margin-top: 10px; color: #c9d7ee; font-size: .92rem; }
+.not-list, .do-list { margin: 8px 0 0; padding: 0; list-style: none; }
+.do-list li, .not-list li { padding: 8px 0 8px 28px; position: relative; font-size: .98rem; }
+.do-list li::before { content: "✓"; position: absolute; left: 0; color: var(--green); font-weight: 800; }
+.not-list li::before { content: "×"; position: absolute; left: 0; color: var(--red); font-weight: 800; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 8px; }
+@media (max-width: 800px) { .split { grid-template-columns: 1fr; } }
+.card {
+  background: rgba(8,16,32,.45); border: 1px solid var(--line);
+  border-radius: 12px; padding: 14px 16px;
 }
-figure.chart:hover {
-  border-color: var(--line-strong);
-  box-shadow: 0 0 24px rgba(54,200,255,0.12);
-  transform: translateY(-2px);
-}
-figure.chart img {
-  width: 100%;
-  height: auto;
-  border-radius: 10px;
-  display: block;
-  background: #fff;
-  padding: 8px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.35);
-}
-figcaption {
-  font-size: 1.0rem;
-  color: var(--text-main);
-  text-align: center;
-  padding-top: 12px;
-  font-weight: 600;
-  line-height: 1.6;
-}
-
-/* ---------- 表格 ---------- */
-.table-wrap {
-  overflow-x: auto;
-  margin: 22px 0;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: rgba(11,25,47,0.55);
-}
-table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
-th, td { padding: 13px 16px; text-align: right; white-space: nowrap; }
-th:first-child, td:first-child { text-align: left; }
-thead th {
-  background: linear-gradient(90deg, rgba(54,200,255,0.16), rgba(143,107,255,0.12));
-  color: var(--text-main);
-  font-weight: 800;
-  border-bottom: 1px solid var(--line-strong);
-  font-size: 0.95rem;
-}
-tbody tr:not(:last-child) td { border-bottom: 1px solid rgba(96,180,255,0.12); }
-tr.hl { background: rgba(54,200,255,0.10); }
-tbody tr:hover { background: rgba(143,107,255,0.10); }
-
-/* ---------- 手機版面 ---------- */
-@media (max-width: 860px) {
-  body { flex-direction: column; }
-  .sidebar {
-    width: 100%;
-    height: auto;
-    position: relative;
-    border-right: none;
-    border-bottom: 1px solid var(--line);
-  }
-  .main { padding: 20px 18px 70px 18px; }
-  .dash-title h1 { font-size: 1.5rem; letter-spacing: 1px; }
-  .dash-wing { display: none; }
-}
-
-
-
-/* CSS bar charts — no JS chart library */
-.css-chart { margin: 14px 0 22px; }
-.css-chart .row {
-  display: grid;
-  grid-template-columns: 110px 1fr 64px;
-  gap: 10px;
-  align-items: center;
-  margin: 8px 0;
-}
-.css-chart .lab { color: var(--text-muted); font-size: 0.92rem; text-align: right; }
-.css-chart .track {
-  height: 18px;
-  background: rgba(20,40,72,0.7);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  overflow: hidden;
-}
-.css-chart .fill {
-  height: 100%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--accent), var(--violet));
-  box-shadow: 0 0 12px rgba(54,200,255,0.35);
-  min-width: 2px;
-}
-.css-chart .fill.dpp, .css-chart .fill.dem { background: linear-gradient(90deg, #36c8ff, #4f8cff); }
-.css-chart .fill.kmt, .css-chart .fill.gop { background: linear-gradient(90deg, #ff5f6d, #ff8f6b); }
-.css-chart .fill.other { background: linear-gradient(90deg, #8f6bff, #c56bff); }
-.css-chart .fill.green { background: linear-gradient(90deg, #46e6a5, #36c8ff); }
-.css-chart .fill.gold { background: linear-gradient(90deg, #ffc66b, #ff8f6b); }
-.css-chart .val { color: var(--text-main); font-variant-numeric: tabular-nums; font-size: 0.92rem; }
-.badge {
-  display: inline-block; padding: 2px 10px; border-radius: 999px;
-  font-size: 0.85rem; font-weight: 700; border: 1px solid var(--line);
-}
-.badge.dpp, .badge.dem { background: rgba(54,200,255,0.18); color: #9fdfff; }
-.badge.kmt, .badge.gop, .badge.rep { background: rgba(255,95,109,0.18); color: #ffb3ba; }
-.badge.other { background: rgba(143,107,255,0.18); color: #d2b8ff; }
-.year-block { margin: 28px 0; padding: 18px 18px 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
-.year-block h3 { margin-top: 0; }
-.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-@media (max-width: 980px) { .two-col { grid-template-columns: 1fr; } }
-.panel.active { display: block; }
-.panel { display: none; }
-
+.foot-src { margin-top: 14px; font-size: .75rem; color: #7e90b3; }
+hr.quiet { border: 0; border-top: 1px solid var(--line); margin: 22px 0; }
 </style>
 </head>
 <body>
-<nav class="sidebar">
-  <div class="brand">
-    <span class="flag">🗳️</span>
-    <span class="brand-text"><b>美台選舉預測研究</b>畢業論文分析報告（易讀版）</span>
-  </div>
-  <div class="fontctl">
-    <button type="button" onclick="changeFont(2)">字體放大 A+</button>
-    <button type="button" onclick="changeFont(-2)">字體縮小 A-</button>
-  </div>
-  <button type="button" class="nav-btn active" data-target="overview"><span class="ic">🏠</span>首頁總覽</button>
-  <button type="button" class="nav-btn" data-target="election"><span class="ic">🗳️</span>歷屆選舉走勢</button>
-  <button type="button" class="nav-btn" data-target="prediction"><span class="ic">📈</span>模型預測</button>
-  <button type="button" class="nav-btn" data-target="demographics"><span class="ic">👥</span>人口結構 PROXY</button>
-  <button type="button" class="nav-btn" data-target="economy"><span class="ic">💰</span>經濟概況</button>
-  <button type="button" class="nav-btn" data-target="sentiment"><span class="ic">💬</span>社交媒體情緒</button>
-  <button type="button" class="nav-btn" data-target="factors"><span class="ic">⚖️</span>影響因素比較</button>
-  <button type="button" class="nav-btn" data-target="education"><span class="ic">🎓</span>教育程度分析</button>
-  <button type="button" class="nav-btn" data-target="weights"><span class="ic">🧮</span>特徵權重重算</button>
-  <button type="button" class="nav-btn" data-target="limits"><span class="ic">⚠️</span>限制說明</button>
-</nav>
-<main class="main">
-  <header class="dash-header">
-    <div class="dash-wing"><span class="wing-line"></span><span class="wing-dot"></span></div>
-    <div class="dash-title">
-      <h1>美台選舉預測研究</h1>
-      <p class="dash-sub">畢業論文分析報告 · 易讀版（純 HTML／CSS，可離線）</p>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="top-row">
+      <div class="brand">
+        <b>美台選舉預測研究　教師匯報</b>
+        <span>2026年12月2日（星期三）下午　·　香港浸會大學畢業專題　·　Jacky Wong</span>
+      </div>
+      <div class="fontctl">
+        <button type="button" onclick="fontSize(-1)" aria-label="縮小字型">A−</button>
+        <button type="button" onclick="fontSize(1)" aria-label="放大字型">A＋</button>
+      </div>
     </div>
-    <div class="dash-wing right"><span class="wing-line"></span><span class="wing-dot"></span></div>
-  </header>
-  <div class="audio-bar">
-    <button type="button" id="ttsPlay" class="audio-btn" onclick="ttsToggle()">🔊 讀俾我聽</button>
-    <button type="button" id="ttsStop" class="audio-btn secondary" onclick="ttsStop()">⏹ 停止</button>
-    <button type="button" id="ttsSpeed" class="audio-btn speed" onclick="ttsToggleSpeed()">🐢 慢速朗讀</button>
-    <span class="voice-status" id="voiceStatus">正在準備廣東話朗讀聲音…</span>
+    <nav class="brief-nav" id="briefNav" aria-label="匯報大綱">
+      <a href="#overview"><span class="n">1</span>總覽</a>
+      <a href="#methods"><span class="n">2</span>方法</a>
+      <a href="#factors"><span class="n">3</span>因素</a>
+      <a href="#weights"><span class="n">4</span>權重</a>
+      <a href="#core"><span class="n">5</span>核心結果</a>
+      <span class="sep" aria-hidden="true"></span>
+      <a href="#fail2024" class="ext"><span class="n">6</span>2024 失準</a>
+      <a href="#polls" class="ext"><span class="n">7</span>民調擺動</a>
+      <a href="#age" class="ext"><span class="n">8</span>人口結構</a>
+      <a href="#sentiment" class="ext"><span class="n">9</span>社交情緒</a>
+      <span class="sep" aria-hidden="true"></span>
+      <a href="#close"><span class="n">10</span>今日可講</a>
+    </nav>
   </div>
-
-<section class="panel active" id="overview">
-  <h2>美台選舉預測 FYP 總覽</h2>
-  <p class="lede">呢個儀表板跟加拿大參考報告同一套介面（側欄、字體放大、朗讀、卡片、表同橫條圖），
-  內容係台灣同美國總統選舉研究真實公開數據：歷屆得票、模型 MAE、人口結構 PROXY、經濟、X 情緒、教育／經濟／媒體因素。
-  <b>唔依賴 Chart.js</b>——離線都可以睇到全部內容。Family A（台灣縣市主模型）未改動。</p>
-  <div class="stat-grid">
-    <div class="stat-card"><div class="stat-num">10</div><div class="stat-label">個分析部分</div></div>
-    <div class="stat-card"><div class="stat-num">2000–2024</div><div class="stat-label">歷屆總統選舉年份</div></div>
-    <div class="stat-card"><div class="stat-num">0.0793</div><div class="stat-label">TW Family A · Prev MAE</div></div>
-    <div class="stat-card"><div class="stat-num">0.0345</div><div class="stat-label">US Core · Prev MAE</div></div>
-  </div>
-  <h3>目錄（撳左邊按鈕去睇每一 part）</h3>
-  <ul class="toc-list">
-    <li><b>歷屆選舉走勢</b> —— 台灣 22 縣市投票率／勝出政黨％；美國州級兩黨％</li>
-    <li><b>模型預測</b> —— Family A 同 US Core 嘅 MAE 比較（Prev 係基準）</li>
-    <li><b>人口結構 PROXY</b> —— 年齡、客家調查、ESC 認同、美國 ACS 種族構成</li>
-    <li><b>經濟概況</b> —— 美國 FRED 失業／CPI／信心；台灣 CPI／CCI PROXY</li>
-    <li><b>社交媒體情緒</b> —— X（Twitter）實體淨情緒（Extension，全國小樣本）</li>
-    <li><b>影響因素比較</b> —— 教育／經濟／媒體增量；Prev＝預測代理 ≠ 因果</li>
-    <li><b>教育程度分析</b> —— lag 高等教育率同加入教育後 MAE</li>
-    <li><b>特徵權重重算</b> —— Ridge／RF／HGB 依賴；歷史票主導；ML 未贏 Prev</li>
-    <li><b>限制說明</b> —— 缺縣市民調、申請微資料、媒體無地理標籤等</li>
-  </ul>
-  <div class="two-col">
-    <div class="card"><h3>台灣全國 DPP 得票％（歷屆）</h3><div class="css-chart">
-<div class="row"><div class="lab">2000</div><div class="track"><div class="fill dpp" style="width:39.30%"></div></div><div class="val">39.3%</div></div>
-<div class="row"><div class="lab">2004</div><div class="track"><div class="fill dpp" style="width:50.10%"></div></div><div class="val">50.1%</div></div>
-<div class="row"><div class="lab">2008</div><div class="track"><div class="fill dpp" style="width:41.60%"></div></div><div class="val">41.6%</div></div>
-<div class="row"><div class="lab">2012</div><div class="track"><div class="fill dpp" style="width:45.60%"></div></div><div class="val">45.6%</div></div>
-<div class="row"><div class="lab">2016</div><div class="track"><div class="fill dpp" style="width:56.10%"></div></div><div class="val">56.1%</div></div>
-<div class="row"><div class="lab">2020</div><div class="track"><div class="fill dpp" style="width:57.10%"></div></div><div class="val">57.1%</div></div>
-<div class="row"><div class="lab">2024</div><div class="track"><div class="fill dpp" style="width:40.10%"></div></div><div class="val">40.1%</div></div>
-</div>
-      <div class="table-wrap"><table><thead><tr><th>年</th><th>勝出</th><th>DPP%</th><th>KMT%</th><th>其他%</th><th>投票率</th></tr></thead>
-      <tbody><tr><td>2000</td><td><span class="badge dpp">DPP</span></td><td>39.3%</td><td>23.1%</td><td>37.6%</td><td>82.7%</td></tr><tr><td>2004</td><td><span class="badge dpp">DPP</span></td><td>50.1%</td><td>49.9%</td><td>0.0%</td><td>80.3%</td></tr><tr><td>2008</td><td><span class="badge kmt">KMT</span></td><td>41.6%</td><td>58.4%</td><td>0.0%</td><td>76.3%</td></tr><tr><td>2012</td><td><span class="badge kmt">KMT</span></td><td>45.6%</td><td>51.6%</td><td>2.8%</td><td>74.4%</td></tr><tr><td>2016</td><td><span class="badge dpp">DPP</span></td><td>56.1%</td><td>31.0%</td><td>12.8%</td><td>66.3%</td></tr><tr><td>2020</td><td><span class="badge dpp">DPP</span></td><td>57.1%</td><td>38.6%</td><td>4.3%</td><td>74.9%</td></tr><tr><td>2024</td><td><span class="badge dpp">DPP</span></td><td>40.1%</td><td>33.5%</td><td>26.5%</td><td>71.9%</td></tr></tbody></table></div>
-      <p class="note">來源：中選會公開總統選舉縣市彙總（Family A 面板）。</p>
+</header>
+<main class="wrap">
+<section class="slide" id="overview">
+  <div class="kicker">01　開場</div>
+  <h1>縣市相對結構靠上屆；全國擺盪才是主要誤差。</h1>
+  <p class="meta">核心設定是縣市／郡 × 年、擴展窗時間外推的得票率比較，不是勝選機率，也不是因果推論。</p>
+  <div class="stat-row" style="grid-template-columns: repeat(2, 1fr);">
+    <div class="stat">
+      <div class="lbl"><span class="pill core">核心設定</span></div>
+      <div class="num best" style="font-size:1.25rem;margin-top:8px;">上屆得票（Prev）最穩</div>
+      <div class="lbl">台灣鎖定 MAE 0.0793　·　美國鎖定 MAE 0.0345。訓練模型均未勝過此基準。</div>
     </div>
-    <div class="card"><h3>美國全國 DEM 兩黨％（歷屆）</h3><div class="css-chart">
-<div class="row"><div class="lab">2000</div><div class="track"><div class="fill dem" style="width:50.30%"></div></div><div class="val">50.3%</div></div>
-<div class="row"><div class="lab">2004</div><div class="track"><div class="fill dem" style="width:48.80%"></div></div><div class="val">48.8%</div></div>
-<div class="row"><div class="lab">2008</div><div class="track"><div class="fill dem" style="width:53.70%"></div></div><div class="val">53.7%</div></div>
-<div class="row"><div class="lab">2012</div><div class="track"><div class="fill dem" style="width:52.00%"></div></div><div class="val">52.0%</div></div>
-<div class="row"><div class="lab">2016</div><div class="track"><div class="fill dem" style="width:51.10%"></div></div><div class="val">51.1%</div></div>
-<div class="row"><div class="lab">2020</div><div class="track"><div class="fill dem" style="width:52.30%"></div></div><div class="val">52.3%</div></div>
-<div class="row"><div class="lab">2024</div><div class="track"><div class="fill dem" style="width:49.20%"></div></div><div class="val">49.2%</div></div>
-</div>
-      <div class="table-wrap"><table><thead><tr><th>年</th><th>勝出</th><th>DEM%</th><th>REP%</th></tr></thead>
-      <tbody><tr><td>2000</td><td><span class="badge dem">DEM</span></td><td>50.3%</td><td>49.7%</td></tr><tr><td>2004</td><td><span class="badge gop">GOP</span></td><td>48.8%</td><td>51.2%</td></tr><tr><td>2008</td><td><span class="badge dem">DEM</span></td><td>53.7%</td><td>46.3%</td></tr><tr><td>2012</td><td><span class="badge dem">DEM</span></td><td>52.0%</td><td>48.0%</td></tr><tr><td>2016</td><td><span class="badge dem">DEM</span></td><td>51.1%</td><td>48.9%</td></tr><tr><td>2020</td><td><span class="badge dem">DEM</span></td><td>52.3%</td><td>47.7%</td></tr><tr><td>2024</td><td><span class="badge gop">GOP</span></td><td>49.2%</td><td>50.8%</td></tr></tbody></table></div>
-      <p class="note">來源：公開州級總統得票彙總（兩黨％）。</p>
+    <div class="stat">
+      <div class="lbl"><span class="pill ext">延伸分析</span></div>
+      <div class="num warn" style="font-size:1.25rem;margin-top:8px;">民調、人口、情緒不入核心表</div>
+      <div class="lbl">已核對民調擺動有時有幫助，但並非每屆都贏；社交情緒只作全國小樣本補充。</div>
     </div>
   </div>
-  <p class="note">💡 Prev（上屆得票）係最強<strong>預測代理</strong>，唔等於「今年因為上屆先贏」嘅因果結論。</p>
-</section>
-
-
-<section class="panel" id="election">
-  <h2>歷屆選舉走勢</h2>
-  <p class="lede">台灣 22 縣市同美國州級歷屆結果：投票率（台）、勝出政黨同得票％。全部來自研究面板真實數字。</p>
-  <div class="src-links"><span>資料來源：</span><span>中選會公開結果／US 州級總統得票公開彙總</span></div>
-  <h3>台灣全國走勢（DPP%／KMT%／投票率）</h3>
-  <div class="css-chart">
-<div class="row"><div class="lab">2000 DPP</div><div class="track"><div class="fill dpp" style="width:39.30%"></div></div><div class="val">39.3%</div></div>
-<div class="row"><div class="lab">2004 DPP</div><div class="track"><div class="fill dpp" style="width:50.10%"></div></div><div class="val">50.1%</div></div>
-<div class="row"><div class="lab">2008 DPP</div><div class="track"><div class="fill dpp" style="width:41.60%"></div></div><div class="val">41.6%</div></div>
-<div class="row"><div class="lab">2012 DPP</div><div class="track"><div class="fill dpp" style="width:45.60%"></div></div><div class="val">45.6%</div></div>
-<div class="row"><div class="lab">2016 DPP</div><div class="track"><div class="fill dpp" style="width:56.10%"></div></div><div class="val">56.1%</div></div>
-<div class="row"><div class="lab">2020 DPP</div><div class="track"><div class="fill dpp" style="width:57.10%"></div></div><div class="val">57.1%</div></div>
-<div class="row"><div class="lab">2024 DPP</div><div class="track"><div class="fill dpp" style="width:40.10%"></div></div><div class="val">40.1%</div></div>
-<div class="row"><div class="lab">2000 KMT</div><div class="track"><div class="fill kmt" style="width:23.10%"></div></div><div class="val">23.1%</div></div>
-<div class="row"><div class="lab">2004 KMT</div><div class="track"><div class="fill kmt" style="width:49.90%"></div></div><div class="val">49.9%</div></div>
-<div class="row"><div class="lab">2008 KMT</div><div class="track"><div class="fill kmt" style="width:58.40%"></div></div><div class="val">58.4%</div></div>
-<div class="row"><div class="lab">2012 KMT</div><div class="track"><div class="fill kmt" style="width:51.60%"></div></div><div class="val">51.6%</div></div>
-<div class="row"><div class="lab">2016 KMT</div><div class="track"><div class="fill kmt" style="width:31.00%"></div></div><div class="val">31.0%</div></div>
-<div class="row"><div class="lab">2020 KMT</div><div class="track"><div class="fill kmt" style="width:38.60%"></div></div><div class="val">38.6%</div></div>
-<div class="row"><div class="lab">2024 KMT</div><div class="track"><div class="fill kmt" style="width:33.50%"></div></div><div class="val">33.5%</div></div>
-</div>
-  <p>跳去年份：<a href="#tw-2000">2000</a> · <a href="#tw-2004">2004</a> · <a href="#tw-2008">2008</a> · <a href="#tw-2012">2012</a> · <a href="#tw-2016">2016</a> · <a href="#tw-2020">2020</a> · <a href="#tw-2024">2024</a></p>
-  <div class="year-block" id="tw-2000">
-  <h3>台灣縣市 · 2000（按投票率）</h3>
-  <div class="table-wrap"><table><thead><tr>
-    <th>縣市</th><th>投票率</th><th>勝出</th><th>勝出%</th><th>DPP%</th><th>KMT%</th>
-  </tr></thead><tbody><tr><td>新竹縣</td><td>85.1%</td><td><span class="badge other">Other</span></td><td>54.6%</td><td>24.8%</td><td>20.7%</td></tr><tr><td>臺中市</td><td>84.5%</td><td><span class="badge other">Other</span></td><td>40.0%</td><td>36.6%</td><td>23.4%</td></tr><tr><td>桃園市</td><td>84.2%</td><td><span class="badge other">Other</span></td><td>46.1%</td><td>31.7%</td><td>22.1%</td></tr><tr><td>彰化縣</td><td>84.1%</td><td><span class="badge dpp">DPP</span></td><td>40.1%</td><td>40.1%</td><td>25.7%</td></tr><tr><td>高雄市</td><td>84.0%</td><td><span class="badge dpp">DPP</span></td><td>46.4%</td><td>46.4%</td><td>24.0%</td></tr><tr><td>新北市</td><td>83.8%</td><td><span class="badge other">Other</span></td><td>40.9%</td><td>36.7%</td><td>22.4%</td></tr><tr><td>新竹市</td><td>83.7%</td><td><span class="badge other">Other</span></td><td>43.8%</td><td>33.8%</td><td>22.4%</td></tr><tr><td>苗栗縣</td><td>83.6%</td><td><span class="badge other">Other</span></td><td>51.0%</td><td>26.8%</td><td>22.2%</td></tr><tr><td>臺北市</td><td>83.5%</td><td><span class="badge other">Other</span></td><td>40.5%</td><td>37.6%</td><td>21.9%</td></tr><tr><td>基隆市</td><td>82.7%</td><td><span class="badge other">Other</span></td><td>47.6%</td><td>30.8%</td><td>21.5%</td></tr><tr><td>臺南市</td><td>82.4%</td><td><span class="badge dpp">DPP</span></td><td>50.8%</td><td>50.8%</td><td>25.2%</td></tr><tr><td>嘉義市</td><td>82.0%</td><td><span class="badge dpp">DPP</span></td><td>47.0%</td><td>47.0%</td><td>23.2%</td></tr><tr><td>南投縣</td><td>81.2%</td><td><span class="badge other">Other</span></td><td>47.4%</td><td>34.5%</td><td>18.2%</td></tr><tr><td>宜蘭縣</td><td>81.0%</td><td><span class="badge dpp">DPP</span></td><td>47.0%</td><td>47.0%</td><td>19.5%</td></tr><tr><td>屏東縣</td><td>80.2%</td><td><span class="badge dpp">DPP</span></td><td>46.3%</td><td>46.3%</td><td>27.7%</td></tr><tr><td>嘉義縣</td><td>78.2%</td><td><span class="badge dpp">DPP</span></td><td>49.5%</td><td>49.5%</td><td>23.1%</td></tr><tr><td>雲林縣</td><td>77.2%</td><td><span class="badge dpp">DPP</span></td><td>47.0%</td><td>47.0%</td><td>24.8%</td></tr><tr><td>花蓮縣</td><td>74.8%</td><td><span class="badge other">Other</span></td><td>59.3%</td><td>21.4%</td><td>19.3%</td></tr><tr><td>澎湖縣</td><td>69.7%</td><td><span class="badge other">Other</span></td><td>40.0%</td><td>36.8%</td><td>23.2%</td></tr><tr><td>連江縣</td><td>68.9%</td><td><span class="badge other">Other</span></td><td>73.8%</td><td>1.8%</td><td>24.4%</td></tr><tr><td>臺東縣</td><td>68.9%</td><td><span class="badge other">Other</span></td><td>53.1%</td><td>23.2%</td><td>23.7%</td></tr><tr><td>金門縣</td><td>68.8%</td><td><span class="badge other">Other</span></td><td>82.4%</td><td>3.1%</td><td>14.5%</td></tr></tbody></table></div></div><div class="year-block" id="tw-2004">
-  <h3>台灣縣市 · 2004（按投票率）</h3>
-  <div class="table-wrap"><table><thead><tr>
-    <th>縣市</th><th>投票率</th><th>勝出</th><th>勝出%</th><th>DPP%</th><th>KMT%</th>
-  </tr></thead><tbody><tr><td>新竹縣</td><td>81.8%</td><td><span class="badge kmt">KMT</span></td><td>64.1%</td><td>35.9%</td><td>64.1%</td></tr><tr><td>高雄市</td><td>81.7%</td><td><span class="badge dpp">DPP</span></td><td>56.9%</td><td>56.9%</td><td>43.1%</td></tr><tr><td>臺北市</td><td>81.7%</td><td><span class="badge kmt">KMT</span></td><td>56.5%</td><td>43.5%</td><td>56.5%</td></tr><tr><td>新北市</td><td>81.3%</td><td><span class="badge kmt">KMT</span></td><td>53.1%</td><td>46.9%</td><td>53.1%</td></tr><tr><td>桃園市</td><td>81.3%</td><td><span class="badge kmt">KMT</span></td><td>55.3%</td><td>44.7%</td><td>55.3%</td></tr><tr><td>新竹市</td><td>81.2%</td><td><span class="badge kmt">KMT</span></td><td>55.1%</td><td>44.9%</td><td>55.1%</td></tr><tr><td>臺中市</td><td>81.2%</td><td><span class="badge dpp">DPP</span></td><td>50.0%</td><td>50.0%</td><td>50.0%</td></tr><tr><td>臺南市</td><td>81.1%</td><td><span class="badge dpp">DPP</span></td><td>62.0%</td><td>62.0%</td><td>38.0%</td></tr><tr><td>嘉義市</td><td>80.5%</td><td><span class="badge dpp">DPP</span></td><td>56.1%</td><td>56.1%</td><td>43.9%</td></tr><tr><td>彰化縣</td><td>80.2%</td><td><span class="badge dpp">DPP</span></td><td>52.3%</td><td>52.3%</td><td>47.7%</td></tr><tr><td>苗栗縣</td><td>79.8%</td><td><span class="badge kmt">KMT</span></td><td>60.8%</td><td>39.2%</td><td>60.8%</td></tr><tr><td>屏東縣</td><td>78.9%</td><td><span class="badge dpp">DPP</span></td><td>58.1%</td><td>58.1%</td><td>41.9%</td></tr><tr><td>宜蘭縣</td><td>78.5%</td><td><span class="badge dpp">DPP</span></td><td>57.7%</td><td>57.7%</td><td>42.3%</td></tr><tr><td>基隆市</td><td>78.4%</td><td><span class="badge kmt">KMT</span></td><td>59.4%</td><td>40.6%</td><td>59.4%</td></tr><tr><td>嘉義縣</td><td>78.0%</td><td><span class="badge dpp">DPP</span></td><td>62.8%</td><td>62.8%</td><td>37.2%</td></tr><tr><td>南投縣</td><td>78.0%</td><td><span class="badge kmt">KMT</span></td><td>51.2%</td><td>48.8%</td><td>51.2%</td></tr><tr><td>雲林縣</td><td>75.9%</td><td><span class="badge dpp">DPP</span></td><td>60.3%</td><td>60.3%</td><td>39.7%</td></tr><tr><td>花蓮縣</td><td>71.0%</td><td><span class="badge kmt">KMT</span></td><td>70.2%</td><td>29.8%</td><td>70.2%</td></tr><tr><td>臺東縣</td><td>66.5%</td><td><span class="badge kmt">KMT</span></td><td>65.5%</td><td>34.5%</td><td>65.5%</td></tr><tr><td>澎湖縣</td><td>66.2%</td><td><span class="badge kmt">KMT</span></td><td>50.5%</td><td>49.5%</td><td>50.5%</td></tr><tr><td>連江縣</td><td>65.7%</td><td><span class="badge kmt">KMT</span></td><td>94.2%</td><td>5.8%</td><td>94.2%</td></tr><tr><td>金門縣</td><td>64.4%</td><td><span class="badge kmt">KMT</span></td><td>94.0%</td><td>6.0%</td><td>94.0%</td></tr></tbody></table></div></div><div class="year-block" id="tw-2008">
-  <h3>台灣縣市 · 2008（按投票率）</h3>
-  <div class="table-wrap"><table><thead><tr>
-    <th>縣市</th><th>投票率</th><th>勝出</th><th>勝出%</th><th>DPP%</th><th>KMT%</th>
-  </tr></thead><tbody><tr><td>新竹縣</td><td>79.3%</td><td><span class="badge kmt">KMT</span></td><td>73.9%</td><td>26.1%</td><td>73.9%</td></tr><tr><td>臺北市</td><td>79.2%</td><td><span class="badge kmt">KMT</span></td><td>63.0%</td><td>37.0%</td><td>63.0%</td></tr><tr><td>新竹市</td><td>78.5%</td><td><span class="badge kmt">KMT</span></td><td>64.7%</td><td>35.3%</td><td>64.7%</td></tr><tr><td>新北市</td><td>78.1%</td><td><span class="badge kmt">KMT</span></td><td>61.1%</td><td>38.9%</td><td>61.1%</td></tr><tr><td>高雄市</td><td>77.9%</td><td><span class="badge kmt">KMT</span></td><td>50.3%</td><td>49.7%</td><td>50.3%</td></tr><tr><td>桃園市</td><td>77.6%</td><td><span class="badge kmt">KMT</span></td><td>64.6%</td><td>35.4%</td><td>64.6%</td></tr><tr><td>臺中市</td><td>77.0%</td><td><span class="badge kmt">KMT</span></td><td>60.0%</td><td>40.0%</td><td>60.0%</td></tr><tr><td>苗栗縣</td><td>76.8%</td><td><span class="badge kmt">KMT</span></td><td>71.0%</td><td>29.0%</td><td>71.0%</td></tr><tr><td>嘉義市</td><td>76.3%</td><td><span class="badge kmt">KMT</span></td><td>52.4%</td><td>47.6%</td><td>52.4%</td></tr><tr><td>基隆市</td><td>76.1%</td><td><span class="badge kmt">KMT</span></td><td>67.7%</td><td>32.3%</td><td>67.7%</td></tr><tr><td>臺南市</td><td>75.4%</td><td><span class="badge dpp">DPP</span></td><td>53.3%</td><td>53.3%</td><td>46.7%</td></tr><tr><td>彰化縣</td><td>75.0%</td><td><span class="badge kmt">KMT</span></td><td>57.6%</td><td>42.4%</td><td>57.6%</td></tr><tr><td>宜蘭縣</td><td>74.0%</td><td><span class="badge kmt">KMT</span></td><td>51.4%</td><td>48.6%</td><td>51.4%</td></tr><tr><td>屏東縣</td><td>73.8%</td><td><span class="badge dpp">DPP</span></td><td>50.3%</td><td>50.3%</td><td>49.7%</td></tr><tr><td>嘉義縣</td><td>72.3%</td><td><span class="badge dpp">DPP</span></td><td>54.4%</td><td>54.4%</td><td>45.6%</td></tr><tr><td>南投縣</td><td>72.1%</td><td><span class="badge kmt">KMT</span></td><td>62.0%</td><td>38.0%</td><td>62.0%</td></tr><tr><td>雲林縣</td><td>70.1%</td><td><span class="badge dpp">DPP</span></td><td>51.5%</td><td>51.5%</td><td>48.5%</td></tr><tr><td>花蓮縣</td><td>68.9%</td><td><span class="badge kmt">KMT</span></td><td>77.5%</td><td>22.5%</td><td>77.5%</td></tr><tr><td>臺東縣</td><td>63.2%</td><td><span class="badge kmt">KMT</span></td><td>73.3%</td><td>26.7%</td><td>73.3%</td></tr><tr><td>澎湖縣</td><td>60.4%</td><td><span class="badge kmt">KMT</span></td><td>57.9%</td><td>42.1%</td><td>57.9%</td></tr><tr><td>連江縣</td><td>58.1%</td><td><span class="badge kmt">KMT</span></td><td>95.2%</td><td>4.8%</td><td>95.2%</td></tr><tr><td>金門縣</td><td>53.8%</td><td><span class="badge kmt">KMT</span></td><td>95.1%</td><td>4.9%</td><td>95.1%</td></tr></tbody></table></div></div><div class="year-block" id="tw-2012">
-  <h3>台灣縣市 · 2012（按投票率）</h3>
-  <div class="table-wrap"><table><thead><tr>
-    <th>縣市</th><th>投票率</th><th>勝出</th><th>勝出%</th><th>DPP%</th><th>KMT%</th>
-  </tr></thead><tbody><tr><td>臺北市</td><td>76.8%</td><td><span class="badge kmt">KMT</span></td><td>57.9%</td><td>39.5%</td><td>57.9%</td></tr><tr><td>新竹縣</td><td>76.1%</td><td><span class="badge kmt">KMT</span></td><td>65.8%</td><td>30.9%</td><td>65.8%</td></tr><tr><td>高雄市</td><td>75.9%</td><td><span class="badge dpp">DPP</span></td><td>53.4%</td><td>53.4%</td><td>44.2%</td></tr><tr><td>新北市</td><td>75.9%</td><td><span class="badge kmt">KMT</span></td><td>53.7%</td><td>43.5%</td><td>53.7%</td></tr><tr><td>臺中市</td><td>75.8%</td><td><span class="badge kmt">KMT</span></td><td>52.2%</td><td>44.7%</td><td>52.2%</td></tr><tr><td>新竹市</td><td>75.7%</td><td><span class="badge kmt">KMT</span></td><td>57.4%</td><td>39.5%</td><td>57.4%</td></tr><tr><td>桃園市</td><td>74.7%</td><td><span class="badge kmt">KMT</span></td><td>57.2%</td><td>39.9%</td><td>57.2%</td></tr><tr><td>苗栗縣</td><td>74.6%</td><td><span class="badge kmt">KMT</span></td><td>63.8%</td><td>33.2%</td><td>63.8%</td></tr><tr><td>臺南市</td><td>74.2%</td><td><span class="badge dpp">DPP</span></td><td>57.7%</td><td>57.7%</td><td>39.8%</td></tr><tr><td>彰化縣</td><td>73.5%</td><td><span class="badge kmt">KMT</span></td><td>50.6%</td><td>46.5%</td><td>50.6%</td></tr><tr><td>嘉義市</td><td>73.5%</td><td><span class="badge dpp">DPP</span></td><td>51.0%</td><td>51.0%</td><td>46.3%</td></tr><tr><td>屏東縣</td><td>72.7%</td><td><span class="badge dpp">DPP</span></td><td>55.1%</td><td>55.1%</td><td>42.9%</td></tr><tr><td>嘉義縣</td><td>72.5%</td><td><span class="badge dpp">DPP</span></td><td>58.6%</td><td>58.6%</td><td>39.0%</td></tr><tr><td>宜蘭縣</td><td>72.5%</td><td><span class="badge dpp">DPP</span></td><td>52.5%</td><td>52.5%</td><td>44.9%</td></tr><tr><td>基隆市</td><td>72.1%</td><td><span class="badge kmt">KMT</span></td><td>59.3%</td><td>36.8%</td><td>59.3%</td></tr><tr><td>南投縣</td><td>71.1%</td><td><span class="badge kmt">KMT</span></td><td>54.6%</td><td>42.4%</td><td>54.6%</td></tr><tr><td>雲林縣</td><td>68.9%</td><td><span class="badge dpp">DPP</span></td><td>55.8%</td><td>55.8%</td><td>41.7%</td></tr><tr><td>連江縣</td><td>65.8%</td><td><span class="badge kmt">KMT</span></td><td>86.6%</td><td>8.0%</td><td>86.6%</td></tr><tr><td>花蓮縣</td><td>64.6%</td><td><span class="badge kmt">KMT</span></td><td>70.3%</td><td>25.9%</td><td>70.3%</td></tr><tr><td>臺東縣</td><td>61.8%</td><td><span class="badge kmt">KMT</span></td><td>66.5%</td><td>30.5%</td><td>66.5%</td></tr><tr><td>澎湖縣</td><td>59.0%</td><td><span class="badge kmt">KMT</span></td><td>49.8%</td><td>45.7%</td><td>49.8%</td></tr><tr><td>金門縣</td><td>46.7%</td><td><span class="badge kmt">KMT</span></td><td>89.2%</td><td>8.2%</td><td>89.2%</td></tr></tbody></table></div></div><div class="year-block" id="tw-2016">
-  <h3>台灣縣市 · 2016（按投票率）</h3>
-  <div class="table-wrap"><table><thead><tr>
-    <th>縣市</th><th>投票率</th><th>勝出</th><th>勝出%</th><th>DPP%</th><th>KMT%</th>
-  </tr></thead><tbody><tr><td>臺中市</td><td>68.4%</td><td><span class="badge dpp">DPP</span></td><td>55.0%</td><td>55.0%</td><td>29.8%</td></tr><tr><td>新竹市</td><td>68.3%</td><td><span class="badge dpp">DPP</span></td><td>51.2%</td><td>51.2%</td><td>32.4%</td></tr><tr><td>臺北市</td><td>68.0%</td><td><span class="badge dpp">DPP</span></td><td>52.0%</td><td>52.0%</td><td>37.5%</td></tr><tr><td>高雄市</td><td>67.6%</td><td><span class="badge dpp">DPP</span></td><td>63.4%</td><td>63.4%</td><td>26.0%</td></tr><tr><td>新北市</td><td>67.2%</td><td><span class="badge dpp">DPP</span></td><td>54.8%</td><td>54.8%</td><td>33.3%</td></tr><tr><td>桃園市</td><td>66.7%</td><td><span class="badge dpp">DPP</span></td><td>51.0%</td><td>51.0%</td><td>34.4%</td></tr><tr><td>彰化縣</td><td>66.6%</td><td><span class="badge dpp">DPP</span></td><td>56.5%</td><td>56.5%</td><td>28.8%</td></tr><tr><td>嘉義市</td><td>66.6%</td><td><span class="badge dpp">DPP</span></td><td>59.9%</td><td>59.9%</td><td>28.0%</td></tr><tr><td>屏東縣</td><td>66.0%</td><td><span class="badge dpp">DPP</span></td><td>63.5%</td><td>63.5%</td><td>27.0%</td></tr><tr><td>嘉義縣</td><td>65.9%</td><td><span class="badge dpp">DPP</span></td><td>65.4%</td><td>65.4%</td><td>23.4%</td></tr><tr><td>新竹縣</td><td>65.9%</td><td><span class="badge dpp">DPP</span></td><td>42.5%</td><td>42.5%</td><td>35.3%</td></tr><tr><td>臺南市</td><td>65.8%</td><td><span class="badge dpp">DPP</span></td><td>67.5%</td><td>67.5%</td><td>22.1%</td></tr><tr><td>苗栗縣</td><td>64.8%</td><td><span class="badge dpp">DPP</span></td><td>45.5%</td><td>45.5%</td><td>37.5%</td></tr><tr><td>宜蘭縣</td><td>64.1%</td><td><span class="badge dpp">DPP</span></td><td>62.1%</td><td>62.1%</td><td>25.4%</td></tr><tr><td>基隆市</td><td>64.0%</td><td><span class="badge dpp">DPP</span></td><td>48.2%</td><td>48.2%</td><td>35.3%</td></tr><tr><td>南投縣</td><td>63.6%</td><td><span class="badge dpp">DPP</span></td><td>52.2%</td><td>52.2%</td><td>32.1%</td></tr><tr><td>雲林縣</td><td>61.8%</td><td><span class="badge dpp">DPP</span></td><td>63.4%</td><td>63.4%</td><td>24.9%</td></tr><tr><td>花蓮縣</td><td>58.7%</td><td><span class="badge kmt">KMT</span></td><td>47.7%</td><td>36.9%</td><td>47.7%</td></tr><tr><td>臺東縣</td><td>55.1%</td><td><span class="badge kmt">KMT</span></td><td>44.6%</td><td>38.4%</td><td>44.6%</td></tr><tr><td>澎湖縣</td><td>51.4%</td><td><span class="badge dpp">DPP</span></td><td>50.8%</td><td>50.8%</td><td>29.5%</td></tr><tr><td>連江縣</td><td>44.5%</td><td><span class="badge kmt">KMT</span></td><td>68.6%</td><td>16.5%</td><td>68.6%</td></tr><tr><td>金門縣</td><td>33.6%</td><td><span class="badge kmt">KMT</span></td><td>66.1%</td><td>18.0%</td><td>66.1%</td></tr></tbody></table></div></div><div class="year-block" id="tw-2020">
-  <h3>台灣縣市 · 2020（按投票率）</h3>
-  <div class="table-wrap"><table><thead><tr>
-    <th>縣市</th><th>投票率</th><th>勝出</th><th>勝出%</th><th>DPP%</th><th>KMT%</th>
-  </tr></thead><tbody><tr><td>高雄市</td><td>77.4%</td><td><span class="badge dpp">DPP</span></td><td>62.2%</td><td>62.2%</td><td>34.6%</td></tr><tr><td>新竹市</td><td>76.6%</td><td><span class="badge dpp">DPP</span></td><td>55.3%</td><td>55.3%</td><td>39.3%</td></tr><tr><td>臺中市</td><td>76.4%</td><td><span class="badge dpp">DPP</span></td><td>57.0%</td><td>57.0%</td><td>38.1%</td></tr><tr><td>臺北市</td><td>76.3%</td><td><span class="badge dpp">DPP</span></td><td>53.7%</td><td>53.7%</td><td>42.0%</td></tr><tr><td>嘉義市</td><td>76.0%</td><td><span class="badge dpp">DPP</span></td><td>61.4%</td><td>61.4%</td><td>34.8%</td></tr><tr><td>臺南市</td><td>75.8%</td><td><span class="badge dpp">DPP</span></td><td>67.4%</td><td>67.4%</td><td>29.1%</td></tr><tr><td>新竹縣</td><td>75.1%</td><td><span class="badge kmt">KMT</span></td><td>47.4%</td><td>46.9%</td><td>47.4%</td></tr><tr><td>新北市</td><td>75.1%</td><td><span class="badge dpp">DPP</span></td><td>56.5%</td><td>56.5%</td><td>38.9%</td></tr><tr><td>屏東縣</td><td>74.9%</td><td><span class="badge dpp">DPP</span></td><td>62.2%</td><td>62.2%</td><td>35.1%</td></tr><tr><td>彰化縣</td><td>74.7%</td><td><span class="badge dpp">DPP</span></td><td>57.2%</td><td>57.2%</td><td>38.2%</td></tr><tr><td>桃園市</td><td>74.4%</td><td><span class="badge dpp">DPP</span></td><td>54.8%</td><td>54.8%</td><td>40.4%</td></tr><tr><td>宜蘭縣</td><td>73.9%</td><td><span class="badge dpp">DPP</span></td><td>63.3%</td><td>63.3%</td><td>32.8%</td></tr><tr><td>苗栗縣</td><td>73.8%</td><td><span class="badge kmt">KMT</span></td><td>50.3%</td><td>45.0%</td><td>50.3%</td></tr><tr><td>基隆市</td><td>73.3%</td><td><span class="badge dpp">DPP</span></td><td>50.8%</td><td>50.8%</td><td>43.9%</td></tr><tr><td>南投縣</td><td>73.2%</td><td><span class="badge dpp">DPP</span></td><td>50.8%</td><td>50.8%</td><td>44.7%</td></tr><tr><td>嘉義縣</td><td>72.6%</td><td><span class="badge dpp">DPP</span></td><td>64.2%</td><td>64.2%</td><td>32.2%</td></tr><tr><td>雲林縣</td><td>71.6%</td><td><span class="badge dpp">DPP</span></td><td>61.6%</td><td>61.6%</td><td>34.6%</td></tr><tr><td>花蓮縣</td><td>69.5%</td><td><span class="badge kmt">KMT</span></td><td>60.4%</td><td>35.9%</td><td>60.4%</td></tr><tr><td>臺東縣</td><td>65.0%</td><td><span class="badge kmt">KMT</span></td><td>58.3%</td><td>38.1%</td><td>58.3%</td></tr><tr><td>澎湖縣</td><td>58.3%</td><td><span class="badge dpp">DPP</span></td><td>53.8%</td><td>53.8%</td><td>41.1%</td></tr><tr><td>連江縣</td><td>57.3%</td><td><span class="badge kmt">KMT</span></td><td>77.2%</td><td>19.8%</td><td>77.2%</td></tr><tr><td>金門縣</td><td>40.1%</td><td><span class="badge kmt">KMT</span></td><td>74.8%</td><td>21.8%</td><td>74.8%</td></tr></tbody></table></div></div><div class="year-block" id="tw-2024">
-  <h3>台灣縣市 · 2024（按投票率）</h3>
-  <div class="table-wrap"><table><thead><tr>
-    <th>縣市</th><th>投票率</th><th>勝出</th><th>勝出%</th><th>DPP%</th><th>KMT%</th>
-  </tr></thead><tbody><tr><td>新竹市</td><td>74.6%</td><td><span class="badge dpp">DPP</span></td><td>34.8%</td><td>34.8%</td><td>30.9%</td></tr><tr><td>臺北市</td><td>74.3%</td><td><span class="badge dpp">DPP</span></td><td>38.1%</td><td>38.1%</td><td>38.1%</td></tr><tr><td>臺中市</td><td>73.9%</td><td><span class="badge dpp">DPP</span></td><td>37.6%</td><td>37.6%</td><td>32.4%</td></tr><tr><td>新竹縣</td><td>73.5%</td><td><span class="badge kmt">KMT</span></td><td>37.0%</td><td>27.4%</td><td>37.0%</td></tr><tr><td>嘉義市</td><td>72.9%</td><td><span class="badge dpp">DPP</span></td><td>43.3%</td><td>43.3%</td><td>31.4%</td></tr><tr><td>新北市</td><td>72.8%</td><td><span class="badge dpp">DPP</span></td><td>38.6%</td><td>38.6%</td><td>35.2%</td></tr><tr><td>彰化縣</td><td>72.4%</td><td><span class="badge dpp">DPP</span></td><td>38.1%</td><td>38.1%</td><td>32.9%</td></tr><tr><td>桃園市</td><td>72.2%</td><td><span class="badge dpp">DPP</span></td><td>35.3%</td><td>35.3%</td><td>34.1%</td></tr><tr><td>臺南市</td><td>72.0%</td><td><span class="badge dpp">DPP</span></td><td>51.0%</td><td>51.0%</td><td>25.6%</td></tr><tr><td>苗栗縣</td><td>71.7%</td><td><span class="badge kmt">KMT</span></td><td>41.2%</td><td>28.8%</td><td>41.2%</td></tr><tr><td>高雄市</td><td>71.2%</td><td><span class="badge dpp">DPP</span></td><td>48.9%</td><td>48.9%</td><td>29.2%</td></tr><tr><td>南投縣</td><td>71.1%</td><td><span class="badge kmt">KMT</span></td><td>38.0%</td><td>35.9%</td><td>38.0%</td></tr><tr><td>宜蘭縣</td><td>71.0%</td><td><span class="badge dpp">DPP</span></td><td>44.7%</td><td>44.7%</td><td>29.0%</td></tr><tr><td>基隆市</td><td>70.6%</td><td><span class="badge kmt">KMT</span></td><td>38.6%</td><td>34.8%</td><td>38.6%</td></tr><tr><td>屏東縣</td><td>70.3%</td><td><span class="badge dpp">DPP</span></td><td>47.5%</td><td>47.5%</td><td>30.8%</td></tr><tr><td>嘉義縣</td><td>69.7%</td><td><span class="badge dpp">DPP</span></td><td>47.7%</td><td>47.7%</td><td>29.3%</td></tr><tr><td>雲林縣</td><td>68.5%</td><td><span class="badge dpp">DPP</span></td><td>44.5%</td><td>44.5%</td><td>29.3%</td></tr><tr><td>花蓮縣</td><td>65.7%</td><td><span class="badge kmt">KMT</span></td><td>50.5%</td><td>24.8%</td><td>50.5%</td></tr><tr><td>臺東縣</td><td>62.0%</td><td><span class="badge kmt">KMT</span></td><td>49.3%</td><td>27.4%</td><td>49.3%</td></tr><tr><td>澎湖縣</td><td>53.7%</td><td><span class="badge dpp">DPP</span></td><td>38.6%</td><td>38.6%</td><td>36.6%</td></tr><tr><td>連江縣</td><td>51.3%</td><td><span class="badge kmt">KMT</span></td><td>62.7%</td><td>10.5%</td><td>62.7%</td></tr><tr><td>金門縣</td><td>36.4%</td><td><span class="badge kmt">KMT</span></td><td>61.4%</td><td>10.0%</td><td>61.4%</td></tr></tbody></table></div></div>
-  <h3>美國州級</h3>
-  <p>跳去年份：<a href="#us-2000">2000</a> · <a href="#us-2004">2004</a> · <a href="#us-2008">2008</a> · <a href="#us-2012">2012</a> · <a href="#us-2016">2016</a> · <a href="#us-2020">2020</a> · <a href="#us-2024">2024</a></p>
-  <div class="year-block" id="us-2000">
-  <h3>美國州級 · 2000（按兩黨差距）</h3>
-  <p class="note">縣級投票率面板本輪未收錄；呢度係州級兩黨％。</p>
-  <div class="table-wrap"><table><thead><tr>
-    <th>州</th><th>勝出</th><th>DEM%</th><th>REP%</th><th>|差距|</th>
-  </tr></thead><tbody><tr><td>DC</td><td><span class="badge dem">DEM</span></td><td>90.5%</td><td>9.5%</td><td>81.0%</td></tr><tr><td>UT</td><td><span class="badge gop">GOP</span></td><td>28.3%</td><td>71.7%</td><td>43.4%</td></tr><tr><td>WY</td><td><span class="badge gop">GOP</span></td><td>29.0%</td><td>71.0%</td><td>42.0%</td></tr><tr><td>ID</td><td><span class="badge gop">GOP</span></td><td>29.2%</td><td>70.8%</td><td>41.6%</td></tr><tr><td>RI</td><td><span class="badge dem">DEM</span></td><td>65.6%</td><td>34.4%</td><td>31.2%</td></tr><tr><td>NE</td><td><span class="badge gop">GOP</span></td><td>34.8%</td><td>65.2%</td><td>30.4%</td></tr><tr><td>MA</td><td><span class="badge dem">DEM</span></td><td>64.8%</td><td>35.2%</td><td>29.6%</td></tr><tr><td>ND</td><td><span class="badge gop">GOP</span></td><td>35.3%</td><td>64.7%</td><td>29.4%</td></tr><tr><td>MT</td><td><span class="badge gop">GOP</span></td><td>36.3%</td><td>63.7%</td><td>27.4%</td></tr><tr><td>NY</td><td><span class="badge dem">DEM</span></td><td>63.1%</td><td>36.9%</td><td>26.2%</td></tr><tr><td>SD</td><td><span class="badge gop">GOP</span></td><td>38.4%</td><td>61.6%</td><td>23.2%</td></tr><tr><td>OK</td><td><span class="badge gop">GOP</span></td><td>38.9%</td><td>61.1%</td><td>22.2%</td></tr><tr><td>TX</td><td><span class="badge gop">GOP</span></td><td>39.0%</td><td>61.0%</td><td>22.0%</td></tr><tr><td>KS</td><td><span class="badge gop">GOP</span></td><td>39.1%</td><td>60.9%</td><td>21.8%</td></tr><tr><td>HI</td><td><span class="badge dem">DEM</span></td><td>59.8%</td><td>40.2%</td><td>19.6%</td></tr><tr><td>CT</td><td><span class="badge dem">DEM</span></td><td>59.3%</td><td>40.7%</td><td>18.6%</td></tr><tr><td>MS</td><td><span class="badge gop">GOP</span></td><td>41.4%</td><td>58.6%</td><td>17.2%</td></tr><tr><td>MD</td><td><span class="badge dem">DEM</span></td><td>58.5%</td><td>41.5%</td><td>17.0%</td></tr><tr><td>NJ</td><td><span class="badge dem">DEM</span></td><td>58.2%</td><td>41.8%</td><td>16.4%</td></tr><tr><td>SC</td><td><span class="badge gop">GOP</span></td><td>41.9%</td><td>58.1%</td><td>16.2%</td></tr><tr><td>IN</td><td><span class="badge gop">GOP</span></td><td>42.0%</td><td>58.0%</td><td>16.0%</td></tr><tr><td>KY</td><td><span class="badge gop">GOP</span></td><td>42.3%</td><td>57.7%</td><td>15.4%</td></tr><tr><td>AL</td><td><span class="badge gop">GOP</span></td><td>42.4%</td><td>57.6%</td><td>15.2%</td></tr><tr><td>DE</td><td><span class="badge dem">DEM</span></td><td>56.7%</td><td>43.3%</td><td>13.4%</td></tr><tr><td>NC</td><td><span class="badge gop">GOP</span></td><td>43.5%</td><td>56.5%</td><td>13.0%</td></tr><tr><td>CA</td><td><span class="badge dem">DEM</span></td><td>56.2%</td><td>43.8%</td><td>12.4%</td></tr><tr><td>IL</td><td><span class="badge dem">DEM</span></td><td>56.2%</td><td>43.8%</td><td>12.4%</td></tr><tr><td>GA</td><td><span class="badge gop">GOP</span></td><td>44.0%</td><td>56.0%</td><td>12.0%</td></tr><tr><td>VT</td><td><span class="badge dem">DEM</span></td><td>55.4%</td><td>44.6%</td><td>10.8%</td></tr><tr><td>CO</td><td><span class="badge gop">GOP</span></td><td>45.5%</td><td>54.5%</td><td>9.0%</td></tr><tr><td>VA</td><td><span class="badge gop">GOP</span></td><td>45.8%</td><td>54.2%</td><td>8.4%</td></tr><tr><td>LA</td><td><span class="badge gop">GOP</span></td><td>46.1%</td><td>53.9%</td><td>7.8%</td></tr><tr><td>AZ</td><td><span class="badge gop">GOP</span></td><td>46.7%</td><td>53.3%</td><td>6.6%</td></tr><tr><td>WV</td><td><span class="badge gop">GOP</span></td><td>46.8%</td><td>53.2%</td><td>6.4%</td></tr><tr><td>WA</td><td><span class="badge dem">DEM</span></td><td>52.9%</td><td>47.1%</td><td>5.8%</td></tr><tr><td>AR</td><td><span class="badge gop">GOP</span></td><td>47.2%</td><td>52.8%</td><td>5.6%</td></tr><tr><td>ME</td><td><span class="badge dem">DEM</span></td><td>52.7%</td><td>47.3%</td><td>5.4%</td></tr><tr><td>MI</td><td><span class="badge dem">DEM</span></td><td>52.6%</td><td>47.4%</td><td>5.2%</td></tr><tr><td>PA</td><td><span class="badge dem">DEM</span></td><td>52.1%</td><td>47.9%</td><td>4.2%</td></tr><tr><td>TN</td><td><span class="badge gop">GOP</span></td><td>48.0%</td><td>52.0%</td><td>4.0%</td></tr><tr><td>NV</td><td><span class="badge gop">GOP</span></td><td>48.1%</td><td>51.9%</td><td>3.8%</td></tr><tr><td>OH</td><td><span class="badge gop">GOP</span></td><td>48.2%</td><td>51.8%</td><td>3.6%</td></tr><tr><td>MO</td><td><span class="badge gop">GOP</span></td><td>48.3%</td><td>51.7%</td><td>3.4%</td></tr><tr><td>MN</td><td><span class="badge dem">DEM</span></td><td>51.3%</td><td>48.7%</td><td>2.6%</td></tr><tr><td>NH</td><td><span class="badge gop">GOP</span></td><td>49.3%</td><td>50.7%</td><td>1.4%</td></tr><tr><td>IA</td><td><span class="badge dem">DEM</span></td><td>50.2%</td><td>49.8%</td><td>0.4%</td></tr><tr><td>OR</td><td><span class="badge dem">DEM</span></td><td>50.2%</td><td>49.8%</td><td>0.4%</td></tr><tr><td>WI</td><td><span class="badge dem">DEM</span></td><td>50.1%</td><td>49.9%</td><td>0.2%</td></tr><tr><td>FL</td><td><span class="badge dem">DEM</span></td><td>50.0%</td><td>50.0%</td><td>0.0%</td></tr><tr><td>NM</td><td><span class="badge dem">DEM</span></td><td>50.0%</td><td>50.0%</td><td>0.0%</td></tr></tbody></table></div></div><div class="year-block" id="us-2004">
-  <h3>美國州級 · 2004（按兩黨差距）</h3>
-  <p class="note">縣級投票率面板本輪未收錄；呢度係州級兩黨％。</p>
-  <div class="table-wrap"><table><thead><tr>
-    <th>州</th><th>勝出</th><th>DEM%</th><th>REP%</th><th>|差距|</th>
-  </tr></thead><tbody><tr><td>DC</td><td><span class="badge dem">DEM</span></td><td>90.5%</td><td>9.5%</td><td>81.0%</td></tr><tr><td>UT</td><td><span class="badge gop">GOP</span></td><td>26.7%</td><td>73.3%</td><td>46.6%</td></tr><tr><td>WY</td><td><span class="badge gop">GOP</span></td><td>29.7%</td><td>70.3%</td><td>40.6%</td></tr><tr><td>ID</td><td><span class="badge gop">GOP</span></td><td>30.7%</td><td>69.3%</td><td>38.6%</td></tr><tr><td>NE</td><td><span class="badge gop">GOP</span></td><td>33.2%</td><td>66.8%</td><td>33.6%</td></tr><tr><td>OK</td><td><span class="badge gop">GOP</span></td><td>34.4%</td><td>65.6%</td><td>31.2%</td></tr><tr><td>ND</td><td><span class="badge gop">GOP</span></td><td>36.1%</td><td>63.9%</td><td>27.8%</td></tr><tr><td>AL</td><td><span class="badge gop">GOP</span></td><td>37.1%</td><td>62.9%</td><td>25.8%</td></tr><tr><td>KS</td><td><span class="badge gop">GOP</span></td><td>37.1%</td><td>62.9%</td><td>25.8%</td></tr><tr><td>MA</td><td><span class="badge dem">DEM</span></td><td>62.7%</td><td>37.3%</td><td>25.4%</td></tr><tr><td>TX</td><td><span class="badge gop">GOP</span></td><td>38.5%</td><td>61.5%</td><td>23.0%</td></tr><tr><td>SD</td><td><span class="badge gop">GOP</span></td><td>39.1%</td><td>60.9%</td><td>21.8%</td></tr><tr><td>RI</td><td><span class="badge dem">DEM</span></td><td>60.6%</td><td>39.4%</td><td>21.2%</td></tr><tr><td>MT</td><td><span class="badge gop">GOP</span></td><td>39.5%</td><td>60.5%</td><td>21.0%</td></tr><tr><td>IN</td><td><span class="badge gop">GOP</span></td><td>39.6%</td><td>60.4%</td><td>20.8%</td></tr><tr><td>VT</td><td><span class="badge dem">DEM</span></td><td>60.3%</td><td>39.7%</td><td>20.6%</td></tr><tr><td>MS</td><td><span class="badge gop">GOP</span></td><td>39.8%</td><td>60.2%</td><td>20.4%</td></tr><tr><td>KY</td><td><span class="badge gop">GOP</span></td><td>40.0%</td><td>60.0%</td><td>20.0%</td></tr><tr><td>NY</td><td><span class="badge dem">DEM</span></td><td>59.8%</td><td>40.2%</td><td>19.6%</td></tr><tr><td>SC</td><td><span class="badge gop">GOP</span></td><td>41.4%</td><td>58.6%</td><td>17.2%</td></tr><tr><td>GA</td><td><span class="badge gop">GOP</span></td><td>41.6%</td><td>58.4%</td><td>16.8%</td></tr><tr><td>LA</td><td><span class="badge gop">GOP</span></td><td>42.7%</td><td>57.3%</td><td>14.6%</td></tr><tr><td>TN</td><td><span class="badge gop">GOP</span></td><td>42.8%</td><td>57.2%</td><td>14.4%</td></tr><tr><td>MD</td><td><span class="badge dem">DEM</span></td><td>56.6%</td><td>43.4%</td><td>13.2%</td></tr><tr><td>WV</td><td><span class="badge gop">GOP</span></td><td>43.5%</td><td>56.5%</td><td>13.0%</td></tr><tr><td>NC</td><td><span class="badge gop">GOP</span></td><td>43.8%</td><td>56.2%</td><td>12.4%</td></tr><tr><td>AZ</td><td><span class="badge gop">GOP</span></td><td>44.7%</td><td>55.3%</td><td>10.6%</td></tr><tr><td>CT</td><td><span class="badge dem">DEM</span></td><td>55.3%</td><td>44.7%</td><td>10.6%</td></tr><tr><td>IL</td><td><span class="badge dem">DEM</span></td><td>55.2%</td><td>44.8%</td><td>10.4%</td></tr><tr><td>MO</td><td><span class="badge gop">GOP</span></td><td>44.9%</td><td>55.1%</td><td>10.2%</td></tr><tr><td>AR</td><td><span class="badge gop">GOP</span></td><td>45.0%</td><td>55.0%</td><td>10.0%</td></tr><tr><td>CA</td><td><span class="badge dem">DEM</span></td><td>55.0%</td><td>45.0%</td><td>10.0%</td></tr><tr><td>HI</td><td><span class="badge dem">DEM</span></td><td>54.4%</td><td>45.6%</td><td>8.8%</td></tr><tr><td>ME</td><td><span class="badge dem">DEM</span></td><td>54.1%</td><td>45.9%</td><td>8.2%</td></tr><tr><td>VA</td><td><span class="badge gop">GOP</span></td><td>45.9%</td><td>54.1%</td><td>8.2%</td></tr><tr><td>DE</td><td><span class="badge dem">DEM</span></td><td>53.8%</td><td>46.2%</td><td>7.6%</td></tr><tr><td>WA</td><td><span class="badge dem">DEM</span></td><td>53.6%</td><td>46.4%</td><td>7.2%</td></tr><tr><td>NJ</td><td><span class="badge dem">DEM</span></td><td>53.4%</td><td>46.6%</td><td>6.8%</td></tr><tr><td>FL</td><td><span class="badge gop">GOP</span></td><td>47.5%</td><td>52.5%</td><td>5.0%</td></tr><tr><td>CO</td><td><span class="badge gop">GOP</span></td><td>47.6%</td><td>52.4%</td><td>4.8%</td></tr><tr><td>OR</td><td><span class="badge dem">DEM</span></td><td>52.1%</td><td>47.9%</td><td>4.2%</td></tr><tr><td>MN</td><td><span class="badge dem">DEM</span></td><td>51.8%</td><td>48.2%</td><td>3.6%</td></tr><tr><td>MI</td><td><span class="badge dem">DEM</span></td><td>51.7%</td><td>48.3%</td><td>3.4%</td></tr><tr><td>NV</td><td><span class="badge gop">GOP</span></td><td>48.7%</td><td>51.3%</td><td>2.6%</td></tr><tr><td>PA</td><td><span class="badge dem">DEM</span></td><td>51.3%</td><td>48.7%</td><td>2.6%</td></tr><tr><td>OH</td><td><span class="badge gop">GOP</span></td><td>48.9%</td><td>51.1%</td><td>2.2%</td></tr><tr><td>NH</td><td><span class="badge dem">DEM</span></td><td>50.7%</td><td>49.3%</td><td>1.4%</td></tr><tr><td>NM</td><td><span class="badge gop">GOP</span></td><td>49.6%</td><td>50.4%</td><td>0.8%</td></tr><tr><td>IA</td><td><span class="badge gop">GOP</span></td><td>49.7%</td><td>50.3%</td><td>0.6%</td></tr><tr><td>WI</td><td><span class="badge dem">DEM</span></td><td>50.2%</td><td>49.8%</td><td>0.4%</td></tr></tbody></table></div></div><div class="year-block" id="us-2008">
-  <h3>美國州級 · 2008（按兩黨差距）</h3>
-  <p class="note">縣級投票率面板本輪未收錄；呢度係州級兩黨％。</p>
-  <div class="table-wrap"><table><thead><tr>
-    <th>州</th><th>勝出</th><th>DEM%</th><th>REP%</th><th>|差距|</th>
-  </tr></thead><tbody><tr><td>DC</td><td><span class="badge dem">DEM</span></td><td>93.4%</td><td>6.6%</td><td>86.8%</td></tr><tr><td>HI</td><td><span class="badge dem">DEM</span></td><td>73.0%</td><td>27.0%</td><td>46.0%</td></tr><tr><td>VT</td><td><span class="badge dem">DEM</span></td><td>68.9%</td><td>31.1%</td><td>37.8%</td></tr><tr><td>WY</td><td><span class="badge gop">GOP</span></td><td>33.4%</td><td>66.6%</td><td>33.2%</td></tr><tr><td>OK</td><td><span class="badge gop">GOP</span></td><td>34.4%</td><td>65.6%</td><td>31.2%</td></tr><tr><td>UT</td><td><span class="badge gop">GOP</span></td><td>35.5%</td><td>64.5%</td><td>29.0%</td></tr><tr><td>RI</td><td><span class="badge dem">DEM</span></td><td>64.2%</td><td>35.8%</td><td>28.4%</td></tr><tr><td>NY</td><td><span class="badge dem">DEM</span></td><td>63.5%</td><td>36.5%</td><td>27.0%</td></tr><tr><td>MA</td><td><span class="badge dem">DEM</span></td><td>63.2%</td><td>36.8%</td><td>26.4%</td></tr><tr><td>ID</td><td><span class="badge gop">GOP</span></td><td>37.0%</td><td>63.0%</td><td>26.0%</td></tr><tr><td>MD</td><td><span class="badge dem">DEM</span></td><td>62.9%</td><td>37.1%</td><td>25.8%</td></tr><tr><td>IL</td><td><span class="badge dem">DEM</span></td><td>62.7%</td><td>37.3%</td><td>25.4%</td></tr><tr><td>DE</td><td><span class="badge dem">DEM</span></td><td>62.6%</td><td>37.4%</td><td>25.2%</td></tr><tr><td>CA</td><td><span class="badge dem">DEM</span></td><td>62.3%</td><td>37.7%</td><td>24.6%</td></tr><tr><td>CT</td><td><span class="badge dem">DEM</span></td><td>61.4%</td><td>38.6%</td><td>22.8%</td></tr><tr><td>AL</td><td><span class="badge gop">GOP</span></td><td>39.1%</td><td>60.9%</td><td>21.8%</td></tr><tr><td>AR</td><td><span class="badge gop">GOP</span></td><td>39.8%</td><td>60.2%</td><td>20.4%</td></tr><tr><td>LA</td><td><span class="badge gop">GOP</span></td><td>40.5%</td><td>59.5%</td><td>19.0%</td></tr><tr><td>ME</td><td><span class="badge dem">DEM</span></td><td>58.8%</td><td>41.2%</td><td>17.6%</td></tr><tr><td>WA</td><td><span class="badge dem">DEM</span></td><td>58.8%</td><td>41.2%</td><td>17.6%</td></tr><tr><td>MI</td><td><span class="badge dem">DEM</span></td><td>58.4%</td><td>41.6%</td><td>16.8%</td></tr><tr><td>OR</td><td><span class="badge dem">DEM</span></td><td>58.4%</td><td>41.6%</td><td>16.8%</td></tr><tr><td>KY</td><td><span class="badge gop">GOP</span></td><td>41.8%</td><td>58.2%</td><td>16.4%</td></tr><tr><td>NJ</td><td><span class="badge dem">DEM</span></td><td>57.9%</td><td>42.1%</td><td>15.8%</td></tr><tr><td>NM</td><td><span class="badge dem">DEM</span></td><td>57.7%</td><td>42.3%</td><td>15.4%</td></tr><tr><td>KS</td><td><span class="badge gop">GOP</span></td><td>42.4%</td><td>57.6%</td><td>15.2%</td></tr><tr><td>NE</td><td><span class="badge gop">GOP</span></td><td>42.4%</td><td>57.6%</td><td>15.2%</td></tr><tr><td>TN</td><td><span class="badge gop">GOP</span></td><td>42.4%</td><td>57.6%</td><td>15.2%</td></tr><tr><td>WI</td><td><span class="badge dem">DEM</span></td><td>57.1%</td><td>42.9%</td><td>14.2%</td></tr><tr><td>WV</td><td><span class="badge gop">GOP</span></td><td>43.3%</td><td>56.7%</td><td>13.4%</td></tr><tr><td>MS</td><td><span class="badge gop">GOP</span></td><td>43.4%</td><td>56.6%</td><td>13.2%</td></tr><tr><td>NV</td><td><span class="badge dem">DEM</span></td><td>56.4%</td><td>43.6%</td><td>12.8%</td></tr><tr><td>TX</td><td><span class="badge gop">GOP</span></td><td>44.1%</td><td>55.9%</td><td>11.8%</td></tr><tr><td>MN</td><td><span class="badge dem">DEM</span></td><td>55.2%</td><td>44.8%</td><td>10.4%</td></tr><tr><td>PA</td><td><span class="badge dem">DEM</span></td><td>55.2%</td><td>44.8%</td><td>10.4%</td></tr><tr><td>NH</td><td><span class="badge dem">DEM</span></td><td>54.9%</td><td>45.1%</td><td>9.8%</td></tr><tr><td>IA</td><td><span class="badge dem">DEM</span></td><td>54.8%</td><td>45.2%</td><td>9.6%</td></tr><tr><td>CO</td><td><span class="badge dem">DEM</span></td><td>54.6%</td><td>45.4%</td><td>9.2%</td></tr><tr><td>SC</td><td><span class="badge gop">GOP</span></td><td>45.5%</td><td>54.5%</td><td>9.0%</td></tr><tr><td>ND</td><td><span class="badge gop">GOP</span></td><td>45.6%</td><td>54.4%</td><td>8.8%</td></tr><tr><td>AZ</td><td><span class="badge gop">GOP</span></td><td>45.7%</td><td>54.3%</td><td>8.6%</td></tr><tr><td>SD</td><td><span class="badge gop">GOP</span></td><td>45.7%</td><td>54.3%</td><td>8.6%</td></tr><tr><td>VA</td><td><span class="badge dem">DEM</span></td><td>53.2%</td><td>46.8%</td><td>6.4%</td></tr><tr><td>GA</td><td><span class="badge gop">GOP</span></td><td>47.4%</td><td>52.6%</td><td>5.2%</td></tr><tr><td>OH</td><td><span class="badge dem">DEM</span></td><td>52.3%</td><td>47.7%</td><td>4.6%</td></tr><tr><td>MO</td><td><span class="badge gop">GOP</span></td><td>48.3%</td><td>51.7%</td><td>3.4%</td></tr><tr><td>FL</td><td><span class="badge dem">DEM</span></td><td>51.4%</td><td>48.6%</td><td>2.8%</td></tr><tr><td>MT</td><td><span class="badge gop">GOP</span></td><td>48.8%</td><td>51.2%</td><td>2.4%</td></tr><tr><td>IN</td><td><span class="badge dem">DEM</span></td><td>50.5%</td><td>49.5%</td><td>1.0%</td></tr><tr><td>NC</td><td><span class="badge dem">DEM</span></td><td>50.2%</td><td>49.8%</td><td>0.4%</td></tr></tbody></table></div></div><div class="year-block" id="us-2012">
-  <h3>美國州級 · 2012（按兩黨差距）</h3>
-  <p class="note">縣級投票率面板本輪未收錄；呢度係州級兩黨％。</p>
-  <div class="table-wrap"><table><thead><tr>
-    <th>州</th><th>勝出</th><th>DEM%</th><th>REP%</th><th>|差距|</th>
-  </tr></thead><tbody><tr><td>DC</td><td><span class="badge dem">DEM</span></td><td>92.6%</td><td>7.4%</td><td>85.2%</td></tr><tr><td>UT</td><td><span class="badge gop">GOP</span></td><td>25.4%</td><td>74.6%</td><td>49.2%</td></tr><tr><td>HI</td><td><span class="badge dem">DEM</span></td><td>71.7%</td><td>28.3%</td><td>43.4%</td></tr><tr><td>WY</td><td><span class="badge gop">GOP</span></td><td>28.8%</td><td>71.2%</td><td>42.4%</td></tr><tr><td>VT</td><td><span class="badge dem">DEM</span></td><td>68.2%</td><td>31.8%</td><td>36.4%</td></tr><tr><td>OK</td><td><span class="badge gop">GOP</span></td><td>33.2%</td><td>66.8%</td><td>33.6%</td></tr><tr><td>ID</td><td><span class="badge gop">GOP</span></td><td>33.6%</td><td>66.4%</td><td>32.8%</td></tr><tr><td>NY</td><td><span class="badge dem">DEM</span></td><td>66.0%</td><td>34.0%</td><td>32.0%</td></tr><tr><td>RI</td><td><span class="badge dem">DEM</span></td><td>64.0%</td><td>36.0%</td><td>28.0%</td></tr><tr><td>WV</td><td><span class="badge gop">GOP</span></td><td>36.3%</td><td>63.7%</td><td>27.4%</td></tr><tr><td>MD</td><td><span class="badge dem">DEM</span></td><td>63.3%</td><td>36.7%</td><td>26.6%</td></tr><tr><td>AR</td><td><span class="badge gop">GOP</span></td><td>37.8%</td><td>62.2%</td><td>24.4%</td></tr><tr><td>CA</td><td><span class="badge dem">DEM</span></td><td>61.9%</td><td>38.1%</td><td>23.8%</td></tr><tr><td>MA</td><td><span class="badge dem">DEM</span></td><td>61.8%</td><td>38.2%</td><td>23.6%</td></tr><tr><td>KY</td><td><span class="badge gop">GOP</span></td><td>38.5%</td><td>61.5%</td><td>23.0%</td></tr><tr><td>AL</td><td><span class="badge gop">GOP</span></td><td>38.8%</td><td>61.2%</td><td>22.4%</td></tr><tr><td>KS</td><td><span class="badge gop">GOP</span></td><td>38.9%</td><td>61.1%</td><td>22.2%</td></tr><tr><td>NE</td><td><span class="badge gop">GOP</span></td><td>38.9%</td><td>61.1%</td><td>22.2%</td></tr><tr><td>TN</td><td><span class="badge gop">GOP</span></td><td>39.6%</td><td>60.4%</td><td>20.8%</td></tr><tr><td>ND</td><td><span class="badge gop">GOP</span></td><td>39.9%</td><td>60.1%</td><td>20.2%</td></tr><tr><td>DE</td><td><span class="badge dem">DEM</span></td><td>59.4%</td><td>40.6%</td><td>18.8%</td></tr><tr><td>SD</td><td><span class="badge gop">GOP</span></td><td>40.8%</td><td>59.2%</td><td>18.4%</td></tr><tr><td>NJ</td><td><span class="badge dem">DEM</span></td><td>59.0%</td><td>41.0%</td><td>18.0%</td></tr><tr><td>CT</td><td><span class="badge dem">DEM</span></td><td>58.8%</td><td>41.2%</td><td>17.6%</td></tr><tr><td>LA</td><td><span class="badge gop">GOP</span></td><td>41.3%</td><td>58.7%</td><td>17.4%</td></tr><tr><td>IL</td><td><span class="badge dem">DEM</span></td><td>58.6%</td><td>41.4%</td><td>17.2%</td></tr><tr><td>TX</td><td><span class="badge gop">GOP</span></td><td>42.0%</td><td>58.0%</td><td>16.0%</td></tr><tr><td>ME</td><td><span class="badge dem">DEM</span></td><td>57.8%</td><td>42.2%</td><td>15.6%</td></tr><tr><td>WA</td><td><span class="badge dem">DEM</span></td><td>57.6%</td><td>42.4%</td><td>15.2%</td></tr><tr><td>MT</td><td><span class="badge gop">GOP</span></td><td>43.0%</td><td>57.0%</td><td>14.0%</td></tr><tr><td>MO</td><td><span class="badge gop">GOP</span></td><td>43.5%</td><td>56.5%</td><td>13.0%</td></tr><tr><td>OR</td><td><span class="badge dem">DEM</span></td><td>56.3%</td><td>43.7%</td><td>12.6%</td></tr><tr><td>MS</td><td><span class="badge gop">GOP</span></td><td>44.2%</td><td>55.8%</td><td>11.6%</td></tr><tr><td>NM</td><td><span class="badge dem">DEM</span></td><td>55.3%</td><td>44.7%</td><td>10.6%</td></tr><tr><td>SC</td><td><span class="badge gop">GOP</span></td><td>44.7%</td><td>55.3%</td><td>10.6%</td></tr><tr><td>IN</td><td><span class="badge gop">GOP</span></td><td>44.8%</td><td>55.2%</td><td>10.4%</td></tr><tr><td>MI</td><td><span class="badge dem">DEM</span></td><td>54.8%</td><td>45.2%</td><td>9.6%</td></tr><tr><td>AZ</td><td><span class="badge gop">GOP</span></td><td>45.4%</td><td>54.6%</td><td>9.2%</td></tr><tr><td>GA</td><td><span class="badge gop">GOP</span></td><td>46.0%</td><td>54.0%</td><td>8.0%</td></tr><tr><td>MN</td><td><span class="badge dem">DEM</span></td><td>53.9%</td><td>46.1%</td><td>7.8%</td></tr><tr><td>WI</td><td><span class="badge dem">DEM</span></td><td>53.5%</td><td>46.5%</td><td>7.0%</td></tr><tr><td>NV</td><td><span class="badge dem">DEM</span></td><td>53.4%</td><td>46.6%</td><td>6.8%</td></tr><tr><td>IA</td><td><span class="badge dem">DEM</span></td><td>53.0%</td><td>47.0%</td><td>6.0%</td></tr><tr><td>CO</td><td><span class="badge dem">DEM</span></td><td>52.8%</td><td>47.2%</td><td>5.6%</td></tr><tr><td>NH</td><td><span class="badge dem">DEM</span></td><td>52.8%</td><td>47.2%</td><td>5.6%</td></tr><tr><td>PA</td><td><span class="badge dem">DEM</span></td><td>52.7%</td><td>47.3%</td><td>5.4%</td></tr><tr><td>VA</td><td><span class="badge dem">DEM</span></td><td>52.0%</td><td>48.0%</td><td>4.0%</td></tr><tr><td>OH</td><td><span class="badge dem">DEM</span></td><td>51.5%</td><td>48.5%</td><td>3.0%</td></tr><tr><td>NC</td><td><span class="badge gop">GOP</span></td><td>49.0%</td><td>51.0%</td><td>2.0%</td></tr><tr><td>FL</td><td><span class="badge dem">DEM</span></td><td>50.4%</td><td>49.6%</td><td>0.8%</td></tr></tbody></table></div></div><div class="year-block" id="us-2016">
-  <h3>美國州級 · 2016（按兩黨差距）</h3>
-  <p class="note">縣級投票率面板本輪未收錄；呢度係州級兩黨％。</p>
-  <div class="table-wrap"><table><thead><tr>
-    <th>州</th><th>勝出</th><th>DEM%</th><th>REP%</th><th>|差距|</th>
-  </tr></thead><tbody><tr><td>DC</td><td><span class="badge dem">DEM</span></td><td>95.7%</td><td>4.3%</td><td>91.4%</td></tr><tr><td>WY</td><td><span class="badge gop">GOP</span></td><td>24.3%</td><td>75.7%</td><td>51.4%</td></tr><tr><td>WV</td><td><span class="badge gop">GOP</span></td><td>27.8%</td><td>72.2%</td><td>44.4%</td></tr><tr><td>ND</td><td><span class="badge gop">GOP</span></td><td>30.2%</td><td>69.8%</td><td>39.6%</td></tr><tr><td>OK</td><td><span class="badge gop">GOP</span></td><td>30.7%</td><td>69.3%</td><td>38.6%</td></tr><tr><td>ID</td><td><span class="badge gop">GOP</span></td><td>31.7%</td><td>68.3%</td><td>36.6%</td></tr><tr><td>HI</td><td><span class="badge dem">DEM</span></td><td>67.4%</td><td>32.6%</td><td>34.8%</td></tr><tr><td>CA</td><td><span class="badge dem">DEM</span></td><td>66.1%</td><td>33.9%</td><td>32.2%</td></tr><tr><td>SD</td><td><span class="badge gop">GOP</span></td><td>34.0%</td><td>66.0%</td><td>32.0%</td></tr><tr><td>KY</td><td><span class="badge gop">GOP</span></td><td>34.3%</td><td>65.7%</td><td>31.4%</td></tr><tr><td>VT</td><td><span class="badge dem">DEM</span></td><td>65.2%</td><td>34.8%</td><td>30.4%</td></tr><tr><td>MA</td><td><span class="badge dem">DEM</span></td><td>64.7%</td><td>35.3%</td><td>29.4%</td></tr><tr><td>AL</td><td><span class="badge gop">GOP</span></td><td>35.6%</td><td>64.4%</td><td>28.8%</td></tr><tr><td>AR</td><td><span class="badge gop">GOP</span></td><td>35.7%</td><td>64.3%</td><td>28.6%</td></tr><tr><td>MD</td><td><span class="badge dem">DEM</span></td><td>64.0%</td><td>36.0%</td><td>28.0%</td></tr><tr><td>TN</td><td><span class="badge gop">GOP</span></td><td>36.4%</td><td>63.6%</td><td>27.2%</td></tr><tr><td>NE</td><td><span class="badge gop">GOP</span></td><td>36.5%</td><td>63.5%</td><td>27.0%</td></tr><tr><td>UT</td><td><span class="badge gop">GOP</span></td><td>37.6%</td><td>62.4%</td><td>24.8%</td></tr><tr><td>NY</td><td><span class="badge dem">DEM</span></td><td>61.8%</td><td>38.2%</td><td>23.6%</td></tr><tr><td>MO</td><td><span class="badge gop">GOP</span></td><td>38.3%</td><td>61.7%</td><td>23.4%</td></tr><tr><td>KS</td><td><span class="badge gop">GOP</span></td><td>38.9%</td><td>61.1%</td><td>22.2%</td></tr><tr><td>MT</td><td><span class="badge gop">GOP</span></td><td>38.9%</td><td>61.1%</td><td>22.2%</td></tr><tr><td>LA</td><td><span class="badge gop">GOP</span></td><td>39.8%</td><td>60.2%</td><td>20.4%</td></tr><tr><td>IN</td><td><span class="badge gop">GOP</span></td><td>39.9%</td><td>60.1%</td><td>20.2%</td></tr><tr><td>MS</td><td><span class="badge gop">GOP</span></td><td>40.9%</td><td>59.1%</td><td>18.2%</td></tr><tr><td>IL</td><td><span class="badge dem">DEM</span></td><td>59.0%</td><td>41.0%</td><td>18.0%</td></tr><tr><td>WA</td><td><span class="badge dem">DEM</span></td><td>58.8%</td><td>41.2%</td><td>17.6%</td></tr><tr><td>RI</td><td><span class="badge dem">DEM</span></td><td>58.3%</td><td>41.7%</td><td>16.6%</td></tr><tr><td>SC</td><td><span class="badge gop">GOP</span></td><td>42.5%</td><td>57.5%</td><td>15.0%</td></tr><tr><td>NJ</td><td><span class="badge dem">DEM</span></td><td>57.3%</td><td>42.7%</td><td>14.6%</td></tr><tr><td>CT</td><td><span class="badge dem">DEM</span></td><td>57.1%</td><td>42.9%</td><td>14.2%</td></tr><tr><td>OR</td><td><span class="badge dem">DEM</span></td><td>56.2%</td><td>43.8%</td><td>12.4%</td></tr><tr><td>DE</td><td><span class="badge dem">DEM</span></td><td>56.0%</td><td>44.0%</td><td>12.0%</td></tr><tr><td>IA</td><td><span class="badge gop">GOP</span></td><td>44.9%</td><td>55.1%</td><td>10.2%</td></tr><tr><td>NM</td><td><span class="badge dem">DEM</span></td><td>54.7%</td><td>45.3%</td><td>9.4%</td></tr><tr><td>TX</td><td><span class="badge gop">GOP</span></td><td>45.3%</td><td>54.7%</td><td>9.4%</td></tr><tr><td>OH</td><td><span class="badge gop">GOP</span></td><td>45.7%</td><td>54.3%</td><td>8.6%</td></tr><tr><td>VA</td><td><span class="badge dem">DEM</span></td><td>52.8%</td><td>47.2%</td><td>5.6%</td></tr><tr><td>CO</td><td><span class="badge dem">DEM</span></td><td>52.7%</td><td>47.3%</td><td>5.4%</td></tr><tr><td>GA</td><td><span class="badge gop">GOP</span></td><td>47.3%</td><td>52.7%</td><td>5.4%</td></tr><tr><td>AZ</td><td><span class="badge gop">GOP</span></td><td>48.1%</td><td>51.9%</td><td>3.8%</td></tr><tr><td>NC</td><td><span class="badge gop">GOP</span></td><td>48.1%</td><td>51.9%</td><td>3.8%</td></tr><tr><td>ME</td><td><span class="badge dem">DEM</span></td><td>51.4%</td><td>48.6%</td><td>2.8%</td></tr><tr><td>NV</td><td><span class="badge dem">DEM</span></td><td>51.3%</td><td>48.7%</td><td>2.6%</td></tr><tr><td>MN</td><td><span class="badge dem">DEM</span></td><td>50.8%</td><td>49.2%</td><td>1.6%</td></tr><tr><td>FL</td><td><span class="badge gop">GOP</span></td><td>49.4%</td><td>50.6%</td><td>1.2%</td></tr><tr><td>PA</td><td><span class="badge gop">GOP</span></td><td>49.6%</td><td>50.4%</td><td>0.8%</td></tr><tr><td>WI</td><td><span class="badge gop">GOP</span></td><td>49.6%</td><td>50.4%</td><td>0.8%</td></tr><tr><td>NH</td><td><span class="badge dem">DEM</span></td><td>50.2%</td><td>49.8%</td><td>0.4%</td></tr><tr><td>MI</td><td><span class="badge gop">GOP</span></td><td>49.9%</td><td>50.1%</td><td>0.2%</td></tr></tbody></table></div></div><div class="year-block" id="us-2020">
-  <h3>美國州級 · 2020（按兩黨差距）</h3>
-  <p class="note">縣級投票率面板本輪未收錄；呢度係州級兩黨％。</p>
-  <div class="table-wrap"><table><thead><tr>
-    <th>州</th><th>勝出</th><th>DEM%</th><th>REP%</th><th>|差距|</th>
-  </tr></thead><tbody><tr><td>DC</td><td><span class="badge dem">DEM</span></td><td>94.5%</td><td>5.5%</td><td>89.0%</td></tr><tr><td>WY</td><td><span class="badge gop">GOP</span></td><td>27.5%</td><td>72.5%</td><td>45.0%</td></tr><tr><td>WV</td><td><span class="badge gop">GOP</span></td><td>30.2%</td><td>69.8%</td><td>39.6%</td></tr><tr><td>VT</td><td><span class="badge dem">DEM</span></td><td>68.3%</td><td>31.7%</td><td>36.6%</td></tr><tr><td>ND</td><td><span class="badge gop">GOP</span></td><td>32.8%</td><td>67.2%</td><td>34.4%</td></tr><tr><td>MA</td><td><span class="badge dem">DEM</span></td><td>67.1%</td><td>32.9%</td><td>34.2%</td></tr><tr><td>MD</td><td><span class="badge dem">DEM</span></td><td>67.0%</td><td>33.0%</td><td>34.0%</td></tr><tr><td>OK</td><td><span class="badge gop">GOP</span></td><td>33.1%</td><td>66.9%</td><td>33.8%</td></tr><tr><td>ID</td><td><span class="badge gop">GOP</span></td><td>34.1%</td><td>65.9%</td><td>31.8%</td></tr><tr><td>HI</td><td><span class="badge dem">DEM</span></td><td>65.0%</td><td>35.0%</td><td>30.0%</td></tr><tr><td>CA</td><td><span class="badge dem">DEM</span></td><td>64.9%</td><td>35.1%</td><td>29.8%</td></tr><tr><td>AR</td><td><span class="badge gop">GOP</span></td><td>35.8%</td><td>64.2%</td><td>28.4%</td></tr><tr><td>SD</td><td><span class="badge gop">GOP</span></td><td>36.6%</td><td>63.4%</td><td>26.8%</td></tr><tr><td>KY</td><td><span class="badge gop">GOP</span></td><td>36.8%</td><td>63.2%</td><td>26.4%</td></tr><tr><td>AL</td><td><span class="badge gop">GOP</span></td><td>37.1%</td><td>62.9%</td><td>25.8%</td></tr><tr><td>TN</td><td><span class="badge gop">GOP</span></td><td>38.2%</td><td>61.8%</td><td>23.6%</td></tr><tr><td>NY</td><td><span class="badge dem">DEM</span></td><td>61.7%</td><td>38.3%</td><td>23.4%</td></tr><tr><td>UT</td><td><span class="badge gop">GOP</span></td><td>39.3%</td><td>60.7%</td><td>21.4%</td></tr><tr><td>RI</td><td><span class="badge dem">DEM</span></td><td>60.5%</td><td>39.5%</td><td>21.0%</td></tr><tr><td>CT</td><td><span class="badge dem">DEM</span></td><td>60.2%</td><td>39.8%</td><td>20.4%</td></tr><tr><td>WA</td><td><span class="badge dem">DEM</span></td><td>59.9%</td><td>40.1%</td><td>19.8%</td></tr><tr><td>NE</td><td><span class="badge gop">GOP</span></td><td>40.2%</td><td>59.8%</td><td>19.6%</td></tr><tr><td>DE</td><td><span class="badge dem">DEM</span></td><td>59.6%</td><td>40.4%</td><td>19.2%</td></tr><tr><td>MO</td><td><span class="badge gop">GOP</span></td><td>40.4%</td><td>59.6%</td><td>19.2%</td></tr><tr><td>LA</td><td><span class="badge gop">GOP</span></td><td>40.5%</td><td>59.5%</td><td>19.0%</td></tr><tr><td>IL</td><td><span class="badge dem">DEM</span></td><td>58.7%</td><td>41.3%</td><td>17.4%</td></tr><tr><td>MS</td><td><span class="badge gop">GOP</span></td><td>41.6%</td><td>58.4%</td><td>16.8%</td></tr><tr><td>MT</td><td><span class="badge gop">GOP</span></td><td>41.6%</td><td>58.4%</td><td>16.8%</td></tr><tr><td>OR</td><td><span class="badge dem">DEM</span></td><td>58.3%</td><td>41.7%</td><td>16.6%</td></tr><tr><td>IN</td><td><span class="badge gop">GOP</span></td><td>41.8%</td><td>58.2%</td><td>16.4%</td></tr><tr><td>NJ</td><td><span class="badge dem">DEM</span></td><td>58.1%</td><td>41.9%</td><td>16.2%</td></tr><tr><td>KS</td><td><span class="badge gop">GOP</span></td><td>42.5%</td><td>57.5%</td><td>15.0%</td></tr><tr><td>CO</td><td><span class="badge dem">DEM</span></td><td>56.9%</td><td>43.1%</td><td>13.8%</td></tr><tr><td>SC</td><td><span class="badge gop">GOP</span></td><td>44.1%</td><td>55.9%</td><td>11.8%</td></tr><tr><td>NM</td><td><span class="badge dem">DEM</span></td><td>55.5%</td><td>44.5%</td><td>11.0%</td></tr><tr><td>VA</td><td><span class="badge dem">DEM</span></td><td>55.2%</td><td>44.8%</td><td>10.4%</td></tr><tr><td>ME</td><td><span class="badge dem">DEM</span></td><td>54.5%</td><td>45.5%</td><td>9.0%</td></tr><tr><td>IA</td><td><span class="badge gop">GOP</span></td><td>45.7%</td><td>54.3%</td><td>8.6%</td></tr><tr><td>OH</td><td><span class="badge gop">GOP</span></td><td>45.9%</td><td>54.1%</td><td>8.2%</td></tr><tr><td>NH</td><td><span class="badge dem">DEM</span></td><td>53.7%</td><td>46.3%</td><td>7.4%</td></tr><tr><td>MN</td><td><span class="badge dem">DEM</span></td><td>53.6%</td><td>46.4%</td><td>7.2%</td></tr><tr><td>TX</td><td><span class="badge gop">GOP</span></td><td>47.2%</td><td>52.8%</td><td>5.6%</td></tr><tr><td>FL</td><td><span class="badge gop">GOP</span></td><td>48.3%</td><td>51.7%</td><td>3.4%</td></tr><tr><td>MI</td><td><span class="badge dem">DEM</span></td><td>51.4%</td><td>48.6%</td><td>2.8%</td></tr><tr><td>NV</td><td><span class="badge dem">DEM</span></td><td>51.2%</td><td>48.8%</td><td>2.4%</td></tr><tr><td>NC</td><td><span class="badge gop">GOP</span></td><td>49.3%</td><td>50.7%</td><td>1.4%</td></tr><tr><td>PA</td><td><span class="badge dem">DEM</span></td><td>50.6%</td><td>49.4%</td><td>1.2%</td></tr><tr><td>WI</td><td><span class="badge dem">DEM</span></td><td>50.3%</td><td>49.7%</td><td>0.6%</td></tr><tr><td>AZ</td><td><span class="badge dem">DEM</span></td><td>50.2%</td><td>49.8%</td><td>0.4%</td></tr><tr><td>GA</td><td><span class="badge dem">DEM</span></td><td>50.1%</td><td>49.9%</td><td>0.2%</td></tr></tbody></table></div></div><div class="year-block" id="us-2024">
-  <h3>美國州級 · 2024（按兩黨差距）</h3>
-  <p class="note">縣級投票率面板本輪未收錄；呢度係州級兩黨％。</p>
-  <div class="table-wrap"><table><thead><tr>
-    <th>州</th><th>勝出</th><th>DEM%</th><th>REP%</th><th>|差距|</th>
-  </tr></thead><tbody><tr><td>DC</td><td><span class="badge dem">DEM</span></td><td>93.3%</td><td>6.7%</td><td>86.6%</td></tr><tr><td>WY</td><td><span class="badge gop">GOP</span></td><td>26.5%</td><td>73.5%</td><td>47.0%</td></tr><tr><td>WV</td><td><span class="badge gop">GOP</span></td><td>28.7%</td><td>71.3%</td><td>42.6%</td></tr><tr><td>ID</td><td><span class="badge gop">GOP</span></td><td>31.2%</td><td>68.8%</td><td>37.6%</td></tr><tr><td>ND</td><td><span class="badge gop">GOP</span></td><td>31.3%</td><td>68.7%</td><td>37.4%</td></tr><tr><td>OK</td><td><span class="badge gop">GOP</span></td><td>32.5%</td><td>67.5%</td><td>35.0%</td></tr><tr><td>VT</td><td><span class="badge dem">DEM</span></td><td>66.4%</td><td>33.6%</td><td>32.8%</td></tr><tr><td>AR</td><td><span class="badge gop">GOP</span></td><td>34.3%</td><td>65.7%</td><td>31.4%</td></tr><tr><td>KY</td><td><span class="badge gop">GOP</span></td><td>34.5%</td><td>65.5%</td><td>31.0%</td></tr><tr><td>AL</td><td><span class="badge gop">GOP</span></td><td>34.6%</td><td>65.4%</td><td>30.8%</td></tr><tr><td>TN</td><td><span class="badge gop">GOP</span></td><td>34.9%</td><td>65.1%</td><td>30.2%</td></tr><tr><td>SD</td><td><span class="badge gop">GOP</span></td><td>35.1%</td><td>64.9%</td><td>29.8%</td></tr><tr><td>MD</td><td><span class="badge dem">DEM</span></td><td>64.8%</td><td>35.2%</td><td>29.6%</td></tr><tr><td>MA</td><td><span class="badge dem">DEM</span></td><td>63.0%</td><td>37.0%</td><td>26.0%</td></tr><tr><td>HI</td><td><span class="badge dem">DEM</span></td><td>61.8%</td><td>38.2%</td><td>23.6%</td></tr><tr><td>MS</td><td><span class="badge gop">GOP</span></td><td>38.4%</td><td>61.6%</td><td>23.2%</td></tr><tr><td>LA</td><td><span class="badge gop">GOP</span></td><td>38.8%</td><td>61.2%</td><td>22.4%</td></tr><tr><td>UT</td><td><span class="badge gop">GOP</span></td><td>38.9%</td><td>61.1%</td><td>22.2%</td></tr><tr><td>MO</td><td><span class="badge gop">GOP</span></td><td>39.0%</td><td>61.0%</td><td>22.0%</td></tr><tr><td>CA</td><td><span class="badge dem">DEM</span></td><td>60.4%</td><td>39.6%</td><td>20.8%</td></tr><tr><td>NE</td><td><span class="badge gop">GOP</span></td><td>39.6%</td><td>60.4%</td><td>20.8%</td></tr><tr><td>MT</td><td><span class="badge gop">GOP</span></td><td>39.7%</td><td>60.3%</td><td>20.6%</td></tr><tr><td>IN</td><td><span class="badge gop">GOP</span></td><td>40.3%</td><td>59.7%</td><td>19.4%</td></tr><tr><td>WA</td><td><span class="badge dem">DEM</span></td><td>59.5%</td><td>40.5%</td><td>19.0%</td></tr><tr><td>SC</td><td><span class="badge gop">GOP</span></td><td>40.9%</td><td>59.1%</td><td>18.2%</td></tr><tr><td>KS</td><td><span class="badge gop">GOP</span></td><td>41.8%</td><td>58.2%</td><td>16.4%</td></tr><tr><td>DE</td><td><span class="badge dem">DEM</span></td><td>57.5%</td><td>42.5%</td><td>15.0%</td></tr><tr><td>CT</td><td><span class="badge dem">DEM</span></td><td>57.4%</td><td>42.6%</td><td>14.8%</td></tr><tr><td>OR</td><td><span class="badge dem">DEM</span></td><td>57.4%</td><td>42.6%</td><td>14.8%</td></tr><tr><td>RI</td><td><span class="badge dem">DEM</span></td><td>57.0%</td><td>43.0%</td><td>14.0%</td></tr><tr><td>TX</td><td><span class="badge gop">GOP</span></td><td>43.1%</td><td>56.9%</td><td>13.8%</td></tr><tr><td>IA</td><td><span class="badge gop">GOP</span></td><td>43.3%</td><td>56.7%</td><td>13.4%</td></tr><tr><td>FL</td><td><span class="badge gop">GOP</span></td><td>43.4%</td><td>56.6%</td><td>13.2%</td></tr><tr><td>NY</td><td><span class="badge dem">DEM</span></td><td>56.3%</td><td>43.7%</td><td>12.6%</td></tr><tr><td>OH</td><td><span class="badge gop">GOP</span></td><td>44.3%</td><td>55.7%</td><td>11.4%</td></tr><tr><td>CO</td><td><span class="badge dem">DEM</span></td><td>55.6%</td><td>44.4%</td><td>11.2%</td></tr><tr><td>IL</td><td><span class="badge dem">DEM</span></td><td>55.6%</td><td>44.4%</td><td>11.2%</td></tr><tr><td>ME</td><td><span class="badge dem">DEM</span></td><td>53.3%</td><td>46.7%</td><td>6.6%</td></tr><tr><td>NM</td><td><span class="badge dem">DEM</span></td><td>53.1%</td><td>46.9%</td><td>6.2%</td></tr><tr><td>NJ</td><td><span class="badge dem">DEM</span></td><td>53.0%</td><td>47.0%</td><td>6.0%</td></tr><tr><td>VA</td><td><span class="badge dem">DEM</span></td><td>53.0%</td><td>47.0%</td><td>6.0%</td></tr><tr><td>AZ</td><td><span class="badge gop">GOP</span></td><td>47.2%</td><td>52.8%</td><td>5.6%</td></tr><tr><td>MN</td><td><span class="badge dem">DEM</span></td><td>52.2%</td><td>47.8%</td><td>4.4%</td></tr><tr><td>NC</td><td><span class="badge gop">GOP</span></td><td>48.4%</td><td>51.6%</td><td>3.2%</td></tr><tr><td>NV</td><td><span class="badge gop">GOP</span></td><td>48.4%</td><td>51.6%</td><td>3.2%</td></tr><tr><td>NH</td><td><span class="badge dem">DEM</span></td><td>51.4%</td><td>48.6%</td><td>2.8%</td></tr><tr><td>GA</td><td><span class="badge gop">GOP</span></td><td>48.9%</td><td>51.1%</td><td>2.2%</td></tr><tr><td>PA</td><td><span class="badge gop">GOP</span></td><td>49.1%</td><td>50.9%</td><td>1.8%</td></tr><tr><td>MI</td><td><span class="badge gop">GOP</span></td><td>49.3%</td><td>50.7%</td><td>1.4%</td></tr><tr><td>WI</td><td><span class="badge gop">GOP</span></td><td>49.6%</td><td>50.4%</td><td>0.8%</td></tr></tbody></table></div></div>
-</section>
-
-
-<section class="panel" id="prediction">
-  <h2>模型預測（OOT MAE）</h2>
-  <p class="lede">數字愈細愈準。Prev（上屆得票）係基準線；其他模型同因素係睇<strong>增量</strong>。</p>
-  <div class="stat-grid">
-    <div class="stat-card"><div class="stat-num">0.0793</div><div class="stat-label">TW Family A Prev</div></div>
-    <div class="stat-card"><div class="stat-num">0.0345</div><div class="stat-label">US Core Prev</div></div>
-    <div class="stat-card"><div class="stat-num">0.0725</div><div class="stat-label">TW Prev+經濟 Ridge</div></div>
-    <div class="stat-card"><div class="stat-num">0.089</div><div class="stat-label">TW Prev+教育 Ridge</div></div>
-  </div>
-  <h3>主模型 MAE 比較</h3>
-  <div class="css-chart">
-<div class="row"><div class="lab">TW Prev</div><div class="track"><div class="fill green" style="width:39.65%"></div></div><div class="val">0.0793</div></div>
-<div class="row"><div class="lab">TW RF</div><div class="track"><div class="fill gold" style="width:51.65%"></div></div><div class="val">0.1033</div></div>
-<div class="row"><div class="lab">TW HGB</div><div class="track"><div class="fill other" style="width:59.45%"></div></div><div class="val">0.1189</div></div>
-<div class="row"><div class="lab">TW Ridge</div><div class="track"><div class="fill kmt" style="width:89.30%"></div></div><div class="val">0.1786</div></div>
-<div class="row"><div class="lab">US Prev</div><div class="track"><div class="fill green" style="width:17.25%"></div></div><div class="val">0.0345</div></div>
-<div class="row"><div class="lab">US RF</div><div class="track"><div class="fill gold" style="width:26.25%"></div></div><div class="val">0.0525</div></div>
-<div class="row"><div class="lab">US Ridge</div><div class="track"><div class="fill other" style="width:26.95%"></div></div><div class="val">0.0539</div></div>
-<div class="row"><div class="lab">US HGB</div><div class="track"><div class="fill kmt" style="width:28.05%"></div></div><div class="val">0.0561</div></div>
-</div>
-  <h3>因素增量（台灣 Ridge）</h3>
-  <div class="css-chart">
-<div class="row"><div class="lab">Prev only (TW)</div><div class="track"><div class="fill green" style="width:39.65%"></div></div><div class="val">0.1%</div></div>
-<div class="row"><div class="lab">Prev+Econ Ridge</div><div class="track"><div class="fill dem" style="width:36.25%"></div></div><div class="val">0.1%</div></div>
-<div class="row"><div class="lab">Prev+Edu Ridge</div><div class="track"><div class="fill gold" style="width:44.50%"></div></div><div class="val">0.1%</div></div>
-<div class="row"><div class="lab">Prev+Edu+Econ</div><div class="track"><div class="fill other" style="width:38.80%"></div></div><div class="val">0.1%</div></div>
-</div>
-  <div class="table-wrap"><table><thead><tr><th>模型</th><th>MAE</th><th>說明</th></tr></thead><tbody>
-    <tr><td>TW Family A · Prev</td><td>0.0793</td><td>基準（地理慣性代理）</td></tr>
-    <tr><td>TW Family A · RF</td><td>0.1033</td><td>隨機森林</td></tr>
-    <tr><td>TW Family A · HGB</td><td>0.1189</td><td>直方圖梯度提升</td></tr>
-    <tr><td>TW Family A · Ridge</td><td>0.1786</td><td>線性 Ridge</td></tr>
-    <tr><td>US Core · Prev</td><td>0.0345</td><td>基準</td></tr>
-    <tr><td>US Core · RF</td><td>0.0525</td><td>隨機森林</td></tr>
-    <tr><td>US Core · Ridge</td><td>0.0539</td><td>線性 Ridge</td></tr>
-    <tr><td>US Core · HGB</td><td>0.0561</td><td>直方圖梯度提升</td></tr>
-    <tr><td>TW Prev+Econ Ridge</td><td>0.0725</td><td>加經濟後改善</td></tr>
-    <tr><td>TW Prev+Edu Ridge</td><td>0.089</td><td>加教育後未改善</td></tr>
-    <tr><td>TW Prev+Edu+Econ</td><td>0.0776</td><td>教育+經濟</td></tr>
-  </tbody></table></div>
-  <p class="note">免責：predictive dependence / OOT MAE — NOT causal; Family A locked</p>
-</section>
-
-
-<section class="panel" id="demographics">
-  <h2>人口結構 PROXY</h2>
-  <p class="lede">年齡、族群／種族、台灣認同——全部嚟自公開統計；標 PROXY 嘅唔入 Family A 主模型。</p>
-  <h3>台灣年齡結構 PROXY · 2016</h3><div class="css-chart">
-<div class="row"><div class="lab">15_29</div><div class="track"><div class="fill dem" style="width:22.77%"></div></div><div class="val">22.8%</div></div>
-<div class="row"><div class="lab">30_44</div><div class="track"><div class="fill dem" style="width:27.67%"></div></div><div class="val">27.7%</div></div>
-<div class="row"><div class="lab">45_64</div><div class="track"><div class="fill dem" style="width:34.33%"></div></div><div class="val">34.3%</div></div>
-<div class="row"><div class="lab">65plus</div><div class="track"><div class="fill dem" style="width:15.23%"></div></div><div class="val">15.2%</div></div>
-</div><p class="note">來源：內政部村里年齡檔彙總（edu_age_marital）；PROXY，非選舉年縣市面板。</p>
-  <h3>台灣年齡結構 PROXY · 2018</h3><div class="css-chart">
-<div class="row"><div class="lab">15_29</div><div class="track"><div class="fill dem" style="width:21.76%"></div></div><div class="val">21.8%</div></div>
-<div class="row"><div class="lab">30_44</div><div class="track"><div class="fill dem" style="width:27.17%"></div></div><div class="val">27.2%</div></div>
-<div class="row"><div class="lab">45_64</div><div class="track"><div class="fill dem" style="width:34.36%"></div></div><div class="val">34.4%</div></div>
-<div class="row"><div class="lab">65plus</div><div class="track"><div class="fill dem" style="width:16.72%"></div></div><div class="val">16.7%</div></div>
-</div><p class="note">來源：內政部村里年齡檔彙總（edu_age_marital）；PROXY，非選舉年縣市面板。</p>
-  <h3>美國 ACS 年齡（2020）</h3>
-  <div class="css-chart">
-<div class="row"><div class="lab">0–17</div><div class="track"><div class="fill other" style="width:22.41%"></div></div><div class="val">22.4%</div></div>
-<div class="row"><div class="lab">18–44</div><div class="track"><div class="fill dem" style="width:35.89%"></div></div><div class="val">35.9%</div></div>
-<div class="row"><div class="lab">45–64</div><div class="track"><div class="fill gold" style="width:25.62%"></div></div><div class="val">25.6%</div></div>
-<div class="row"><div class="lab">65+</div><div class="track"><div class="fill kmt" style="width:16.08%"></div></div><div class="val">16.1%</div></div>
-</div>
-  <p class="note">來源：ACS2020 5yr county aggregate</p>
-  <h3>美國全國種族構成（2020 ACS）</h3>
-  <div class="css-chart">
-<div class="row"><div class="lab">White alone</div><div class="track"><div class="fill dem" style="width:70.31%"></div></div><div class="val">70.3%</div></div>
-<div class="row"><div class="lab">Black alone</div><div class="track"><div class="fill other" style="width:12.61%"></div></div><div class="val">12.6%</div></div>
-<div class="row"><div class="lab">Asian alone</div><div class="track"><div class="fill green" style="width:5.59%"></div></div><div class="val">5.6%</div></div>
-<div class="row"><div class="lab">AIAN alone</div><div class="track"><div class="fill gold" style="width:0.82%"></div></div><div class="val">0.8%</div></div>
-<div class="row"><div class="lab">Two or more</div><div class="track"><div class="fill kmt" style="width:5.21%"></div></div><div class="val">5.2%</div></div>
-</div>
-  <p class="note">來源：ACS 2020 5-year county file in repo (fyp_us_taiwan_transfer/raw/us/ACS2020_5year_county.csv) · Race alone categories; Hispanic origin not separately tabulated in this extract. NOT Family A.</p>
-  <h3>美國各州種族（2020）</h3>
-  <div class="table-wrap"><table><thead><tr>
-    <th>州</th><th>人口</th><th>White%</th><th>Black%</th><th>Asian%</th><th>AIAN%</th><th>Two+</th>
-  </tr></thead><tbody><tr><td>AK</td><td>736,990</td><td>63.4%</td><td>3.2%</td><td>6.4%</td><td>14.6%</td><td>9.3%</td></tr><tr><td>AL</td><td>4,893,186</td><td>67.5%</td><td>26.6%</td><td>1.4%</td><td>0.5%</td><td>2.4%</td></tr><tr><td>AR</td><td>3,011,873</td><td>75.4%</td><td>15.2%</td><td>1.5%</td><td>0.6%</td><td>4.0%</td></tr><tr><td>AZ</td><td>7,174,064</td><td>73.8%</td><td>4.5%</td><td>3.3%</td><td>4.3%</td><td>7.0%</td></tr><tr><td>CA</td><td>39,346,023</td><td>56.1%</td><td>5.7%</td><td>14.8%</td><td>0.8%</td><td>7.9%</td></tr><tr><td>CO</td><td>5,684,926</td><td>81.5%</td><td>4.1%</td><td>3.2%</td><td>0.9%</td><td>5.9%</td></tr><tr><td>CT</td><td>3,570,549</td><td>74.2%</td><td>10.7%</td><td>4.6%</td><td>0.3%</td><td>4.8%</td></tr><tr><td>DC</td><td>701,974</td><td>41.1%</td><td>45.4%</td><td>4.1%</td><td>0.3%</td><td>4.2%</td></tr><tr><td>DE</td><td>967,679</td><td>67.4%</td><td>22.0%</td><td>4.0%</td><td>0.4%</td><td>3.9%</td></tr><tr><td>FL</td><td>21,216,924</td><td>71.6%</td><td>15.9%</td><td>2.8%</td><td>0.3%</td><td>6.0%</td></tr><tr><td>GA</td><td>10,516,579</td><td>57.2%</td><td>31.6%</td><td>4.1%</td><td>0.3%</td><td>3.7%</td></tr><tr><td>HI</td><td>1,420,074</td><td>24.1%</td><td>1.9%</td><td>37.6%</td><td>0.2%</td><td>24.3%</td></tr><tr><td>IA</td><td>3,150,011</td><td>89.1%</td><td>3.7%</td><td>2.5%</td><td>0.3%</td><td>3.0%</td></tr><tr><td>ID</td><td>1,754,367</td><td>88.4%</td><td>0.7%</td><td>1.4%</td><td>1.3%</td><td>4.3%</td></tr><tr><td>IL</td><td>12,716,164</td><td>69.8%</td><td>14.1%</td><td>5.6%</td><td>0.3%</td><td>4.2%</td></tr><tr><td>IN</td><td>6,696,893</td><td>82.3%</td><td>9.4%</td><td>2.4%</td><td>0.2%</td><td>3.3%</td></tr><tr><td>KS</td><td>2,912,619</td><td>83.0%</td><td>5.7%</td><td>3.0%</td><td>0.8%</td><td>4.8%</td></tr><tr><td>KY</td><td>4,461,952</td><td>86.2%</td><td>8.1%</td><td>1.5%</td><td>0.2%</td><td>2.8%</td></tr><tr><td>LA</td><td>4,664,616</td><td>61.2%</td><td>32.2%</td><td>1.7%</td><td>0.6%</td><td>2.7%</td></tr><tr><td>MA</td><td>6,873,003</td><td>76.6%</td><td>7.5%</td><td>6.8%</td><td>0.2%</td><td>4.8%</td></tr><tr><td>MD</td><td>6,037,624</td><td>54.2%</td><td>29.9%</td><td>6.4%</td><td>0.3%</td><td>4.5%</td></tr><tr><td>ME</td><td>1,340,825</td><td>93.7%</td><td>1.4%</td><td>1.1%</td><td>0.7%</td><td>2.8%</td></tr><tr><td>MI</td><td>9,973,907</td><td>77.6%</td><td>13.6%</td><td>3.2%</td><td>0.5%</td><td>3.8%</td></tr><tr><td>MN</td><td>5,600,166</td><td>81.6%</td><td>6.4%</td><td>4.9%</td><td>1.0%</td><td>3.9%</td></tr><tr><td>MO</td><td>6,124,160</td><td>81.3%</td><td>11.4%</td><td>2.0%</td><td>0.4%</td><td>3.5%</td></tr><tr><td>MS</td><td>2,981,835</td><td>58.0%</td><td>37.7%</td><td>1.0%</td><td>0.5%</td><td>1.7%</td></tr><tr><td>MT</td><td>1,061,705</td><td>87.8%</td><td>0.6%</td><td>0.8%</td><td>6.2%</td><td>3.8%</td></tr><tr><td>NC</td><td>10,386,227</td><td>67.6%</td><td>21.4%</td><td>3.0%</td><td>1.2%</td><td>3.6%</td></tr><tr><td>ND</td><td>760,394</td><td>85.7%</td><td>3.2%</td><td>1.6%</td><td>5.2%</td><td>3.1%</td></tr><tr><td>NE</td><td>1,923,826</td><td>85.3%</td><td>4.8%</td><td>2.5%</td><td>0.9%</td><td>3.9%</td></tr><tr><td>NH</td><td>1,355,244</td><td>92.0%</td><td>1.6%</td><td>2.7%</td><td>0.2%</td><td>2.9%</td></tr><tr><td>NJ</td><td>8,885,418</td><td>65.5%</td><td>13.4%</td><td>9.7%</td><td>0.3%</td><td>4.8%</td></tr><tr><td>NM</td><td>2,097,021</td><td>70.0%</td><td>2.1%</td><td>1.6%</td><td>9.3%</td><td>8.1%</td></tr><tr><td>NV</td><td>3,030,281</td><td>62.1%</td><td>9.3%</td><td>8.3%</td><td>1.2%</td><td>7.5%</td></tr><tr><td>NY</td><td>19,514,849</td><td>62.3%</td><td>15.4%</td><td>8.6%</td><td>0.4%</td><td>4.7%</td></tr><tr><td>OH</td><td>11,675,275</td><td>80.5%</td><td>12.4%</td><td>2.3%</td><td>0.2%</td><td>3.6%</td></tr><tr><td>OK</td><td>3,949,342</td><td>71.1%</td><td>7.3%</td><td>2.2%</td><td>7.7%</td><td>8.7%</td></tr><tr><td>OR</td><td>4,176,346</td><td>82.6%</td><td>1.9%</td><td>4.5%</td><td>1.1%</td><td>6.2%</td></tr><tr><td>PA</td><td>12,794,885</td><td>79.4%</td><td>11.1%</td><td>3.5%</td><td>0.2%</td><td>3.4%</td></tr><tr><td>PR</td><td>3,255,642</td><td>60.0%</td><td>11.3%</td><td>0.2%</td><td>0.2%</td><td>9.7%</td></tr><tr><td>RI</td><td>1,057,798</td><td>79.0%</td><td>6.5%</td><td>3.5%</td><td>0.4%</td><td>4.9%</td></tr><tr><td>SC</td><td>5,091,517</td><td>66.5%</td><td>26.4%</td><td>1.6%</td><td>0.3%</td><td>3.0%</td></tr><tr><td>SD</td><td>879,336</td><td>83.6%</td><td>2.1%</td><td>1.4%</td><td>8.5%</td><td>3.4%</td></tr><tr><td>TN</td><td>6,772,268</td><td>76.7%</td><td>16.7%</td><td>1.8%</td><td>0.3%</td><td>2.9%</td></tr><tr><td>TX</td><td>28,635,442</td><td>69.2%</td><td>12.1%</td><td>4.9%</td><td>0.5%</td><td>7.0%</td></tr><tr><td>UT</td><td>3,151,239</td><td>85.1%</td><td>1.2%</td><td>2.3%</td><td>1.1%</td><td>4.2%</td></tr><tr><td>VA</td><td>8,509,358</td><td>66.3%</td><td>19.0%</td><td>6.7%</td><td>0.3%</td><td>4.8%</td></tr><tr><td>VT</td><td>624,340</td><td>93.6%</td><td>1.3%</td><td>1.6%</td><td>0.3%</td><td>2.7%</td></tr><tr><td>WA</td><td>7,512,465</td><td>73.5%</td><td>3.9%</td><td>8.8%</td><td>1.2%</td><td>7.1%</td></tr><tr><td>WI</td><td>5,806,975</td><td>84.3%</td><td>6.3%</td><td>2.8%</td><td>0.8%</td><td>3.4%</td></tr><tr><td>WV</td><td>1,807,426</td><td>92.5%</td><td>3.6%</td><td>0.8%</td><td>0.2%</td><td>2.4%</td></tr><tr><td>WY</td><td>581,348</td><td>90.3%</td><td>0.9%</td><td>0.8%</td><td>2.3%</td><td>3.9%</td></tr></tbody></table></div>
-  <h3>ESC 台灣認同趨勢（全國）</h3>
-  <div class="css-chart">
-<div class="row"><div class="lab">2000 台灣人</div><div class="track"><div class="fill dem" style="width:36.90%"></div></div><div class="val">36.9%</div></div>
-<div class="row"><div class="lab">2004 台灣人</div><div class="track"><div class="fill dem" style="width:41.10%"></div></div><div class="val">41.1%</div></div>
-<div class="row"><div class="lab">2008 台灣人</div><div class="track"><div class="fill dem" style="width:48.40%"></div></div><div class="val">48.4%</div></div>
-<div class="row"><div class="lab">2012 台灣人</div><div class="track"><div class="fill dem" style="width:54.30%"></div></div><div class="val">54.3%</div></div>
-<div class="row"><div class="lab">2016 台灣人</div><div class="track"><div class="fill dem" style="width:59.50%"></div></div><div class="val">59.5%</div></div>
-<div class="row"><div class="lab">2020 台灣人</div><div class="track"><div class="fill dem" style="width:64.30%"></div></div><div class="val">64.3%</div></div>
-<div class="row"><div class="lab">2024 台灣人</div><div class="track"><div class="fill dem" style="width:63.40%"></div></div><div class="val">63.4%</div></div>
-</div>
-  <div class="table-wrap"><table><thead><tr><th>年</th><th>台灣人%</th><th>中國人%</th><th>兩者%</th><th>未答%</th></tr></thead>
-  <tbody><tr><td>2000</td><td>36.9%</td><td>12.5%</td><td>44.1%</td><td>6.5%</td></tr><tr><td>2004</td><td>41.1%</td><td>6.2%</td><td>47.7%</td><td>5.0%</td></tr><tr><td>2008</td><td>48.4%</td><td>4.0%</td><td>43.1%</td><td>4.5%</td></tr><tr><td>2012</td><td>54.3%</td><td>3.6%</td><td>38.5%</td><td>3.6%</td></tr><tr><td>2016</td><td>59.5%</td><td>3.3%</td><td>33.3%</td><td>4.0%</td></tr><tr><td>2020</td><td>64.3%</td><td>2.6%</td><td>29.9%</td><td>3.2%</td></tr><tr><td>2024</td><td>63.4%</td><td>2.4%</td><td>31.0%</td><td>3.2%</td></tr></tbody></table></div>
-  <p class="note">來源：ESC NCCU（經 Wikimedia Data:Taiwanese_identity.tab 轉載；非正式申請 Excel）。</p>
-  <h3>客家人口調查 PROXY</h3>
-  <div class="table-wrap"><table><thead><tr><th>約西元</th><th>客家單一%</th><th>客家廣義%</th></tr></thead>
-  <tbody><tr><td>2008</td><td>13.5%</td><td>25.6%</td></tr><tr><td>2011</td><td>13.6%</td><td>24.8%</td></tr><tr><td>2014</td><td>13.5%</td><td>27.3%</td></tr><tr><td>2016</td><td>16.2%</td><td>29.5%</td></tr></tbody></table></div>
-  <p class="note">來源：客委會調查公開檔（repo raw/ethnicity）。</p>
-  <h3>美國 World Bank 年齡結構（選舉年）</h3>
-  <h4>美國全國年齡 · 2000（World Bank WDI）</h4><div class="css-chart">
-<div class="row"><div class="lab">0_14</div><div class="track"><div class="fill dem" style="width:21.16%"></div></div><div class="val">21.2%</div></div>
-<div class="row"><div class="lab">15_64</div><div class="track"><div class="fill dem" style="width:66.65%"></div></div><div class="val">66.7%</div></div>
-<div class="row"><div class="lab">65plus</div><div class="track"><div class="fill dem" style="width:12.19%"></div></div><div class="val">12.2%</div></div>
-</div><h4>美國全國年齡 · 2004（World Bank WDI）</h4><div class="css-chart">
-<div class="row"><div class="lab">0_14</div><div class="track"><div class="fill dem" style="width:20.55%"></div></div><div class="val">20.5%</div></div>
-<div class="row"><div class="lab">15_64</div><div class="track"><div class="fill dem" style="width:67.34%"></div></div><div class="val">67.3%</div></div>
-<div class="row"><div class="lab">65plus</div><div class="track"><div class="fill dem" style="width:12.11%"></div></div><div class="val">12.1%</div></div>
-</div><h4>美國全國年齡 · 2008（World Bank WDI）</h4><div class="css-chart">
-<div class="row"><div class="lab">0_14</div><div class="track"><div class="fill dem" style="width:19.91%"></div></div><div class="val">19.9%</div></div>
-<div class="row"><div class="lab">15_64</div><div class="track"><div class="fill dem" style="width:67.60%"></div></div><div class="val">67.6%</div></div>
-<div class="row"><div class="lab">65plus</div><div class="track"><div class="fill dem" style="width:12.49%"></div></div><div class="val">12.5%</div></div>
-</div><h4>美國全國年齡 · 2012（World Bank WDI）</h4><div class="css-chart">
-<div class="row"><div class="lab">0_14</div><div class="track"><div class="fill dem" style="width:19.51%"></div></div><div class="val">19.5%</div></div>
-<div class="row"><div class="lab">15_64</div><div class="track"><div class="fill dem" style="width:67.12%"></div></div><div class="val">67.1%</div></div>
-<div class="row"><div class="lab">65plus</div><div class="track"><div class="fill dem" style="width:13.38%"></div></div><div class="val">13.4%</div></div>
-</div><h4>美國全國年齡 · 2016（World Bank WDI）</h4><div class="css-chart">
-<div class="row"><div class="lab">0_14</div><div class="track"><div class="fill dem" style="width:19.07%"></div></div><div class="val">19.1%</div></div>
-<div class="row"><div class="lab">15_64</div><div class="track"><div class="fill dem" style="width:66.32%"></div></div><div class="val">66.3%</div></div>
-<div class="row"><div class="lab">65plus</div><div class="track"><div class="fill dem" style="width:14.61%"></div></div><div class="val">14.6%</div></div>
-</div><h4>美國全國年齡 · 2020（World Bank WDI）</h4><div class="css-chart">
-<div class="row"><div class="lab">0_14</div><div class="track"><div class="fill dem" style="width:18.39%"></div></div><div class="val">18.4%</div></div>
-<div class="row"><div class="lab">15_64</div><div class="track"><div class="fill dem" style="width:65.54%"></div></div><div class="val">65.5%</div></div>
-<div class="row"><div class="lab">65plus</div><div class="track"><div class="fill dem" style="width:16.07%"></div></div><div class="val">16.1%</div></div>
-</div><h4>美國全國年齡 · 2024（World Bank WDI）</h4><div class="css-chart">
-<div class="row"><div class="lab">0_14</div><div class="track"><div class="fill dem" style="width:17.32%"></div></div><div class="val">17.3%</div></div>
-<div class="row"><div class="lab">15_64</div><div class="track"><div class="fill dem" style="width:64.75%"></div></div><div class="val">64.7%</div></div>
-<div class="row"><div class="lab">65plus</div><div class="track"><div class="fill dem" style="width:17.93%"></div></div><div class="val">17.9%</div></div>
-</div>
-</section>
-
-
-<section class="panel" id="economy">
-  <h2>經濟概況</h2>
-  <p class="lede">選舉年前後公開宏觀指標（FRED／主計總處轉載）。經濟因素喺台灣 Ridge 增量上有幫助（MAE 0.0725）。</p>
-  <h3>美國失業率（選舉年）</h3>
-  <div class="css-chart">
-<div class="row"><div class="lab">2000</div><div class="track"><div class="fill gold" style="width:32.50%"></div></div><div class="val">3.9%</div></div>
-<div class="row"><div class="lab">2004</div><div class="track"><div class="fill gold" style="width:45.83%"></div></div><div class="val">5.5%</div></div>
-<div class="row"><div class="lab">2008</div><div class="track"><div class="fill gold" style="width:54.17%"></div></div><div class="val">6.5%</div></div>
-<div class="row"><div class="lab">2012</div><div class="track"><div class="fill gold" style="width:65.00%"></div></div><div class="val">7.8%</div></div>
-<div class="row"><div class="lab">2016</div><div class="track"><div class="fill gold" style="width:40.83%"></div></div><div class="val">4.9%</div></div>
-<div class="row"><div class="lab">2020</div><div class="track"><div class="fill gold" style="width:57.50%"></div></div><div class="val">6.9%</div></div>
-<div class="row"><div class="lab">2024</div><div class="track"><div class="fill gold" style="width:34.17%"></div></div><div class="val">4.1%</div></div>
-</div>
-  <h3>美國 CPI 同比％</h3>
-  <div class="css-chart">
-<div class="row"><div class="lab">2000</div><div class="track"><div class="fill kmt" style="width:28.75%"></div></div><div class="val">3.5%</div></div>
-<div class="row"><div class="lab">2004</div><div class="track"><div class="fill kmt" style="width:26.59%"></div></div><div class="val">3.2%</div></div>
-<div class="row"><div class="lab">2008</div><div class="track"><div class="fill kmt" style="width:31.09%"></div></div><div class="val">3.7%</div></div>
-<div class="row"><div class="lab">2012</div><div class="track"><div class="fill kmt" style="width:17.97%"></div></div><div class="val">2.2%</div></div>
-<div class="row"><div class="lab">2016</div><div class="track"><div class="fill kmt" style="width:14.05%"></div></div><div class="val">1.7%</div></div>
-<div class="row"><div class="lab">2020</div><div class="track"><div class="fill kmt" style="width:10.25%"></div></div><div class="val">1.2%</div></div>
-<div class="row"><div class="lab">2024</div><div class="track"><div class="fill kmt" style="width:21.49%"></div></div><div class="val">2.6%</div></div>
-</div>
-  <h3>台灣 CPI 同比％（PROXY）</h3>
-  <div class="css-chart">
-<div class="row"><div class="lab">2000</div><div class="track"><div class="fill dem" style="width:7.67%"></div></div><div class="val">0.9%</div></div>
-<div class="row"><div class="lab">2004</div><div class="track"><div class="fill dem" style="width:5.33%"></div></div><div class="val">0.6%</div></div>
-<div class="row"><div class="lab">2008</div><div class="track"><div class="fill dem" style="width:32.25%"></div></div><div class="val">3.9%</div></div>
-<div class="row"><div class="lab">2012</div><div class="track"><div class="fill dem" style="width:19.67%"></div></div><div class="val">2.4%</div></div>
-<div class="row"><div class="lab">2016</div><div class="track"><div class="fill dem" style="width:6.67%"></div></div><div class="val">0.8%</div></div>
-<div class="row"><div class="lab">2020</div><div class="track"><div class="fill dem" style="width:15.50%"></div></div><div class="val">1.9%</div></div>
-<div class="row"><div class="lab">2024</div><div class="track"><div class="fill dem" style="width:15.00%"></div></div><div class="val">1.8%</div></div>
-</div>
-  <h3>美國基本面表</h3>
-  <div class="table-wrap"><table><thead><tr>
-    <th>年</th><th>在任黨</th><th>投票率</th><th>失業%</th><th>CPI YoY</th><th>U.Mich 信心</th>
-  </tr></thead><tbody><tr><td>2000</td><td>DEM</td><td>54.2%</td><td>3.9</td><td>3.45</td><td>105.8</td></tr><tr><td>2004</td><td>GOP</td><td>60.1%</td><td>5.5</td><td>3.19</td><td>91.7</td></tr><tr><td>2008</td><td>GOP</td><td>61.7%</td><td>6.5</td><td>3.73</td><td>57.6</td></tr><tr><td>2012</td><td>DEM</td><td>58.5%</td><td>7.8</td><td>2.16</td><td>82.6</td></tr><tr><td>2016</td><td>DEM</td><td>60.1%</td><td>4.9</td><td>1.69</td><td>87.2</td></tr><tr><td>2020</td><td>GOP</td><td>66.6%</td><td>6.9</td><td>1.23</td><td>81.8</td></tr><tr><td>2024</td><td>DEM</td><td>64.1%</td><td>4.1</td><td>2.58</td><td>70.5</td></tr></tbody></table></div>
-  <p class="note">來源：FRED UMCSENT／UNRATE／CPIAUCSL + 公開投票率表。滿意度長歷史部分缺，報告寫限制。</p>
-  <h3>台灣 fundamentals PROXY 表</h3>
-  <div class="table-wrap"><table><thead><tr>
-    <th>年</th><th>在任黨</th><th>投票率</th><th>失業%</th><th>CPI YoY</th><th>信心</th>
-  </tr></thead><tbody><tr><td>2000</td><td>KMT</td><td>82.7%</td><td>3.0</td><td>0.92</td><td>—</td></tr><tr><td>2004</td><td>DPP</td><td>80.3%</td><td>4.4</td><td>0.64</td><td>—</td></tr><tr><td>2008</td><td>DPP</td><td>76.3%</td><td>4.1</td><td>3.87</td><td>—</td></tr><tr><td>2012</td><td>KMT</td><td>74.4%</td><td>4.2</td><td>2.36</td><td>—</td></tr><tr><td>2016</td><td>KMT</td><td>66.3%</td><td>3.9</td><td>0.80</td><td>—</td></tr><tr><td>2020</td><td>DPP</td><td>74.9%</td><td>3.8</td><td>1.86</td><td>—</td></tr><tr><td>2024</td><td>DPP</td><td>71.9%</td><td>3.4</td><td>1.80</td><td>—</td></tr></tbody></table></div>
-</section>
-
-
-<section class="panel" id="sentiment">
-  <h2>社交媒體情緒（X Extension）</h2>
-  <p class="lede">公開 X 帖情緒代理；樣本細、無可靠地理標籤，<b>唔入 Family A</b>，只作全國 Extension。</p>
-  <div class="year-block"><h3>TW · 2020</h3>
-    <div class="css-chart">
-<div class="row"><div class="lab">國民黨 正面%</div><div class="track"><div class="fill green" style="width:21.74%"></div></div><div class="val">21.7%</div></div>
-<div class="row"><div class="lab">民進黨 正面%</div><div class="track"><div class="fill green" style="width:23.81%"></div></div><div class="val">23.8%</div></div>
-<div class="row"><div class="lab">蔡英文 正面%</div><div class="track"><div class="fill green" style="width:20.00%"></div></div><div class="val">20.0%</div></div>
-</div>
-    <div class="table-wrap"><table><thead><tr><th>實體</th><th>邊</th><th>帖數</th><th>平均情緒</th><th>正面%</th><th>負面%</th></tr></thead>
-    <tbody><tr><td>國民黨</td><td>KMT</td><td>23</td><td>-0.479</td><td>21.7%</td><td>78.3%</td></tr><tr><td>民進黨</td><td>DPP</td><td>21</td><td>-0.455</td><td>23.8%</td><td>76.2%</td></tr><tr><td>蔡英文</td><td>DPP</td><td>15</td><td>-0.487</td><td>20.0%</td><td>80.0%</td></tr></tbody></table></div>
-    <p class="note">窗口：2019-12-01..2020-01-10 · 全國小樣本 Extension，無縣市 geo。</p>
-  </div><div class="year-block"><h3>TW · 2024</h3>
-    <div class="css-chart">
-<div class="row"><div class="lab">侯友宜 正面%</div><div class="track"><div class="fill green" style="width:34.29%"></div></div><div class="val">34.3%</div></div>
-<div class="row"><div class="lab">兩岸 正面%</div><div class="track"><div class="fill green" style="width:14.29%"></div></div><div class="val">14.3%</div></div>
-<div class="row"><div class="lab">國民黨 正面%</div><div class="track"><div class="fill green" style="width:12.20%"></div></div><div class="val">12.2%</div></div>
-<div class="row"><div class="lab">柯文哲 正面%</div><div class="track"><div class="fill green" style="width:37.50%"></div></div><div class="val">37.5%</div></div>
-<div class="row"><div class="lab">民進黨 正面%</div><div class="track"><div class="fill green" style="width:15.91%"></div></div><div class="val">15.9%</div></div>
-<div class="row"><div class="lab">賴清德 正面%</div><div class="track"><div class="fill green" style="width:27.50%"></div></div><div class="val">27.5%</div></div>
-</div>
-    <div class="table-wrap"><table><thead><tr><th>實體</th><th>邊</th><th>帖數</th><th>平均情緒</th><th>正面%</th><th>負面%</th></tr></thead>
-    <tbody><tr><td>侯友宜</td><td>KMT</td><td>35</td><td>-0.271</td><td>34.3%</td><td>62.9%</td></tr><tr><td>兩岸</td><td>TOPIC</td><td>21</td><td>-0.614</td><td>14.3%</td><td>85.7%</td></tr><tr><td>國民黨</td><td>KMT</td><td>41</td><td>-0.714</td><td>12.2%</td><td>87.8%</td></tr><tr><td>柯文哲</td><td>TPP</td><td>16</td><td>-0.193</td><td>37.5%</td><td>62.5%</td></tr><tr><td>民進黨</td><td>DPP</td><td>44</td><td>-0.657</td><td>15.9%</td><td>84.1%</td></tr><tr><td>賴清德</td><td>DPP</td><td>40</td><td>-0.403</td><td>27.5%</td><td>72.5%</td></tr></tbody></table></div>
-    <p class="note">窗口：2023-12-01..2024-01-12 · 全國小樣本 Extension，無縣市 geo。</p>
-  </div><div class="year-block"><h3>US · 2020</h3>
-    <div class="css-chart">
-<div class="row"><div class="lab">Biden 正面%</div><div class="track"><div class="fill green" style="width:54.17%"></div></div><div class="val">54.2%</div></div>
-<div class="row"><div class="lab">Democrats 正面%</div><div class="track"><div class="fill green" style="width:42.86%"></div></div><div class="val">42.9%</div></div>
-<div class="row"><div class="lab">Republicans 正面%</div><div class="track"><div class="fill green" style="width:44.44%"></div></div><div class="val">44.4%</div></div>
-<div class="row"><div class="lab">Trump 正面%</div><div class="track"><div class="fill green" style="width:36.00%"></div></div><div class="val">36.0%</div></div>
-</div>
-    <div class="table-wrap"><table><thead><tr><th>實體</th><th>邊</th><th>帖數</th><th>平均情緒</th><th>正面%</th><th>負面%</th></tr></thead>
-    <tbody><tr><td>Biden</td><td>DEM</td><td>24</td><td>0.129</td><td>54.2%</td><td>33.3%</td></tr><tr><td>Democrats</td><td>DEM</td><td>14</td><td>-0.013</td><td>42.9%</td><td>50.0%</td></tr><tr><td>Republicans</td><td>GOP</td><td>18</td><td>-0.020</td><td>44.4%</td><td>44.4%</td></tr><tr><td>Trump</td><td>GOP</td><td>25</td><td>-0.063</td><td>36.0%</td><td>52.0%</td></tr></tbody></table></div>
-    <p class="note">窗口：2020-10-01..2020-11-02 · 全國小樣本 Extension，無縣市 geo。</p>
-  </div><div class="year-block"><h3>US · 2024</h3>
-    <div class="css-chart">
-<div class="row"><div class="lab">Democrats 正面%</div><div class="track"><div class="fill green" style="width:54.17%"></div></div><div class="val">54.2%</div></div>
-<div class="row"><div class="lab">Harris 正面%</div><div class="track"><div class="fill green" style="width:51.06%"></div></div><div class="val">51.1%</div></div>
-<div class="row"><div class="lab">Republicans 正面%</div><div class="track"><div class="fill green" style="width:56.00%"></div></div><div class="val">56.0%</div></div>
-<div class="row"><div class="lab">Trump 正面%</div><div class="track"><div class="fill green" style="width:58.33%"></div></div><div class="val">58.3%</div></div>
-<div class="row"><div class="lab">immigration 正面%</div><div class="track"><div class="fill green" style="width:36.00%"></div></div><div class="val">36.0%</div></div>
-</div>
-    <div class="table-wrap"><table><thead><tr><th>實體</th><th>邊</th><th>帖數</th><th>平均情緒</th><th>正面%</th><th>負面%</th></tr></thead>
-    <tbody><tr><td>Democrats</td><td>DEM</td><td>24</td><td>0.033</td><td>54.2%</td><td>45.8%</td></tr><tr><td>Harris</td><td>DEM</td><td>47</td><td>0.115</td><td>51.1%</td><td>27.7%</td></tr><tr><td>Republicans</td><td>GOP</td><td>25</td><td>0.108</td><td>56.0%</td><td>44.0%</td></tr><tr><td>Trump</td><td>GOP</td><td>48</td><td>0.190</td><td>58.3%</td><td>27.1%</td></tr><tr><td>immigration</td><td>TOPIC</td><td>25</td><td>-0.118</td><td>36.0%</td><td>56.0%</td></tr></tbody></table></div>
-    <p class="note">窗口：2024-10-01..2024-11-04 · 全國小樣本 Extension，無縣市 geo。</p>
+  <div class="finding">
+    一句結論：縣市相對位置以上屆得票最穩；2024 年台灣失準主要來自全國層移動。已核對全國民調擺動能大幅修正該年，但 2020 年反而輸給基準。複雜模型與社交媒體語氣，都證明不了可以穩定打敗 PreviousShare。
   </div>
 </section>
 
-
-<section class="panel" id="factors">
-  <h2>影響因素比較</h2>
-  <p class="lede">老師要求：教育／經濟／媒體邊個重要？用 OOT MAE 增量比較（預測重要性 ≠ 因果）。</p>
-  <div class="stat-grid">
-    <div class="stat-card"><div class="stat-num">經濟 ≳</div><div class="stat-label">相對教育有增益</div></div>
-    <div class="stat-card"><div class="stat-num">教育</div><div class="stat-label">加入後 MAE 變差</div></div>
-    <div class="stat-card"><div class="stat-num">媒體 ≪</div><div class="stat-label">無縣市 geo，唔並列</div></div>
-    <div class="stat-card"><div class="stat-num">Prev</div><div class="stat-label">仍係最強基準</div></div>
+<section class="slide" id="methods">
+  <div class="kicker">02　資料與方法</div>
+  <h2>擴展窗時間外推，比較得票率，不用微資料。</h2>
+  <p class="caption">單位是縣市或郡 × 選舉年。訓練年嚴格早於測試年（2012／2016／2020／2024）。只用公開資料；本專案決定不申請 TEDS／ANES 個人調查微資料。</p>
+  <div class="grid-2">
+    <div class="card">
+      <h3 style="margin-top:0;">研究設計</h3>
+      <p class="mini">台灣目標：縣市民進黨總統有效票得票率。<br>美國目標：郡民主黨兩黨得票率。</p>
+      <p class="mini">模型：PreviousShare 基準；StandardScaler + Ridge（α＝10）；Random Forest；HistGradientBoosting。核心與延伸的 MAE 分開報告，絕不混在同一張未標示的表。</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;">資料邊界</h3>
+      <p class="mini">公開統計與公開選舉結果。地區相關不是個人投票（生態謬誤）。特徵權重與置換重要性是預測關聯，不是因果。</p>
+      <p class="mini">台灣核心只用 16 個選舉史特徵；教育率是延伸。美國核心為 15 欄，已含教育率與失業率等社經變數。</p>
+    </div>
   </div>
-  <h3>台灣因素增量 MAE（愈低愈好）</h3>
-  <div class="css-chart">
-<div class="row"><div class="lab">Prev only (TW)</div><div class="track"><div class="fill green" style="width:39.65%"></div></div><div class="val">0.1%</div></div>
-<div class="row"><div class="lab">Prev+Econ Ridge</div><div class="track"><div class="fill dem" style="width:36.25%"></div></div><div class="val">0.1%</div></div>
-<div class="row"><div class="lab">Prev+Edu Ridge</div><div class="track"><div class="fill gold" style="width:44.50%"></div></div><div class="val">0.1%</div></div>
-<div class="row"><div class="lab">Prev+Edu+Econ</div><div class="track"><div class="fill other" style="width:38.80%"></div></div><div class="val">0.1%</div></div>
-</div>
-  <ul class="toc-list">
-    <li><b>歷史票（Prev）</b>：最強預測代理（地理慣性），唔等於因果「跟住上屆」。</li>
-    <li><b>經濟</b>：Prev+Econ Ridge MAE <b>0.0725</b>，好過淨 Prev <b>0.0793</b>。</li>
-    <li><b>教育</b>：Prev+Edu Ridge MAE <b>0.089</b>，未見增益；可作結構控制／文獻對話。</li>
-    <li><b>媒體</b>：得全國小樣本 X／議題聲量；缺縣市標籤，報告寫限制，唔硬塞主模型。</li>
-  </ul>
-  <p class="note">詳見 docs/教育經濟媒體因素重要性.md。</p>
+  <h3>核心特徵（實際進入模型）</h3>
+  <p class="mini">台灣核心 ELECTORAL（16）</p>
+  <div class="chips">
+    <span class="chip">上屆民進／國民／其他得票</span>
+    <span class="chip">上上屆民進／國民／其他得票</span>
+    <span class="chip">上屆投票率</span>
+    <span class="chip">上屆各黨變化</span>
+    <span class="chip">上屆民進－國民差距</span>
+    <span class="chip">上屆民進－其他差距</span>
+    <span class="chip">差距變化</span>
+    <span class="chip">平均擺動幅度</span>
+    <span class="chip">擺動離散度</span>
+    <span class="chip">投票率變化</span>
+  </div>
+  <p class="mini" style="margin-top:12px;">美國核心（15）＝選舉史 11 ＋ 社經 4（失業率、學士以上比率、對數中位所得、對數人口密度）</p>
+  <div class="chips">
+    <span class="chip">上屆／上上屆民主、共和兩黨得票</span>
+    <span class="chip">上屆對數總票數</span>
+    <span class="chip">民主／共和變化與差距</span>
+    <span class="chip">失業率</span>
+    <span class="chip">education_rate</span>
+    <span class="chip">對數中位所得</span>
+    <span class="chip">對數人口密度</span>
+  </div>
+  <details>
+    <summary>延伸特徵（不入鎖定核心）</summary>
+    <div class="inner">
+      <p>台灣 A+：上述 16 項，再加 9 項滯後社經／認同 PROXY（失業率、對數平均所得、對數密度，以及 ESC 全國滯後的臺灣人／中國人／兩者認同、偏獨、永遠維持現狀、偏統）。A+ 教育延伸再加 <code>lag_education_rate</code>（內政部大專以上比率 PROXY）。全國媒體與民調序列只作延伸，沒有縣市地理標籤。</p>
+    </div>
+  </details>
+  <p class="caveat">本頁只講方法。預測數字見第 5 節；因素與權重見第 3、4 節。</p>
 </section>
 
-
-<section class="panel" id="education">
-  <h2>教育程度分析</h2>
-  <p class="lede">台灣縣市 lag 高等教育率（公開統計）。加入主預測後 MAE 未改善，故作控制項而非主驅動。</p>
-  <div class="css-chart">
-<div class="row"><div class="lab">2000</div><div class="track"><div class="fill gold" style="width:30.20%"></div></div><div class="val">15.1%</div></div>
-<div class="row"><div class="lab">2004</div><div class="track"><div class="fill gold" style="width:52.52%"></div></div><div class="val">26.3%</div></div>
-<div class="row"><div class="lab">2008</div><div class="track"><div class="fill gold" style="width:61.24%"></div></div><div class="val">30.6%</div></div>
-<div class="row"><div class="lab">2012</div><div class="track"><div class="fill gold" style="width:70.22%"></div></div><div class="val">35.1%</div></div>
-<div class="row"><div class="lab">2016</div><div class="track"><div class="fill gold" style="width:79.44%"></div></div><div class="val">39.7%</div></div>
-<div class="row"><div class="lab">2020</div><div class="track"><div class="fill gold" style="width:87.00%"></div></div><div class="val">43.5%</div></div>
-<div class="row"><div class="lab">2024</div><div class="track"><div class="fill gold" style="width:93.78%"></div></div><div class="val">46.9%</div></div>
-</div>
-  <div class="table-wrap"><table><thead><tr><th>年</th><th>平均 lag 高等教育率</th></tr></thead>
-  <tbody><tr><td>2000</td><td>15.1%</td></tr><tr><td>2004</td><td>26.3%</td></tr><tr><td>2008</td><td>30.6%</td></tr><tr><td>2012</td><td>35.1%</td></tr><tr><td>2016</td><td>39.7%</td></tr><tr><td>2020</td><td>43.5%</td></tr><tr><td>2024</td><td>46.9%</td></tr></tbody></table></div>
-  <p class="note">Prev+Edu Ridge MAE = 0.089（對比 Prev 0.0793）。</p>
+<section class="slide" id="factors">
+  <div class="kicker"><span class="pill core">核心相關分析</span>　03　教育／經濟／媒體</div>
+  <h2>上屆得票壓倒教育與經濟；媒體樣本太小，不能並列排名。</h2>
+  <p class="caption">在「上屆得票＋因素」規格下，台灣 Ridge 加入經濟後平均 MAE 由 0.0793 降至 0.0725；加入教育則升至 0.0890。群組置換同樣顯示 PreviousShare 主導。這些是預測關聯，不是因果。</p>
+  <div class="grid-2">
+    <figure class="chart">
+      <figcaption>台灣　Ridge 平均 OOT MAE（愈低愈好）　·　因素規格，不是核心模型表</figcaption>
+      <div class="bars">
+        <div class="bar-row"><div class="lab">Prev＋經濟</div><div class="track"><div class="fill best" style="width:54.5%"></div></div><div class="val">0.0725</div></div>
+        <div class="bar-row"><div class="lab">Prev＋教育＋經濟</div><div class="track"><div class="fill mid" style="width:58.3%"></div></div><div class="val">0.0776</div></div>
+        <div class="bar-row"><div class="lab">僅 PreviousShare</div><div class="track"><div class="fill prev" style="width:59.6%"></div></div><div class="val">0.0793</div></div>
+        <div class="bar-row"><div class="lab">Prev＋教育</div><div class="track"><div class="fill warm" style="width:66.9%"></div></div><div class="val">0.0890</div></div>
+        <div class="bar-row"><div class="lab">僅經濟</div><div class="track"><div class="fill bad" style="width:79.5%"></div></div><div class="val">0.1058</div></div>
+        <div class="bar-row"><div class="lab">僅教育</div><div class="track"><div class="fill bad" style="width:100%"></div></div><div class="val">0.1331</div></div>
+      </div>
+    </figure>
+    <figure class="chart">
+      <figcaption>群組置換：打亂該組後 RF 的 MAE 升幅　·　規格為 Prev＋教育＋經濟</figcaption>
+      <div class="bars">
+        <p class="mini">台灣</p>
+        <div class="bar-row tight"><div class="lab">上屆得票組</div><div class="track"><div class="fill best" style="width:100%"></div></div><div class="val">0.0548</div></div>
+        <div class="bar-row tight"><div class="lab">經濟組</div><div class="track"><div class="fill mid" style="width:1.0%"></div></div><div class="val">0.0006</div></div>
+        <div class="bar-row tight"><div class="lab">教育組</div><div class="track"><div class="fill warm" style="width:0%"></div></div><div class="val">−0.0002</div></div>
+        <p class="mini" style="margin-top:12px;">美國</p>
+        <div class="bar-row tight"><div class="lab">上屆得票組</div><div class="track"><div class="fill best" style="width:100%"></div></div><div class="val">0.1284</div></div>
+        <div class="bar-row tight"><div class="lab">經濟組</div><div class="track"><div class="fill mid" style="width:1.1%"></div></div><div class="val">0.0014</div></div>
+        <div class="bar-row tight"><div class="lab">教育組</div><div class="track"><div class="fill warm" style="width:0.6%"></div></div><div class="val">0.0007</div></div>
+      </div>
+    </figure>
+  </div>
+  <p class="caveat">台灣「Prev＋經濟」優於基準只見於 Ridge；同一規格的 Random Forest 為 0.0882，仍差於 Prev 0.0793。媒體只有全國試點，選舉年 n≤2，不能與教育、經濟一起排縣市權重。全國 LOO 數字不列入本圖。</p>
 </section>
 
-
-
-<section class="panel" id="weights">
-  <h2>特徵權重重算（2026-10-31）</h2>
-  <p class="lede">用現有面板按 Core specification 管道重算模型依賴（predictive importance）。
-  <b>權重 ≠ 因果</b>；ML 旁證 MAE <b>未贏</b> 鎖定 Prev——唔當 Core 主結果改寫。</p>
-  <div class="stat-grid">
-    <div class="stat-card"><div class="stat-num">0.0793</div><div class="stat-label">TW 鎖定 Prev MAE</div></div>
-    <div class="stat-card"><div class="stat-num">0.0345</div><div class="stat-label">US 鎖定 Prev MAE</div></div>
-    <div class="stat-card"><div class="stat-num">RF 0.103</div><div class="stat-label">TW 旁證（輸 Prev）</div></div>
-    <div class="stat-card"><div class="stat-num">RF 0.052</div><div class="stat-label">US 旁證（輸 Prev）</div></div>
+<section class="slide" id="weights">
+  <div class="kicker"><span class="pill core">擬合權重</span>　04　模型實際依賴哪些特徵</div>
+  <h2>擬合權重同樣指向歷史得票；權重不是因果。</h2>
+  <p class="caption">以下數字來自已擬合模型，不是重新設計的權重。Ridge 為跨折標準化係數；樹模型為置換後 MAE 升幅。台灣核心 Ridge 的平均 MAE 為 0.1786，明顯差於 Prev，其係數只說明該模型如何擬合，不能當成最佳解釋。</p>
+  <div class="grid-2">
+    <figure class="chart">
+      <figcaption>台灣核心　Random Forest 置換重要性（跨 2012–2024 折平均，ELECTORAL 16）</figcaption>
+      <div class="bars">
+        <div class="bar-row"><div class="lab">上上屆民進黨得票</div><div class="track"><div class="fill best" style="width:100%"></div></div><div class="val">0.0200</div></div>
+        <div class="bar-row"><div class="lab">上屆國民黨得票</div><div class="track"><div class="fill mid" style="width:38.5%"></div></div><div class="val">0.0077</div></div>
+        <div class="bar-row"><div class="lab">上屆民進－國民差距</div><div class="track"><div class="fill mid" style="width:16.4%"></div></div><div class="val">0.0033</div></div>
+        <div class="bar-row"><div class="lab">上屆民進－其他差距</div><div class="track"><div class="fill warm" style="width:8.1%"></div></div><div class="val">0.0016</div></div>
+        <div class="bar-row"><div class="lab">上屆民進黨得票</div><div class="track"><div class="fill warm" style="width:7.5%"></div></div><div class="val">0.0015</div></div>
+      </div>
+    </figure>
+    <figure class="chart">
+      <figcaption>台灣核心　Ridge 標準化係數（有號；跨折平均）。模型本身未勝過 Prev</figcaption>
+      <div>
+        <div class="signed"><div class="lab" style="text-align:right;font-size:.88rem;">上上屆民進黨得票</div><div class="axis"><div class="posbar" style="width:50%"></div></div><div class="val">+0.0244</div></div>
+        <div class="signed"><div class="lab" style="text-align:right;font-size:.88rem;">上屆國民黨得票</div><div class="axis"><div class="negbar" style="width:42.8%"></div></div><div class="val">−0.0209</div></div>
+        <div class="signed"><div class="lab" style="text-align:right;font-size:.88rem;">上屆民進－國民差距</div><div class="axis"><div class="posbar" style="width:42.8%"></div></div><div class="val">+0.0209</div></div>
+        <div class="signed"><div class="lab" style="text-align:right;font-size:.88rem;">上屆民進黨得票</div><div class="axis"><div class="posbar" style="width:42.4%"></div></div><div class="val">+0.0207</div></div>
+        <div class="signed"><div class="lab" style="text-align:right;font-size:.88rem;">上屆民進－其他差距</div><div class="axis"><div class="posbar" style="width:40.2%"></div></div><div class="val">+0.0197</div></div>
+      </div>
+    </figure>
   </div>
-
-  <h3>旁證 OOT MAE（唔取代鎖定主數字）</h3>
-  <div class="table-wrap"><table><thead><tr><th>側</th><th>模型</th><th>MAE</th><th>對 Prev</th></tr></thead><tbody>
-    <tr><td>TW Core</td><td>Prev（鎖定）</td><td><b>0.0793</b></td><td>基準</td></tr>
-    <tr><td>TW Core</td><td>Random Forest</td><td>0.1033</td><td>輸</td></tr>
-    <tr><td>TW Core</td><td>HistGradientBoosting</td><td>0.1189</td><td>輸</td></tr>
-    <tr><td>TW Core</td><td>Ridge</td><td>0.1786</td><td>輸</td></tr>
-    <tr><td>US Core</td><td>Prev（鎖定）</td><td><b>0.0345</b></td><td>基準</td></tr>
-    <tr><td>US Core</td><td>Random Forest</td><td>0.0525</td><td>輸</td></tr>
-    <tr><td>US Core</td><td>Ridge</td><td>0.0539</td><td>輸</td></tr>
-    <tr><td>US Core</td><td>HistGradientBoosting</td><td>0.0561</td><td>輸</td></tr>
-  </tbody></table></div>
-  <p class="note">旁證重 fit 確認 Prev ≈ 0.079265／0.034484；對外仍報鎖定 <b>0.0793</b>／<b>0.0345</b>。</p>
-
-  <h3>台灣 · RF 置換重要性（選舉史特徵，跨 OOT 平均）</h3>
-  <p class="lede" style="font-size:0.95rem;margin-top:0">數字＝打亂該特徵後 MAE 上升幅度；愈大＝模型愈依賴。主導係上屆／上上屆得票同 margin——預測重要性，唔係勝選原因。</p>
-  <div class="css-chart">
-<div class="row"><div class="lab">prev2_DPP</div><div class="track"><div class="fill dpp" style="width:100%"></div></div><div class="val">0.0200</div></div>
-<div class="row"><div class="lab">prev_KMT</div><div class="track"><div class="fill kmt" style="width:38.5%"></div></div><div class="val">0.0077</div></div>
-<div class="row"><div class="lab">prev_DPP−KMT</div><div class="track"><div class="fill gold" style="width:16.4%"></div></div><div class="val">0.0033</div></div>
-<div class="row"><div class="lab">prev_DPP−Other</div><div class="track"><div class="fill other" style="width:8.1%"></div></div><div class="val">0.0016</div></div>
-<div class="row"><div class="lab">prev_DPP</div><div class="track"><div class="fill dpp" style="width:7.5%"></div></div><div class="val">0.0015</div></div>
+  <h3>美國核心　Ridge 標準化係數（train &lt; 2024）</h3>
+  <p class="caption" style="margin-bottom:10px;">前五名都是上屆或上上屆兩黨得票與差距；教育率係數為 +0.0131，明顯小於歷史得票（約 +0.028／−0.028）。</p>
+  <div class="grid-2">
+    <figure class="chart">
+      <figcaption>有號係數（絕對值最大者為 ±0.0280）</figcaption>
+      <div>
+        <div class="signed"><div class="lab" style="text-align:right;font-size:.88rem;">上上屆民主兩黨得票</div><div class="axis"><div class="posbar" style="width:50%"></div></div><div class="val">+0.0280</div></div>
+        <div class="signed"><div class="lab" style="text-align:right;font-size:.88rem;">上上屆共和兩黨得票</div><div class="axis"><div class="negbar" style="width:50%"></div></div><div class="val">−0.0280</div></div>
+        <div class="signed"><div class="lab" style="text-align:right;font-size:.88rem;">上屆共和兩黨得票</div><div class="axis"><div class="negbar" style="width:49.4%"></div></div><div class="val">−0.0277</div></div>
+        <div class="signed"><div class="lab" style="text-align:right;font-size:.88rem;">上屆民主－共和差距</div><div class="axis"><div class="posbar" style="width:49.4%"></div></div><div class="val">+0.0277</div></div>
+        <div class="signed"><div class="lab" style="text-align:right;font-size:.88rem;">上屆民主兩黨得票</div><div class="axis"><div class="posbar" style="width:49.4%"></div></div><div class="val">+0.0277</div></div>
+        <div class="signed"><div class="lab" style="text-align:right;font-size:.88rem;">education_rate</div><div class="axis"><div class="posbar" style="width:23.3%"></div></div><div class="val">+0.0131</div></div>
+      </div>
+    </figure>
+    <figure class="chart">
+      <figcaption>因素規格　群組平均 |Ridge 標準化係數|（Prev＋教育＋經濟）</figcaption>
+      <div class="bars">
+        <p class="mini">台灣</p>
+        <div class="bar-row tight"><div class="lab">上屆得票組</div><div class="track"><div class="fill best" style="width:100%"></div></div><div class="val">0.1097</div></div>
+        <div class="bar-row tight"><div class="lab">教育組</div><div class="track"><div class="fill warm" style="width:10.5%"></div></div><div class="val">0.0116</div></div>
+        <div class="bar-row tight"><div class="lab">經濟組</div><div class="track"><div class="fill mid" style="width:2.6%"></div></div><div class="val">0.0029</div></div>
+        <p class="mini" style="margin-top:12px;">美國</p>
+        <div class="bar-row tight"><div class="lab">上屆得票組</div><div class="track"><div class="fill best" style="width:100%"></div></div><div class="val">0.1369</div></div>
+        <div class="bar-row tight"><div class="lab">教育組</div><div class="track"><div class="fill warm" style="width:6.1%"></div></div><div class="val">0.0083</div></div>
+        <div class="bar-row tight"><div class="lab">經濟組</div><div class="track"><div class="fill mid" style="width:5.1%"></div></div><div class="val">0.0070</div></div>
+      </div>
+    </figure>
   </div>
-  <div class="table-wrap"><table><thead><tr><th>排名</th><th>特徵</th><th>說明</th><th>置換 MAE↑</th></tr></thead><tbody>
-    <tr><td>1</td><td>prev2_DPP_vote_share</td><td>上上屆 DPP 得票</td><td>0.0200</td></tr>
-    <tr><td>2</td><td>prev_KMT_vote_share</td><td>上屆 KMT 得票</td><td>0.0077</td></tr>
-    <tr><td>3</td><td>prev_DPP_KMT_margin</td><td>上屆 DPP−KMT 差距</td><td>0.0033</td></tr>
-    <tr><td>4</td><td>prev_DPP_Other_margin</td><td>上屆 DPP−其他差距</td><td>0.0016</td></tr>
-    <tr><td>5</td><td>prev_DPP_vote_share</td><td>上屆 DPP 得票</td><td>0.0015</td></tr>
-  </tbody></table></div>
-
-  <h3>美國 · RF 置換重要性（2024 子樣本）</h3>
-  <div class="css-chart">
-<div class="row"><div class="lab">prev_GOP</div><div class="track"><div class="fill gop" style="width:100%"></div></div><div class="val">0.0623</div></div>
-<div class="row"><div class="lab">prev_DEM</div><div class="track"><div class="fill dem" style="width:19.4%"></div></div><div class="val">0.0121</div></div>
-<div class="row"><div class="lab">prev_margin</div><div class="track"><div class="fill gold" style="width:17.5%"></div></div><div class="val">0.0109</div></div>
-  </div>
-  <div class="table-wrap"><table><thead><tr><th>排名</th><th>特徵</th><th>說明</th><th>置換 MAE↑</th></tr></thead><tbody>
-    <tr><td>1</td><td>prev_gop_two_party_share</td><td>上屆 GOP 兩黨％</td><td>0.0623</td></tr>
-    <tr><td>2</td><td>prev_dem_two_party_share</td><td>上屆 DEM 兩黨％</td><td>0.0121</td></tr>
-    <tr><td>3</td><td>prev_dem_gop_margin</td><td>上屆 DEM−GOP 差距</td><td>0.0109</td></tr>
-  </tbody></table></div>
-
-  <ul class="toc-list">
-    <li><b>誠實框住：</b>重算證實模型依賴歷史得票；RF／HGB／Ridge 旁證全部輸鎖定 Prev。</li>
-    <li><b>唔改 Core：</b>對外主數字仍係 TW Prev <b>0.0793</b>、US Prev <b>0.0345</b>。</li>
-    <li><b>資料：</b><code>results/feature_weights/</code>；說明見 <code>docs/權重重算說明.md</code>。</li>
-  </ul>
-  <p class="note">Ridge 有號係數、置換重要性、MDI 都只係模型依賴——唔代表改特徵就會改得票。</p>
+  <p class="caveat">權重＝模型對樣本的預測依賴，並非「改這個變數就會改得票」。來源：<code>results/feature_weights/</code>、<code>results/factor_importance_edu_econ_media/</code>。</p>
+  <details>
+    <summary>HGB 置換與其餘名次（補充，非匯報主圖）</summary>
+    <div class="inner">
+      <p>台灣核心 HGB 置換前三名：上上屆民進黨得票 0.0147、上屆民進黨得票 0.0098、上屆國民黨得票 0.0084。美國核心 Ridge 其餘係數較小，例如失業率 +0.0043、對數密度 −0.0043、對數中位所得 −0.0003。</p>
+    </div>
+  </details>
 </section>
 
-<section class="panel" id="limits">
-  <h2>限制說明</h2>
-  <p class="lede">唔申請治療／微資料嘅前提下，缺嘅用公開 PROXY；冇可靠替代就寫設計限制，唔捏造。</p>
-  <ul class="toc-list">
-    <li>TEDS／縣市民調微資料：唔申請；報告寫公開不可得。</li>
-    <li>期望民調、正式機構效應、完整滿意度長歷史：兩邊缺口。</li>
-    <li>媒體／X 情緒：全國小樣本、無縣市 geo → 唔入 Family A。</li>
-    <li>美國縣級投票率面板：本儀表板用州級兩黨％代替。</li>
-    <li>Prev 強：文獻常見地理慣性；解釋選情變化靠經濟／議題／媒體增量。</li>
-    <li>特徵權重＝預測依賴：上屆得票主導；RF／HGB／Ridge 旁證輸鎖定 Prev，唔改 Core 主數字。</li>
-  </ul>
-  <p class="note">呢版儀表板係純 HTML／CSS（加極少導航／朗讀 JS），離線可開，唔再依賴 Chart.js 或動態 JSON.parse。</p>
+<section class="slide" id="core">
+  <div class="kicker"><span class="pill core">核心鎖定結果</span>　05　OOT MAE 主表</div>
+  <h2>兩邊都是 PreviousShare 最準；訓練模型全部落後。</h2>
+  <p class="caption">這是核心設定唯一主表。台灣：Prev 0.0793、RF 0.1041、HGB 0.1189、Ridge 0.1786。美國：Prev 0.0345，其餘模型均較高（RF 0.0529、Ridge 0.0539、HGB 0.0554）。數字愈低愈準。</p>
+  <div class="grid-2">
+    <figure class="chart">
+      <figcaption>台灣核心　四屆平均 MAE（鎖定）</figcaption>
+      <div class="bars">
+        <div class="bar-row tight"><div class="lab">Prev</div><div class="track"><div class="fill best" style="width:44.4%"></div></div><div class="val">0.0793</div></div>
+        <div class="bar-row tight"><div class="lab">Random Forest</div><div class="track"><div class="fill mid" style="width:58.3%"></div></div><div class="val">0.1041</div></div>
+        <div class="bar-row tight"><div class="lab">HGB</div><div class="track"><div class="fill warm" style="width:66.6%"></div></div><div class="val">0.1189</div></div>
+        <div class="bar-row tight"><div class="lab">Ridge</div><div class="track"><div class="fill bad" style="width:100%"></div></div><div class="val">0.1786</div></div>
+      </div>
+    </figure>
+    <figure class="chart">
+      <figcaption>美國核心　四屆平均 MAE（鎖定）</figcaption>
+      <div class="bars">
+        <div class="bar-row tight"><div class="lab">Prev</div><div class="track"><div class="fill best" style="width:62.3%"></div></div><div class="val">0.0345</div></div>
+        <div class="bar-row tight"><div class="lab">Random Forest</div><div class="track"><div class="fill mid" style="width:95.5%"></div></div><div class="val">0.0529</div></div>
+        <div class="bar-row tight"><div class="lab">Ridge</div><div class="track"><div class="fill warm" style="width:97.3%"></div></div><div class="val">0.0539</div></div>
+        <div class="bar-row tight"><div class="lab">HGB</div><div class="track"><div class="fill bad" style="width:100%"></div></div><div class="val">0.0554</div></div>
+      </div>
+    </figure>
+  </div>
+  <p class="caveat">Ridge 平均被 2020 年單屆 MAE 0.3360 拉高，並不是「線性模型整體接近基準」。本表不含民調擺動、人口或情緒延伸。</p>
+  <details>
+    <summary>單屆補充（不改鎖定平均）</summary>
+    <div class="inner">
+      <p>台灣 Prev 按年為 2012 年 0.0402、2016 年 0.0979、2020 年 0.0193、2024 年 0.1596。Ridge 在 2020 年單屆 MAE 0.3360，是其四屆平均偏高的主因。2024 年 HGB 單屆 0.1508，略低於當年 Prev 0.1596，但四屆鎖定平均仍是 Prev 最好，不把單屆寫成模型整體勝出。</p>
+    </div>
+  </details>
+</section>
+<section class="slide" id="fail2024">
+  <div class="kicker"><span class="pill ext">延伸／解釋</span>　06　為何 2024 年台灣 Prev 最失準</div>
+  <h2>22 縣市全部高估民進黨；約 84% 誤差來自全國層移動。</h2>
+  <p class="caption">Prev 在 2020 年 MAE 僅 0.0193，2024 年升至 0.1596。全國民進黨得票由 57.1% 降至 40.1%（約 −17.1 個百分點）。這是解釋用分解，不是新的核心 MAE，也不是用 2024 結果做成的可部署預測。</p>
+  <div class="stat-row">
+    <div class="stat"><div class="num best">0.0193</div><div class="lbl">2020 年 Prev MAE</div></div>
+    <div class="stat"><div class="num bad">0.1596</div><div class="lbl">2024 年 Prev MAE</div></div>
+    <div class="stat"><div class="num warn">22／22</div><div class="lbl">縣市皆高估民進黨</div></div>
+    <div class="stat"><div class="num">84%</div><div class="lbl">誤差來自全國層移動</div></div>
+  </div>
+  <div class="grid-2">
+    <figure class="chart">
+      <figcaption>台灣 Prev MAE（核心測試年）</figcaption>
+      <div class="bars">
+        <div class="bar-row tight"><div class="lab">2012</div><div class="track"><div class="fill mid" style="width:25.2%"></div></div><div class="val">0.0402</div></div>
+        <div class="bar-row tight"><div class="lab">2016</div><div class="track"><div class="fill warm" style="width:61.3%"></div></div><div class="val">0.0979</div></div>
+        <div class="bar-row tight"><div class="lab">2020</div><div class="track"><div class="fill best" style="width:12.1%"></div></div><div class="val">0.0193</div></div>
+        <div class="bar-row tight"><div class="lab">2024</div><div class="track"><div class="fill bad" style="width:100%"></div></div><div class="val">0.1596</div></div>
+      </div>
+    </figure>
+    <figure class="chart">
+      <figcaption>全國民進黨有效票得票率（中選會彙總）</figcaption>
+      <div class="bars">
+        <div class="bar-row tight"><div class="lab">2000</div><div class="track"><div class="fill mid" style="width:68.8%"></div></div><div class="val">39.3%</div></div>
+        <div class="bar-row tight"><div class="lab">2004</div><div class="track"><div class="fill mid" style="width:87.7%"></div></div><div class="val">50.1%</div></div>
+        <div class="bar-row tight"><div class="lab">2008</div><div class="track"><div class="fill mid" style="width:72.7%"></div></div><div class="val">41.6%</div></div>
+        <div class="bar-row tight"><div class="lab">2012</div><div class="track"><div class="fill mid" style="width:79.9%"></div></div><div class="val">45.6%</div></div>
+        <div class="bar-row tight"><div class="lab">2016</div><div class="track"><div class="fill best" style="width:98.2%"></div></div><div class="val">56.1%</div></div>
+        <div class="bar-row tight"><div class="lab">2020</div><div class="track"><div class="fill best" style="width:100%"></div></div><div class="val">57.1%</div></div>
+        <div class="bar-row tight"><div class="lab">2024</div><div class="track"><div class="fill bad" style="width:70.1%"></div></div><div class="val">40.1%</div></div>
+      </div>
+    </figure>
+  </div>
+  <h3>2024 年各縣市：上屆得票減去實際民進黨得票（皆為正，即高估）</h3>
+  <figure class="chart">
+    <figcaption>最大高估在新竹市 0.205；最小亦有連江縣 0.093。沒有一縣被低估。</figcaption>
+    <div class="bars">
+      <div class="bar-row county"><div class="lab">新竹市</div><div class="track"><div class="fill bad" style="width:100%"></div></div><div class="val">0.205</div></div>
+      <div class="bar-row county"><div class="lab">桃園市</div><div class="track"><div class="fill bad" style="width:95.3%"></div></div><div class="val">0.195</div></div>
+      <div class="bar-row county"><div class="lab">新竹縣</div><div class="track"><div class="fill bad" style="width:95.1%"></div></div><div class="val">0.195</div></div>
+      <div class="bar-row county"><div class="lab">臺中市</div><div class="track"><div class="fill bad" style="width:94.6%"></div></div><div class="val">0.194</div></div>
+      <div class="bar-row county"><div class="lab">彰化縣</div><div class="track"><div class="fill bad" style="width:93.1%"></div></div><div class="val">0.191</div></div>
+      <div class="bar-row county"><div class="lab">宜蘭縣</div><div class="track"><div class="fill bad" style="width:90.6%"></div></div><div class="val">0.185</div></div>
+      <div class="bar-row county"><div class="lab">嘉義市</div><div class="track"><div class="fill bad" style="width:88.5%"></div></div><div class="val">0.181</div></div>
+      <div class="bar-row county"><div class="lab">新北市</div><div class="track"><div class="fill bad" style="width:87.6%"></div></div><div class="val">0.179</div></div>
+      <div class="bar-row county"><div class="lab">雲林縣</div><div class="track"><div class="fill bad" style="width:83.2%"></div></div><div class="val">0.170</div></div>
+      <div class="bar-row county"><div class="lab">嘉義縣</div><div class="track"><div class="fill bad" style="width:80.8%"></div></div><div class="val">0.165</div></div>
+      <div class="bar-row county"><div class="lab">臺南市</div><div class="track"><div class="fill bad" style="width:80.3%"></div></div><div class="val">0.164</div></div>
+      <div class="bar-row county"><div class="lab">苗栗縣</div><div class="track"><div class="fill warm" style="width:79.2%"></div></div><div class="val">0.162</div></div>
+      <div class="bar-row county"><div class="lab">基隆市</div><div class="track"><div class="fill warm" style="width:78.4%"></div></div><div class="val">0.161</div></div>
+      <div class="bar-row county"><div class="lab">臺北市</div><div class="track"><div class="fill warm" style="width:75.9%"></div></div><div class="val">0.155</div></div>
+      <div class="bar-row county"><div class="lab">澎湖縣</div><div class="track"><div class="fill warm" style="width:74.5%"></div></div><div class="val">0.152</div></div>
+      <div class="bar-row county"><div class="lab">南投縣</div><div class="track"><div class="fill warm" style="width:72.7%"></div></div><div class="val">0.149</div></div>
+      <div class="bar-row county"><div class="lab">屏東縣</div><div class="track"><div class="fill warm" style="width:71.6%"></div></div><div class="val">0.147</div></div>
+      <div class="bar-row county"><div class="lab">高雄市</div><div class="track"><div class="fill mid" style="width:65.2%"></div></div><div class="val">0.133</div></div>
+      <div class="bar-row county"><div class="lab">金門縣</div><div class="track"><div class="fill mid" style="width:57.4%"></div></div><div class="val">0.117</div></div>
+      <div class="bar-row county"><div class="lab">花蓮縣</div><div class="track"><div class="fill mid" style="width:54.4%"></div></div><div class="val">0.111</div></div>
+      <div class="bar-row county"><div class="lab">臺東縣</div><div class="track"><div class="fill mid" style="width:52.3%"></div></div><div class="val">0.107</div></div>
+      <div class="bar-row county"><div class="lab">連江縣</div><div class="track"><div class="fill mid" style="width:45.4%"></div></div><div class="val">0.093</div></div>
+    </div>
+  </figure>
+  <p class="caveat">若事後把實際全國擺動均勻加回各縣，MAE 會降至 0.0255；這用了 2024 年全國結果，只作解釋，不是預測模型。</p>
 </section>
 
+<section class="slide" id="polls">
+  <div class="kicker"><span class="pill ext">延伸</span>　07　已核對的全國民調擺動</div>
+  <h2>已核對四屆平均 0.0358；2024 年大幅改善，但 2020 年輸給 Prev。</h2>
+  <p class="caption">方法是把選前全國已核對民調相對上屆全國得票的擺動，均勻加到各縣上屆得票。本節只報已核對序列。這不是核心結果，不能寫進核心 MAE 主表。</p>
+  <div class="stat-row">
+    <div class="stat"><div class="num">0.0793</div><div class="lbl">台灣 Prev 四屆平均（核心鎖定）</div></div>
+    <div class="stat"><div class="num best">0.0358</div><div class="lbl">已核對民調擺動　四屆平均</div></div>
+    <div class="stat"><div class="num best">0.0272</div><div class="lbl">2024 年民調擺動 MAE</div></div>
+    <div class="stat"><div class="num bad">0.0699</div><div class="lbl">2020 年民調擺動 MAE（輸給 0.0193）</div></div>
+  </div>
+  <figure class="chart">
+    <figcaption>台灣　PreviousShare 對已核對 UniformPollSwing（按年 MAE；各年共用同一橫軸，最大為 2024 年 Prev 0.1596）</figcaption>
+    <div class="pair-year"><div class="yr">2012</div>
+      <div class="bar-row"><div class="lab">Prev</div><div class="track"><div class="fill prev" style="width:25.2%"></div></div><div class="val">0.0402</div></div>
+      <div class="bar-row"><div class="lab">民調擺動</div><div class="track"><div class="fill poll" style="width:16.8%"></div></div><div class="val">0.0268</div></div>
+    </div>
+    <div class="pair-year"><div class="yr">2016</div>
+      <div class="bar-row"><div class="lab">Prev</div><div class="track"><div class="fill prev" style="width:61.3%"></div></div><div class="val">0.0979</div></div>
+      <div class="bar-row"><div class="lab">民調擺動</div><div class="track"><div class="fill poll" style="width:12.2%"></div></div><div class="val">0.0194</div></div>
+    </div>
+    <div class="pair-year"><div class="yr">2020　民調擺動較差</div>
+      <div class="bar-row"><div class="lab">Prev</div><div class="track"><div class="fill prev" style="width:12.1%"></div></div><div class="val">0.0193</div></div>
+      <div class="bar-row"><div class="lab">民調擺動</div><div class="track"><div class="fill bad" style="width:43.8%"></div></div><div class="val">0.0699</div></div>
+    </div>
+    <div class="pair-year"><div class="yr">2024　民調擺動大幅修正基準失準</div>
+      <div class="bar-row"><div class="lab">Prev</div><div class="track"><div class="fill bad" style="width:100%"></div></div><div class="val">0.1596</div></div>
+      <div class="bar-row"><div class="lab">民調擺動</div><div class="track"><div class="fill poll" style="width:17.0%"></div></div><div class="val">0.0272</div></div>
+    </div>
+  </figure>
+  <p class="caveat">2020 年已點名民調平均約 64.2%，高於實際 57.1%，所以均勻擺動會把各縣推離真實結果。美國已核對四屆平均僅由 0.0345 降至 0.0338，改善很有限。本頁不使用舊報告中未經核對的平均數字。</p>
+  <details>
+    <summary>美國按年（補充）與其他延伸簡記</summary>
+    <div class="inner">
+      <p>美國 UniformPollSwing（已核對）：2012 年 0.0249（Prev 0.0343）；2016 年 0.0680（Prev 0.0661，略差）；2020 年 0.0302（Prev 0.0189，較差）；2024 年 0.0121（Prev 0.0187）。平台新聞與議題聲量沒有穩定勝過民調。相對上屆改變、出口民調組成核對屬經驗補充，不是核心表。</p>
+    </div>
+  </details>
+</section>
+
+<section class="slide" id="age">
+  <div class="kicker"><span class="pill ext">延伸</span>　08　人口年齡結構</div>
+  <h2>真實年齡結構有地區相關，但 OOT 預測仍打不贏 Prev。</h2>
+  <p class="caption">台灣近年較老化的縣市，民進黨得票較高，方向與常見個人層印象相反，且受金門、連江影響。美國則是 65 歲以上份額較高的郡，民主黨兩黨得票較低。這些都是地區相關，不是個人如何投票。</p>
+  <div class="grid-2">
+    <figure class="chart">
+      <figcaption>台灣延伸　平均 MAE（20 歲以上年齡帶；不是核心表）</figcaption>
+      <div class="bars">
+        <div class="bar-row"><div class="lab">Prev</div><div class="track"><div class="fill best" style="width:57.3%"></div></div><div class="val">0.0793</div></div>
+        <div class="bar-row"><div class="lab">Prev＋年齡 Ridge</div><div class="track"><div class="fill warm" style="width:88.5%"></div></div><div class="val">0.1226</div></div>
+        <div class="bar-row"><div class="lab">僅年齡 Ridge</div><div class="track"><div class="fill bad" style="width:100%"></div></div><div class="val">0.1386</div></div>
+      </div>
+    </figure>
+    <figure class="chart">
+      <figcaption>美國延伸　平均 MAE（20 歲以上年齡帶；不是核心表）</figcaption>
+      <div class="bars">
+        <div class="bar-row"><div class="lab">Prev</div><div class="track"><div class="fill best" style="width:28.0%"></div></div><div class="val">0.0345</div></div>
+        <div class="bar-row"><div class="lab">Prev＋年齡 Ridge</div><div class="track"><div class="fill warm" style="width:37.3%"></div></div><div class="val">0.0460</div></div>
+        <div class="bar-row"><div class="lab">僅年齡 Ridge</div><div class="track"><div class="fill bad" style="width:100%"></div></div><div class="val">0.1234</div></div>
+      </div>
+    </figure>
+  </div>
+  <p class="caveat">唯一可提的單屆例外：美國 2024 年在同一 3,104 郡上，Prev＋年齡 MAE 0.0160，略低於當年 Prev 0.0187；但 2012、2020 年加入年齡後誤差上升，四屆平均仍是 Prev 較低。台灣每一屆都是 Prev 最準。</p>
+  <details>
+    <summary>假想／演示的組成效應（與上面的實證分開）</summary>
+    <div class="inner">
+      <p>另有一份清楚標明「假想／演示」的練習：用作者設定的假設年齡傾向，乘以真實年齡份額，只為說明「如果人人按年齡傾向投票，組成會如何移動預測」。假設數字不是民調，也不是本專案估計，不能與本節相關、OOT 或核心 MAE 混報。</p>
+    </div>
+  </details>
+</section>
+
+<section class="slide" id="sentiment">
+  <div class="kicker"><span class="pill ext">延伸</span>　09　社交媒體情緒（回應老師的媒體要求）</div>
+  <h2>全國小樣本可作延伸，但不能進入核心，也不能解釋誰贏縣市。</h2>
+  <p class="caption">對外鎖定的主數字，只來自 2020／2024 試點 506 則帖文。四場中三場陣營情緒差與全國勝方同向，但台灣 2024 年反向。X 樣本不是民意；極性不是得票率。</p>
+  <figure class="chart">
+    <figcaption>主試點陣營情緒差（綠營／民主減藍營／共和；506 則。此圖不得用擴充或 30 日數字覆寫）</figcaption>
+    <div>
+      <div class="signed"><div class="lab" style="text-align:right;font-size:.88rem;">台灣 2020　<span class="tag ok">同向</span></div><div class="axis"><div class="posbar" style="width:4.5%"></div></div><div class="val">+0.0109</div></div>
+      <div class="signed"><div class="lab" style="text-align:right;font-size:.88rem;">台灣 2024　<span class="tag no">反向</span></div><div class="axis"><div class="negbar" style="width:10.6%"></div></div><div class="val">−0.0257</div></div>
+      <div class="signed"><div class="lab" style="text-align:right;font-size:.88rem;">美國 2020　<span class="tag ok">同向</span></div><div class="axis"><div class="posbar" style="width:50%"></div></div><div class="val">+0.1211</div></div>
+      <div class="signed"><div class="lab" style="text-align:right;font-size:.88rem;">美國 2024　<span class="tag ok">同向</span></div><div class="axis"><div class="negbar" style="width:30.8%"></div></div><div class="val">−0.0747</div></div>
+    </div>
+  </figure>
+  <p class="mini">美國 2024 年差為負，與共和黨勝選同向（民主相對較負）。台灣 2024 年差為負，但民進黨仍然勝出，故為反向。橫軸以美國 2020 的 +0.1211 為最大絕對值。</p>
+  <h3>政黨與候選人要分開看</h3>
+  <p class="caption">當地 30 日視窗、已去掉新聞電訊稿、官方評分器。美國候選人討論通常比黨名更正面；台灣 2024 年候選人亦比黨名略正，但整體仍偏負。</p>
+  <div class="grid-2">
+    <figure class="chart">
+      <figcaption>美國 2024</figcaption>
+      <div class="signed"><div class="lab" style="text-align:right;font-size:.88rem;">Harris</div><div class="axis"><div class="posbar" style="width:50%"></div></div><div class="val">+0.164</div></div>
+      <div class="signed"><div class="lab" style="text-align:right;font-size:.88rem;">Democrats</div><div class="axis"><div class="negbar" style="width:6.1%"></div></div><div class="val">−0.020</div></div>
+      <div class="signed"><div class="lab" style="text-align:right;font-size:.88rem;">Trump</div><div class="axis"><div class="posbar" style="width:46.8%"></div></div><div class="val">+0.154</div></div>
+      <div class="signed"><div class="lab" style="text-align:right;font-size:.88rem;">Republicans</div><div class="axis"><div class="posbar" style="width:1.2%"></div></div><div class="val">+0.004</div></div>
+    </figure>
+    <figure class="chart">
+      <figcaption>台灣 2024（刻度以最負的 −0.754 為滿幅）</figcaption>
+      <div class="signed"><div class="lab" style="text-align:right;font-size:.88rem;">賴清德</div><div class="axis"><div class="negbar" style="width:37.2%"></div></div><div class="val">−0.561</div></div>
+      <div class="signed"><div class="lab" style="text-align:right;font-size:.88rem;">民進黨</div><div class="axis"><div class="negbar" style="width:44.9%"></div></div><div class="val">−0.677</div></div>
+      <div class="signed"><div class="lab" style="text-align:right;font-size:.88rem;">侯友宜</div><div class="axis"><div class="negbar" style="width:42.3%"></div></div><div class="val">−0.639</div></div>
+      <div class="signed"><div class="lab" style="text-align:right;font-size:.88rem;">國民黨</div><div class="axis"><div class="negbar" style="width:50%"></div></div><div class="val">−0.754</div></div>
+    </figure>
+  </div>
+  <p class="caveat">評分器助手覆核 n＝102：Pearson r 約 0.0899，符號一致率 40.2%（台灣 32.0%，美國 48.1%）。SnowNLP 常把繁體中文催票文打成很負。官方分數並未因此被替換。不能把「樣本偏負」寫成選民憤怒。</p>
+  <details>
+    <summary>2016 擴充、30 日視窗與其他限制（非主標題）</summary>
+    <div class="inner">
+      <p>2016 年另有 168 則擴充樣本，須分開標示，不取代 3／4 主結果（台灣 2016 差 −0.0276，反向；美國 2016 差 −0.0062，微弱同向）。選前 30 日與每週分箱改善了日期覆蓋，但不是每日面板，近期偏誤仍在。新聞電訊稿過濾已記錄。沒有縣市地理標籤，故不能與教育、經濟並列權重，更不能宣稱網上語氣決定哪一區勝出。</p>
+    </div>
+  </details>
+</section>
+
+<section class="slide" id="close">
+  <div class="kicker">10　限制與今日可講</div>
+  <h2>匯報可以守住的結論，以及不能過頭的句子。</h2>
+  <p class="caption">分數不靠再開新模型，而靠把已核對的結果講清楚。以下兩欄可作收束。</p>
+  <div class="split">
+    <div>
+      <h3 style="margin-top:0;color:var(--green);">今日可以講</h3>
+      <ul class="do-list">
+        <li>縣市相對結構以上屆得票最穩：台灣核心 MAE 0.0793，美國 0.0345；RF、HGB、Ridge 均未勝過此基準。</li>
+        <li>教育、經濟的預測貢獻遠小於 PreviousShare；媒體只有全國小樣本，不能並列排名。</li>
+        <li>台灣 2024 年 22 縣市全部高估民進黨，約 84% 誤差來自全國層移動。</li>
+        <li>已核對民調擺動四屆平均 0.0358；2024 年可把 MAE 降至 0.0272，但 2020 年輸給 Prev。</li>
+        <li>社交情緒填補了老師要求的媒體一環，也說明為何它不能進核心：主試點 4 場中 3 場同向，台灣 2024 反向；評分與覆核一致率約四成。</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-top:0;color:var(--red);">今日不能講</h3>
+      <ul class="not-list">
+        <li>不要說社交媒體語氣決定誰贏縣市，或把極性當成得票率。</li>
+        <li>不要說再加機器學習、空間模型或 GCN，就能在此設計上穩定打敗 Prev。</li>
+        <li>不要把未核對的舊民調平均，或擴充／30 日情緒差，當作主結果。</li>
+        <li>不要把權重、相關或生態相關寫成因果，或推論「某年齡的人投了某黨」。</li>
+        <li>不要宣稱核實民調每屆都勝過基準，或把延伸 MAE 寫進核心主表。</li>
+      </ul>
+    </div>
+  </div>
+  <details>
+    <summary>其他已做延伸（一句帶過，避免主線失焦）</summary>
+    <div class="inner">
+      <p>RQ2 空間／SGC／GCN 沒有穩定勝過 Prev；美國全郡可訓練 GCN 已暫緩，目前只有東北試點。RQ3 轉移／領域適應是方法探索，不是政治可遷移的證明。RQ4 共形區間是未校準的探索，不是產品。議題新聞與平台特徵沒有勝過民調。</p>
+    </div>
+  </details>
+  <p class="foot-src">核心鎖定來源：<code>results/family_a_county_presidential/</code>、<code>fyp_us_core/family_a_us_mean_metrics.csv</code>。因素與權重：<code>results/factor_importance_edu_econ_media/</code>、<code>results/feature_weights/</code>。2024 失準、已核對民調、人口、情緒：<code>results/extension_2024_prev_failure/</code>、<code>results/extension_poll_swing_verified/</code>、<code>results/extension_age_structure/</code>、<code>results/x_sentiment_extension/sentiment_differential_vs_winner.csv</code>。本頁只供 2026-12-02 匯報使用，離線開啟即可。</p>
+</section>
 </main>
 <script>
-
-let ttsVoice = null;
-let ttsQueue = [];
-let ttsIndex = 0;
-let ttsState = 'idle';
-let ttsRate = 0.9;
-
-const buttons = document.querySelectorAll('.nav-btn');
-const panels = document.querySelectorAll('.panel');
-function activate(id) {
-  try { ttsStop(); } catch (e) {}
-  buttons.forEach(b => b.classList.toggle('active', b.dataset.target === id));
-  panels.forEach(p => p.classList.toggle('active', p.id === id));
-  window.scrollTo(0,0);
-}
-buttons.forEach(b => b.addEventListener('click', () => activate(b.dataset.target)));
-/* overview already has class active in HTML — still call for nav highlight */
-activate('overview');
-
-let fontSize = 19;
-function changeFont(delta) {
-  fontSize = Math.max(15, Math.min(29, fontSize + delta));
-  document.documentElement.style.setProperty('--base-font', fontSize + 'px');
-}
-
-function pickCantoneseVoice() {
-  const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
-  const statusEl = document.getElementById('voiceStatus');
-  if (!voices.length) return null;
-  let v = voices.find(x => /zh[-_]?hk/i.test(x.lang) || /yue/i.test(x.lang) || /cantonese|粵語|广东话|粤语/i.test(x.name));
-  if (!v) v = voices.find(x => /zh[-_]?tw/i.test(x.lang));
-  if (!v) v = voices.find(x => /zh/i.test(x.lang));
-  if (statusEl) {
-    if (v && (/zh[-_]?hk/i.test(v.lang) || /yue/i.test(v.lang) || /cantonese|粵語|广东话|粤语/i.test(v.name))) {
-      statusEl.textContent = '使用廣東話聲音朗讀：' + v.name;
-    } else if (v) {
-      statusEl.textContent = '⚠️ 呢部裝置未有廣東話聲音，暫時用「' + v.name + '」代替朗讀。';
-    } else {
-      statusEl.textContent = '⚠️ 呢部裝置／瀏覽器未支援中文朗讀語音。';
-    }
+(function () {
+  const nav = document.getElementById("briefNav");
+  const links = [...nav.querySelectorAll("a")];
+  const ids = links.map(a => a.getAttribute("href").slice(1));
+  const sections = ids.map(id => document.getElementById(id)).filter(Boolean);
+  function setActive() {
+    const y = window.scrollY + 90;
+    let cur = sections[0];
+    for (const s of sections) { if (s.offsetTop <= y) cur = s; }
+    links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + cur.id));
   }
-  return v || null;
-}
-if (window.speechSynthesis) {
-  pickCantoneseVoice();
-  window.speechSynthesis.onvoiceschanged = () => { ttsVoice = pickCantoneseVoice(); };
-  ttsVoice = pickCantoneseVoice();
-} else {
-  const statusEl = document.getElementById('voiceStatus');
-  if (statusEl) statusEl.textContent = '⚠️ 呢個瀏覽器唔支援語音朗讀功能。';
-}
-function collectReadableElements(panel) {
-  const nodes = panel.querySelectorAll('h2, .lede, h3, .note, li, figcaption, .stat-card');
-  return Array.from(nodes).filter(n => n.textContent.trim().length > 0);
-}
-function ttsBuildQueue() {
-  const panel = document.querySelector('.panel.active');
-  if (!panel) return [];
-  return collectReadableElements(panel);
-}
-function ttsSpeakNext() {
-  if (ttsIndex >= ttsQueue.length) { ttsState = 'idle'; updateTtsButton(); return; }
-  const el = ttsQueue[ttsIndex];
-  document.querySelectorAll('.tts-reading').forEach(n => n.classList.remove('tts-reading'));
-  el.classList.add('tts-reading');
-  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  const text = el.textContent.replace(/\s+/g, ' ').trim();
-  const utter = new SpeechSynthesisUtterance(text);
-  utter.lang = 'zh-HK';
-  if (ttsVoice) utter.voice = ttsVoice;
-  utter.rate = ttsRate;
-  utter.onend = () => { ttsIndex += 1; ttsSpeakNext(); };
-  utter.onerror = () => { ttsIndex += 1; ttsSpeakNext(); };
-  window.speechSynthesis.speak(utter);
-}
-function ttsToggle() {
-  if (!window.speechSynthesis) return;
-  if (ttsState === 'idle') {
-    ttsQueue = ttsBuildQueue(); ttsIndex = 0; ttsState = 'playing'; updateTtsButton();
-    window.speechSynthesis.cancel(); ttsSpeakNext();
-  } else if (ttsState === 'playing') {
-    window.speechSynthesis.pause(); ttsState = 'paused'; updateTtsButton();
-  } else if (ttsState === 'paused') {
-    window.speechSynthesis.resume(); ttsState = 'playing'; updateTtsButton();
-  }
-}
-function ttsStop() {
-  if (window.speechSynthesis) window.speechSynthesis.cancel();
-  ttsState = 'idle'; ttsIndex = 0;
-  document.querySelectorAll('.tts-reading').forEach(n => n.classList.remove('tts-reading'));
-  updateTtsButton();
-}
-function ttsToggleSpeed() {
-  const btn = document.getElementById('ttsSpeed');
-  if (ttsRate === 0.9) { ttsRate = 0.65; btn.textContent = '🐢 更慢朗讀中'; }
-  else if (ttsRate === 0.65) { ttsRate = 1.0; btn.textContent = '🐇 正常速度'; }
-  else { ttsRate = 0.9; btn.textContent = '🐢 慢速朗讀'; }
-}
-function updateTtsButton() {
-  const btn = document.getElementById('ttsPlay');
-  if (!btn) return;
-  if (ttsState === 'playing') btn.textContent = '⏸ 暫停朗讀';
-  else if (ttsState === 'paused') btn.textContent = '▶ 繼續朗讀';
-  else {
-    btn.textContent = '🔊 讀俾我聽';
-    document.querySelectorAll('.tts-reading').forEach(n => n.classList.remove('tts-reading'));
-  }
-}
-
+  document.addEventListener("scroll", setActive, { passive: true });
+  setActive();
+  window.fontSize = function (d) {
+    const r = document.documentElement;
+    const cur = parseFloat(getComputedStyle(r).fontSize);
+    r.style.fontSize = Math.min(24, Math.max(15, cur + d)) + "px";
+  };
+})();
 </script>
 </body>
 </html>

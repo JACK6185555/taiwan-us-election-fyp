@@ -1,0 +1,153 @@
+{
+  "core_locked_untouched": {
+    "TW": 0.0793,
+    "US": 0.0345
+  },
+  "training_support_tw_polls": {
+    "2004": 0.48112865462950827,
+    "2008": 0.34558274193891764
+  },
+  "training_support_meta": {
+    "_2004_window": 15,
+    "_2004_n": 8,
+    "_2008_window": 15,
+    "_2008_n": 13
+  },
+  "relation_to_beat_prev_residual": "Earlier beat_prev_residual used less-verified poll definitions (2020 date contamination; 2024 window missed late polls). This script supersedes those Extension poll-residual numbers; it does not change Core MAE. Directional conclusion is consistent: national poll swing can beat Prev when the national climate moves, especially TW 2024; socio/economic residuals alone do not.",
+  "means": [
+    {
+      "country": "TW",
+      "experiment": "Prev_baseline",
+      "n_years": 4,
+      "mean_mae_available_years": 0.0792648157080057,
+      "locked_prev": 0.0793,
+      "family": "Extension (not Core)",
+      "mae_2012": 0.040249295646983874,
+      "mae_2016": 0.09789898667754059,
+      "mae_2020": 0.019272789977491236,
+      "mae_2024": 0.15963819053000708
+    },
+    {
+      "country": "TW",
+      "experiment": "Residual_on_Prev__lag_econ_only",
+      "n_years": 1,
+      "mean_mae_available_years": 0.1480184760635987,
+      "locked_prev": 0.0793,
+      "family": "Extension (not Core)",
+      "mae_2012": NaN,
+      "mae_2016": NaN,
+      "mae_2020": NaN,
+      "mae_2024": 0.1480184760635987
+    },
+    {
+      "country": "TW",
+      "experiment": "Residual_on_Prev__poll_swing",
+      "n_years": 4,
+      "mean_mae_available_years": 0.0427993101795411,
+      "locked_prev": 0.0793,
+      "family": "Extension (not Core)",
+      "mae_2012": 0.004669894453329414,
+      "mae_2016": 0.016453282565271357,
+      "mae_2020": 0.07088963525944414,
+      "mae_2024": 0.07918442844011947
+    },
+    {
+      "country": "TW",
+      "experiment": "Residual_on_Prev__poll_swing_plus_lag_econ",
+      "n_years": 1,
+      "mean_mae_available_years": 0.1480184760635987,
+      "locked_prev": 0.0793,
+      "family": "Extension (not Core)",
+      "mae_2012": NaN,
+      "mae_2016": NaN,
+      "mae_2020": NaN,
+      "mae_2024": 0.1480184760635987
+    },
+    {
+      "country": "TW",
+      "experiment": "UniformPollSwing_verified",
+      "n_years": 4,
+      "mean_mae_available_years": 0.0358275,
+      "locked_prev": 0.0793,
+      "family": "Extension (not Core)",
+      "mae_2012": 0.026822,
+      "mae_2016": 0.019374,
+      "mae_2020": 0.069932,
+      "mae_2024": 0.027182
+    },
+    {
+      "country": "US",
+      "experiment": "Prev_baseline",
+      "n_years": 4,
+      "mean_mae_available_years": 0.0344840787865907,
+      "locked_prev": 0.0345,
+      "family": "Extension (not Core)",
+      "mae_2012": 0.03427392382730474,
+      "mae_2016": 0.06605150837187006,
+      "mae_2020": 0.01891406968260249,
+      "mae_2024": 0.018696813264585496
+    },
+    {
+      "country": "US",
+      "experiment": "Residual_on_Prev__lag_econ_only",
+      "n_years": 4,
+      "mean_mae_available_years": 0.04406764898729205,
+      "locked_prev": 0.0345,
+      "family": "Extension (not Core)",
+      "mae_2012": 0.06527938602722712,
+      "mae_2016": 0.0686752442223279,
+      "mae_2020": 0.02834157142580639,
+      "mae_2024": 0.013974394273806789
+    },
+    {
+      "country": "US",
+      "experiment": "Residual_on_Prev__poll_swing",
+      "n_years": 3,
+      "mean_mae_available_years": 0.05253248725195756,
+      "locked_prev": 0.0345,
+      "family": "Extension (not Core)",
+      "mae_2012": NaN,
+      "mae_2016": 0.04688480123325386,
+      "mae_2020": 0.08914844339525127,
+      "mae_2024": 0.021564217127367558
+    },
+    {
+      "country": "US",
+      "experiment": "Residual_on_Prev__poll_swing_plus_lag_econ",
+      "n_years": 3,
+      "mean_mae_available_years": 0.05368282205651733,
+      "locked_prev": 0.0345,
+      "family": "Extension (not Core)",
+      "mae_2012": NaN,
+      "mae_2016": 0.04428035114861567,
+      "mae_2020": 0.07941735824830187,
+      "mae_2024": 0.03735075677263444
+    },
+    {
+      "country": "US",
+      "experiment": "UniformPollSwing_verified",
+      "n_years": 4,
+      "mean_mae_available_years": 0.03380575,
+      "locked_prev": 0.0345,
+      "family": "Extension (not Core)",
+      "mae_2012": 0.024871,
+      "mae_2016": 0.067993,
+      "mae_2020": 0.030211,
+      "mae_2024": 0.012148
+    }
+  ],
+  "TW_2024": {
+    "Prev_baseline": 0.15963819053000708,
+    "Residual_on_Prev__poll_swing": 0.07918442844011947,
+    "Residual_on_Prev__poll_swing_plus_lag_econ": 0.1480184760635987,
+    "Residual_on_Prev__lag_econ_only": 0.1480184760635987,
+    "UniformPollSwing_verified": 0.027182
+  },
+  "US_2024": {
+    "Prev_baseline": 0.018696813264585496,
+    "Residual_on_Prev__poll_swing": 0.021564217127367558,
+    "Residual_on_Prev__poll_swing_plus_lag_econ": 0.03735075677263444,
+    "Residual_on_Prev__lag_econ_only": 0.013974394273806789,
+    "UniformPollSwing_verified": 0.012148
+  }
+}

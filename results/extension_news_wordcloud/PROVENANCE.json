@@ -1,0 +1,682 @@
+{
+  "title": "Extension: public news-media keywords and word clouds by party and candidate",
+  "not_core": true,
+  "family_a_locked_maes_untouched": true,
+  "retrieved_at_asia_hong_kong": "2026-12-01T20:52:34+08:00",
+  "timezone_note": "All retrieval timestamps are Asia/Hong_Kong (UTC+8). TW article dates filtered on Asia/Taipei calendar; US on America/New_York calendar.",
+  "windows": {
+    "TW2024": {
+      "start": "2023-12-01",
+      "end": "2024-01-12",
+      "local_tz": "Asia/Taipei",
+      "label": "2023-12-01～2024-01-12（台灣時間，選前）",
+      "election_day": "2024-01-13"
+    },
+    "US2024": {
+      "start": "2024-10-01",
+      "end": "2024-11-05",
+      "local_tz": "America/New_York",
+      "label": "2024-10-01～2024-11-05（美國東部時間）",
+      "election_day": "2024-11-05"
+    }
+  },
+  "sources_working": {
+    "primary": "Internet Archive Wayback Machine snapshots of official/public outlet RSS feeds (CDX API + id_ original XML).",
+    "cdx_api": "https://web.archive.org/cdx/search/cdx",
+    "wayback_raw_pattern": "https://web.archive.org/web/{timestamp}id_/{original}",
+    "collected_fields": [
+      "title",
+      "snippet_truncated_to_400_chars",
+      "url",
+      "outlet",
+      "published",
+      "feed_url",
+      "wayback_url",
+      "retrieved_at_hk"
+    ],
+    "no_full_article_body": true,
+    "not_x_posts": true,
+    "contrast_existing_extension_issue_news": "data/extension_issue_news/ is X public-search posts, not news articles. GDELT 429 failed 2026-10-30. results/x_sentiment_extension/newswire_flags.csv flags some X posts as newswire accounts; that remains an X corpus."
+  },
+  "gdelt": {
+    "api": "https://api.gdeltproject.org/api/v2/doc/doc",
+    "note": "A recent-window ArtList (timespan=7d) returned HTTP 200 on 2026-12-01, confirming the API is up. Official docs: ArtList is limited to roughly the last 3 months, which excludes the 2024 election windows. A single historical ArtList call for 2023-12-01..2024-01-12 returned HTTP 429; no further GDELT requests were issued in this script (no hammering). Timeline modes can go back to 2017 but do not provide headlines for word clouds. ngrams were not used (not document-level, cannot split cleanly by candidate vs party).",
+    "historical_artlist_status": "HTTP 429 on 2026-12-01 (Asia/Hong_Kong); not retried",
+    "recent_artlist_status": "HTTP 200 on 2026-12-01 for timespan=7d (outside the FYP windows; not used as the corpus)",
+    "used_in_corpus": false
+  },
+  "feeds_collected": [
+    {
+      "feed": "https://news.ltn.com.tw/rss/politics.xml",
+      "outlet": "自由時報",
+      "window": "TW2024",
+      "n_snapshots": 48
+    },
+    {
+      "feed": "https://news.ltn.com.tw/rss/all.xml",
+      "outlet": "自由時報",
+      "window": "TW2024",
+      "n_snapshots": 53
+    },
+    {
+      "feed": "https://feeds.feedburner.com/ettoday/news",
+      "outlet": "ETtoday",
+      "window": "TW2024",
+      "n_snapshots": 32
+    },
+    {
+      "feed": "https://news.pts.org.tw/xml/newsfeed.xml",
+      "outlet": "公視新聞",
+      "window": "TW2024",
+      "n_snapshots": 3
+    },
+    {
+      "feed": "https://www.taipeitimes.com/xml/index.rss",
+      "outlet": "Taipei Times",
+      "window": "TW2024",
+      "n_snapshots": 6
+    },
+    {
+      "feed": "https://feeds.feedburner.com/rsscna/engnews",
+      "outlet": "中央社 Focus Taiwan（英文）",
+      "window": "TW2024",
+      "n_snapshots": 2
+    },
+    {
+      "feed": "https://www.storm.mg/feeds",
+      "outlet": "風傳媒",
+      "window": "TW2024",
+      "n_snapshots": 1
+    },
+    {
+      "feed": "https://www.newtalk.tw/rss",
+      "outlet": "新頭殼",
+      "window": "TW2024",
+      "n_snapshots": 1
+    },
+    {
+      "feed": "https://tw.news.yahoo.com/rss/politics",
+      "outlet": "Yahoo奇摩新聞",
+      "window": "TW2024",
+      "n_snapshots": 1
+    },
+    {
+      "feed": "https://www.cbsnews.com/latest/rss/politics",
+      "outlet": "CBS News",
+      "window": "US2024",
+      "n_snapshots": 185
+    },
+    {
+      "feed": "https://feeds.npr.org/1014/rss.xml",
+      "outlet": "NPR Politics",
+      "window": "US2024",
+      "n_snapshots": 132
+    },
+    {
+      "feed": "https://thehill.com/news/feed/",
+      "outlet": "The Hill",
+      "window": "US2024",
+      "n_snapshots": 78
+    },
+    {
+      "feed": "http://feeds.washingtonpost.com/rss/politics",
+      "outlet": "Washington Post",
+      "window": "US2024",
+      "n_snapshots": 73
+    },
+    {
+      "feed": "https://rss.nytimes.com/services/xml/rss/nyt/Politics.xml",
+      "outlet": "New York Times",
+      "window": "US2024",
+      "n_snapshots": 26
+    },
+    {
+      "feed": "https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml",
+      "outlet": "BBC News (US & Canada)",
+      "window": "US2024",
+      "n_snapshots": 21
+    },
+    {
+      "feed": "https://abcnews.go.com/abcnews/politicsheadlines",
+      "outlet": "ABC News",
+      "window": "US2024",
+      "n_snapshots": 8
+    },
+    {
+      "feed": "https://moxie.foxnews.com/google-publisher/politics.xml",
+      "outlet": "Fox News",
+      "window": "US2024",
+      "n_snapshots": 24,
+      "supplemental": true,
+      "downloads_ok": 24,
+      "skipped_existing": 0,
+      "failed": 0,
+      "new_headlines": 284
+    },
+    {
+      "feed": "https://rss.politico.com/politics-news.xml",
+      "outlet": "Politico",
+      "window": "US2024",
+      "n_snapshots": 1,
+      "supplemental": true,
+      "downloads_ok": 1,
+      "skipped_existing": 0,
+      "failed": 0,
+      "new_headlines": 14
+    }
+  ],
+  "feeds_probed_no_or_extra": [
+    {
+      "window": "TW2024",
+      "url": "https://feeds.feedburner.com/rsscna/politics",
+      "label": "中央社政治 RSS",
+      "n_snapshots": 0
+    },
+    {
+      "window": "TW2024",
+      "url": "https://feeds.feedburner.com/rsscna/mainland",
+      "label": "中央社兩岸 RSS",
+      "n_snapshots": 0
+    },
+    {
+      "window": "TW2024",
+      "url": "https://www.cna.com.tw/rss/aipl.xml",
+      "label": "中央社舊 aipl.xml",
+      "n_snapshots": 0
+    },
+    {
+      "window": "TW2024",
+      "url": "https://udn.com/rssfeed/news/2/6638",
+      "label": "聯合新聞網政治 RSS",
+      "n_snapshots": 0
+    },
+    {
+      "window": "TW2024",
+      "url": "https://www.chinatimes.com/rss/politic.xml",
+      "label": "中國時報政治 RSS",
+      "n_snapshots": 0
+    },
+    {
+      "window": "TW2024",
+      "url": "https://focustaiwan.tw/rss",
+      "label": "Focus Taiwan /rss",
+      "n_snapshots": 0
+    },
+    {
+      "window": "US2024",
+      "url": "http://feeds.foxnews.com/foxnews/politics",
+      "label": "Fox News politics RSS",
+      "n_snapshots": 0
+    },
+    {
+      "window": "US2024",
+      "url": "https://moxie.foxnews.com/google-publisher/politics.xml",
+      "label": "Fox News moxie politics",
+      "n_snapshots": 24
+    },
+    {
+      "window": "US2024",
+      "url": "https://apnews.com/index.rss",
+      "label": "AP News index RSS",
+      "n_snapshots": 0
+    },
+    {
+      "window": "US2024",
+      "url": "https://rss.politico.com/politics-news.xml",
+      "label": "Politico politics RSS",
+      "n_snapshots": 1
+    }
+  ],
+  "downloads": {
+    "ok": 668,
+    "skipped_existing": 0,
+    "failed": 2
+  },
+  "method": {
+    "co_mention_rule": "Party and candidate are independent axes. On each axis, a headline goes to a single-entity cloud only if exactly one entity on that axis is named (including listed name variants). If two or more entities on the same axis are named, the headline is excluded from those single-entity clouds and placed in an explicit CO_MENTION bucket for that axis. Naming 賴清德 does not assign 民進黨 unless the party (or DPP / Democratic Progressive Party, etc.) is also named.",
+    "name_variants": "See data/extension_news_wordcloud/name_dictionary.json",
+    "keywords": "Chinese: jieba (dict.txt.big + custom name/party dictionary) with stopwords and tokens of length < 2 removed. English: alphabetic tokens, length >= 3, English stopwords + generic election-process boilerplate removed. Default word clouds DROP that entity's own name variants so issue words can surface.",
+    "text_used": "title + truncated RSS snippet (max 400 chars, HTML stripped). Not full article body.",
+    "dedupe": "Canonical URL (scheme/host/path) within each country-year window, else title+local date."
+  },
+  "limits": [
+    "Headline + short RSS snippet is not the full article body.",
+    "Outlet mix is whatever public RSS was archived in the window — not a balanced media sample.",
+    "Word frequency is not causal, not a guide to attracting swing voters, and not a Core feature weight.",
+    "News-media wording is not public opinion or voter sentiment.",
+    "Do not treat two-party Core vote share as a news metric.",
+    "Modest pilot: RSS snapshots miss items that rotated out between crawls."
+  ],
+  "failures": [
+    {
+      "retrieved_at_hk": "2026-12-01T20:15:32+08:00",
+      "step": "not_rss",
+      "url": "https://web.archive.org/web/20231220202912id_/https://www.storm.mg/feeds",
+      "error": "response did not look like RSS/Atom"
+    },
+    {
+      "retrieved_at_hk": "2026-12-01T20:15:37+08:00",
+      "step": "not_rss",
+      "url": "https://web.archive.org/web/20231220202908id_/https://newtalk.tw/rss",
+      "error": "response did not look like RSS/Atom"
+    }
+  ],
+  "outputs": {
+    "headlines_path": "/workspace/taiwan-us-election-fyp-push/data/extension_news_wordcloud/headlines.csv",
+    "keywords_path": "/workspace/taiwan-us-election-fyp-push/results/extension_news_wordcloud/keywords_by_entity.csv",
+    "stats_path": "/workspace/taiwan-us-election-fyp-push/results/extension_news_wordcloud/entity_headline_counts.csv",
+    "clouds": [
+      {
+        "entity": "賴清德",
+        "axis": "candidate",
+        "window": "TW2024",
+        "path": "/workspace/taiwan-us-election-fyp-push/results/extension_news_wordcloud/TW2024_candidate_賴清德.png",
+        "n": 548
+      },
+      {
+        "entity": "侯友宜",
+        "axis": "candidate",
+        "window": "TW2024",
+        "path": "/workspace/taiwan-us-election-fyp-push/results/extension_news_wordcloud/TW2024_candidate_侯友宜.png",
+        "n": 407
+      },
+      {
+        "entity": "柯文哲",
+        "axis": "candidate",
+        "window": "TW2024",
+        "path": "/workspace/taiwan-us-election-fyp-push/results/extension_news_wordcloud/TW2024_candidate_柯文哲.png",
+        "n": 338
+      },
+      {
+        "entity": "CO_MENTION",
+        "axis": "candidate",
+        "window": "TW2024",
+        "path": "/workspace/taiwan-us-election-fyp-push/results/extension_news_wordcloud/TW2024_candidate_CO_MENTION.png",
+        "n": 408
+      },
+      {
+        "entity": "民進黨",
+        "axis": "party",
+        "window": "TW2024",
+        "path": "/workspace/taiwan-us-election-fyp-push/results/extension_news_wordcloud/TW2024_party_民進黨.png",
+        "n": 775
+      },
+      {
+        "entity": "國民黨",
+        "axis": "party",
+        "window": "TW2024",
+        "path": "/workspace/taiwan-us-election-fyp-push/results/extension_news_wordcloud/TW2024_party_國民黨.png",
+        "n": 540
+      },
+      {
+        "entity": "民眾黨",
+        "axis": "party",
+        "window": "TW2024",
+        "path": "/workspace/taiwan-us-election-fyp-push/results/extension_news_wordcloud/TW2024_party_民眾黨.png",
+        "n": 257
+      },
+      {
+        "entity": "CO_MENTION",
+        "axis": "party",
+        "window": "TW2024",
+        "path": "/workspace/taiwan-us-election-fyp-push/results/extension_news_wordcloud/TW2024_party_CO_MENTION.png",
+        "n": 1138
+      },
+      {
+        "entity": "Kamala Harris",
+        "axis": "candidate",
+        "window": "US2024",
+        "path": "/workspace/taiwan-us-election-fyp-push/results/extension_news_wordcloud/US2024_candidate_Kamala_Harris.png",
+        "n": 242
+      },
+      {
+        "entity": "Donald Trump",
+        "axis": "candidate",
+        "window": "US2024",
+        "path": "/workspace/taiwan-us-election-fyp-push/results/extension_news_wordcloud/US2024_candidate_Donald_Trump.png",
+        "n": 487
+      },
+      {
+        "entity": "CO_MENTION",
+        "axis": "candidate",
+        "window": "US2024",
+        "path": "/workspace/taiwan-us-election-fyp-push/results/extension_news_wordcloud/US2024_candidate_CO_MENTION.png",
+        "n": 369
+      },
+      {
+        "entity": "Democratic Party",
+        "axis": "party",
+        "window": "US2024",
+        "path": "/workspace/taiwan-us-election-fyp-push/results/extension_news_wordcloud/US2024_party_Democratic_Party.png",
+        "n": 99
+      },
+      {
+        "entity": "Republican Party",
+        "axis": "party",
+        "window": "US2024",
+        "path": "/workspace/taiwan-us-election-fyp-push/results/extension_news_wordcloud/US2024_party_Republican_Party.png",
+        "n": 265
+      },
+      {
+        "entity": "CO_MENTION",
+        "axis": "party",
+        "window": "US2024",
+        "path": "/workspace/taiwan-us-election-fyp-push/results/extension_news_wordcloud/US2024_party_CO_MENTION.png",
+        "n": 48
+      }
+    ],
+    "summary": {
+      "n_headlines_total": 7955,
+      "by_window": {
+        "TW2024": {
+          "n_headlines": 5537,
+          "n_outlets": 6,
+          "outlets": [
+            "ETtoday",
+            "Taipei Times",
+            "Yahoo奇摩新聞",
+            "中央社 Focus Taiwan（英文）",
+            "公視新聞",
+            "自由時報"
+          ],
+          "date_min": "2023-12-01",
+          "date_max": "2024-01-12",
+          "candidate_buckets": {
+            "none": 3836,
+            "single": 1293,
+            "co_mention": 408
+          },
+          "party_buckets": {
+            "none": 2827,
+            "single": 1572,
+            "co_mention": 1138
+          },
+          "n_candidate_single": {
+            "賴清德": 548,
+            "侯友宜": 407,
+            "柯文哲": 338
+          },
+          "n_party_single": {
+            "民進黨": 775,
+            "國民黨": 540,
+            "民眾黨": 257
+          },
+          "n_candidate_co": 408,
+          "n_party_co": 1138
+        },
+        "US2024": {
+          "n_headlines": 2418,
+          "n_outlets": 9,
+          "outlets": [
+            "ABC News",
+            "BBC News (US & Canada)",
+            "CBS News",
+            "Fox News",
+            "NPR Politics",
+            "New York Times",
+            "Politico",
+            "The Hill",
+            "Washington Post"
+          ],
+          "date_min": "2024-10-01",
+          "date_max": "2024-11-05",
+          "candidate_buckets": {
+            "none": 1320,
+            "single": 729,
+            "co_mention": 369
+          },
+          "party_buckets": {
+            "none": 2006,
+            "single": 364,
+            "co_mention": 48
+          },
+          "n_candidate_single": {
+            "Donald Trump": 487,
+            "Kamala Harris": 242
+          },
+          "n_party_single": {
+            "Republican Party": 265,
+            "Democratic Party": 99
+          },
+          "n_candidate_co": 369,
+          "n_party_co": 48
+        }
+      },
+      "by_outlet": [
+        {
+          "window_id": "TW2024",
+          "outlet": "ETtoday",
+          "n": 1592
+        },
+        {
+          "window_id": "TW2024",
+          "outlet": "Taipei Times",
+          "n": 294
+        },
+        {
+          "window_id": "TW2024",
+          "outlet": "Yahoo奇摩新聞",
+          "n": 30
+        },
+        {
+          "window_id": "TW2024",
+          "outlet": "中央社 Focus Taiwan（英文）",
+          "n": 82
+        },
+        {
+          "window_id": "TW2024",
+          "outlet": "公視新聞",
+          "n": 75
+        },
+        {
+          "window_id": "TW2024",
+          "outlet": "自由時報",
+          "n": 3464
+        },
+        {
+          "window_id": "US2024",
+          "outlet": "ABC News",
+          "n": 192
+        },
+        {
+          "window_id": "US2024",
+          "outlet": "BBC News (US & Canada)",
+          "n": 162
+        },
+        {
+          "window_id": "US2024",
+          "outlet": "CBS News",
+          "n": 628
+        },
+        {
+          "window_id": "US2024",
+          "outlet": "Fox News",
+          "n": 284
+        },
+        {
+          "window_id": "US2024",
+          "outlet": "NPR Politics",
+          "n": 320
+        },
+        {
+          "window_id": "US2024",
+          "outlet": "New York Times",
+          "n": 247
+        },
+        {
+          "window_id": "US2024",
+          "outlet": "Politico",
+          "n": 14
+        },
+        {
+          "window_id": "US2024",
+          "outlet": "The Hill",
+          "n": 365
+        },
+        {
+          "window_id": "US2024",
+          "outlet": "Washington Post",
+          "n": 206
+        }
+      ],
+      "entity_stats": [
+        {
+          "window_id": "TW2024",
+          "country": "TW",
+          "axis": "candidate",
+          "entity": "賴清德",
+          "bucket": "single",
+          "n_headlines": 548,
+          "n_unique_terms": 6282,
+          "source_outlets": "自由時報、ETtoday、公視新聞、中央社 Focus Taiwan（英文）、Yahoo奇摩新聞",
+          "window_label": "2023-12-01～2024-01-12（台灣時間，選前）"
+        },
+        {
+          "window_id": "TW2024",
+          "country": "TW",
+          "axis": "candidate",
+          "entity": "侯友宜",
+          "bucket": "single",
+          "n_headlines": 407,
+          "n_unique_terms": 5468,
+          "source_outlets": "自由時報、ETtoday、公視新聞、Yahoo奇摩新聞",
+          "window_label": "2023-12-01～2024-01-12（台灣時間，選前）"
+        },
+        {
+          "window_id": "TW2024",
+          "country": "TW",
+          "axis": "candidate",
+          "entity": "柯文哲",
+          "bucket": "single",
+          "n_headlines": 338,
+          "n_unique_terms": 4447,
+          "source_outlets": "自由時報、ETtoday、Taipei Times、Yahoo奇摩新聞",
+          "window_label": "2023-12-01～2024-01-12（台灣時間，選前）"
+        },
+        {
+          "window_id": "TW2024",
+          "country": "TW",
+          "axis": "candidate",
+          "entity": "CO_MENTION",
+          "bucket": "co_mention",
+          "n_headlines": 408,
+          "n_unique_terms": 4999,
+          "source_outlets": "自由時報、ETtoday、公視新聞、Yahoo奇摩新聞",
+          "window_label": "2023-12-01～2024-01-12（台灣時間，選前）"
+        },
+        {
+          "window_id": "TW2024",
+          "country": "TW",
+          "axis": "party",
+          "entity": "民進黨",
+          "bucket": "single",
+          "n_headlines": 775,
+          "n_unique_terms": 8313,
+          "source_outlets": "自由時報、ETtoday、Taipei Times、中央社 Focus Taiwan（英文）、Yahoo奇摩新聞",
+          "window_label": "2023-12-01～2024-01-12（台灣時間，選前）"
+        },
+        {
+          "window_id": "TW2024",
+          "country": "TW",
+          "axis": "party",
+          "entity": "國民黨",
+          "bucket": "single",
+          "n_headlines": 540,
+          "n_unique_terms": 6978,
+          "source_outlets": "自由時報、ETtoday、中央社 Focus Taiwan（英文）、Yahoo奇摩新聞",
+          "window_label": "2023-12-01～2024-01-12（台灣時間，選前）"
+        },
+        {
+          "window_id": "TW2024",
+          "country": "TW",
+          "axis": "party",
+          "entity": "民眾黨",
+          "bucket": "single",
+          "n_headlines": 257,
+          "n_unique_terms": 3862,
+          "source_outlets": "自由時報、ETtoday、中央社 Focus Taiwan（英文）、Yahoo奇摩新聞",
+          "window_label": "2023-12-01～2024-01-12（台灣時間，選前）"
+        },
+        {
+          "window_id": "TW2024",
+          "country": "TW",
+          "axis": "party",
+          "entity": "CO_MENTION",
+          "bucket": "co_mention",
+          "n_headlines": 1138,
+          "n_unique_terms": 10652,
+          "source_outlets": "自由時報、ETtoday、公視新聞、Taipei Times、Yahoo奇摩新聞",
+          "window_label": "2023-12-01～2024-01-12（台灣時間，選前）"
+        },
+        {
+          "window_id": "US2024",
+          "country": "US",
+          "axis": "candidate",
+          "entity": "Kamala Harris",
+          "bucket": "single",
+          "n_headlines": 242,
+          "n_unique_terms": 2002,
+          "source_outlets": "CBS News、NPR Politics、The Hill、Washington Post、New York Times、BBC News (US & Canada)、ABC News、Fox News、Politico",
+          "window_label": "2024-10-01～2024-11-05（美國東部時間）"
+        },
+        {
+          "window_id": "US2024",
+          "country": "US",
+          "axis": "candidate",
+          "entity": "Donald Trump",
+          "bucket": "single",
+          "n_headlines": 487,
+          "n_unique_terms": 3348,
+          "source_outlets": "CBS News、NPR Politics、The Hill、Washington Post、New York Times、BBC News (US & Canada)、ABC News、Fox News、Politico",
+          "window_label": "2024-10-01～2024-11-05（美國東部時間）"
+        },
+        {
+          "window_id": "US2024",
+          "country": "US",
+          "axis": "candidate",
+          "entity": "CO_MENTION",
+          "bucket": "co_mention",
+          "n_headlines": 369,
+          "n_unique_terms": 2393,
+          "source_outlets": "CBS News、NPR Politics、The Hill、Washington Post、New York Times、BBC News (US & Canada)、ABC News、Fox News",
+          "window_label": "2024-10-01～2024-11-05（美國東部時間）"
+        },
+        {
+          "window_id": "US2024",
+          "country": "US",
+          "axis": "party",
+          "entity": "Democratic Party",
+          "bucket": "single",
+          "n_headlines": 99,
+          "n_unique_terms": 1127,
+          "source_outlets": "CBS News、NPR Politics、The Hill、Washington Post、New York Times、BBC News (US & Canada)、ABC News、Fox News",
+          "window_label": "2024-10-01～2024-11-05（美國東部時間）"
+        },
+        {
+          "window_id": "US2024",
+          "country": "US",
+          "axis": "party",
+          "entity": "Republican Party",
+          "bucket": "single",
+          "n_headlines": 265,
+          "n_unique_terms": 2214,
+          "source_outlets": "CBS News、NPR Politics、The Hill、Washington Post、New York Times、BBC News (US & Canada)、ABC News、Fox News、Politico",
+          "window_label": "2024-10-01～2024-11-05（美國東部時間）"
+        },
+        {
+          "window_id": "US2024",
+          "country": "US",
+          "axis": "party",
+          "entity": "CO_MENTION",
+          "bucket": "co_mention",
+          "n_headlines": 48,
+          "n_unique_terms": 592,
+          "source_outlets": "CBS News、NPR Politics、The Hill、Washington Post、New York Times、BBC News (US & Canada)、ABC News、Fox News、Politico",
+          "window_label": "2024-10-01～2024-11-05（美國東部時間）"
+        }
+      ]
+    },
+    "font": "/tmp/NotoSansCJKtc-Regular.otf"
+  },
+  "script": "scripts/build_news_wordcloud_extension.py"
+}

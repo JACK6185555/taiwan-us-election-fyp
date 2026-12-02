@@ -1,0 +1,9 @@
+country,experiment,model,n_years,mean_mae_2012_2024,mae_2012,mae_2016,mae_2020,mae_2024,locked_prev,family
+TW,History+Poll_Ridge_verified,Ridge,3,0.085524,,0.092749,0.139389,0.024433,0.079300,Extension (not Core)
+TW,Prev_baseline,PreviousShare,4,0.079265,0.040249,0.097899,0.019273,0.159638,0.079300,Extension (not Core)
+TW,UniformPollSwing_2024_TN_benchmark,prev+national_poll_swing,4,0.035376,0.026822,0.019374,0.069932,0.025374,0.079300,Extension (not Core)
+TW,UniformPollSwing_verified,prev+national_poll_swing,4,0.035828,0.026822,0.019374,0.069932,0.027182,0.079300,Extension (not Core)
+US,History+Poll_Ridge_verified,Ridge,3,0.052560,,0.049055,0.088982,0.019643,0.034500,Extension (not Core)
+US,Prev_baseline,PreviousShare,4,0.034484,0.034274,0.066052,0.018914,0.018697,0.034500,Extension (not Core)
+US,UniformPollSwing_2024_stale538,prev+national_poll_swing,4,0.034314,0.024871,0.067993,0.030211,0.014181,0.034500,Extension (not Core)
+US,UniformPollSwing_verified,prev+national_poll_swing,4,0.033806,0.024871,0.067993,0.030211,0.012148,0.034500,Extension (not Core)

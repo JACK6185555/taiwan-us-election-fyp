@@ -1,0 +1,5 @@
+example,region_name,state_name,share_18_29,share_65plus,composition_pred,actual_dem_two_party,prev_dem_two_party
+"Madison County, Idaho (youngest)",Madison County,Idaho,0.699941,0.072306,0.536286,0.165768,0.164314
+highest 18-29 among others,Madison County,Idaho,0.699941,0.072306,0.536286,0.165768,0.164314
+"Sumter County, Florida (oldest)",Sumter County,Florida,0.060450,0.618088,0.491312,0.310942,0.318571
+"Jefferson County, Washington (old but Democratic)",Jefferson County,Washington,0.082183,0.478166,0.491528,0.734096,0.712824

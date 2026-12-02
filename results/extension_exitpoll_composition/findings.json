@@ -1,0 +1,18 @@
+{
+  "country": "US",
+  "year": 2024,
+  "n_counties": 3104,
+  "composition_mae": 0.20933858516832962,
+  "prev_mae_same_sample": 0.018683538039854685,
+  "composition_pred_min": 0.4861745688496258,
+  "composition_pred_max": 0.5362862765408729,
+  "actual_min": 0.0352733686067019,
+  "actual_max": 0.9331474556002805,
+  "corr_composition_actual": 0.3059886459951253,
+  "corr_prev_actual": 0.994975514079561,
+  "source": "CBS News / NEP exit polls via Roper Center (13 Dec 2024); two-party lean = Harris/(Harris+Trump)",
+  "not_synthetic": true,
+  "taiwan_exit_crosstab": "GAP",
+  "education_same_source_numeric_table": "GAP_this_session",
+  "family": "Extension (not Core); separate from earlier hypothetical composition demo"
+}

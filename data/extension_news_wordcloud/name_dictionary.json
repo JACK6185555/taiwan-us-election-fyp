@@ -1,0 +1,190 @@
+{
+  "TW2024": {
+    "candidates": {
+      "賴清德": {
+        "patterns": [
+          "賴清德",
+          "賴副總統",
+          "副總統賴(?:清德)?",
+          "William\\s+Lai",
+          "Lai\\s+Ching-?te",
+          "Lai\\s+Ching\\s+Te"
+        ],
+        "self_names_removed_from_cloud": [
+          "賴清德",
+          "賴副總統",
+          "副總統賴",
+          "William Lai",
+          "Lai Ching-te",
+          "Lai Ching Te",
+          "Lai Chingte",
+          "william",
+          "lai"
+        ]
+      },
+      "侯友宜": {
+        "patterns": [
+          "侯友宜",
+          "Hou\\s+Yu-?ih",
+          "Hou\\s+You-?yi",
+          "Hou\\s+Youyi",
+          "Hou\\s+Yu\\s+Yi",
+          "Hou\\s+Yu\\s+Ih"
+        ],
+        "self_names_removed_from_cloud": [
+          "侯友宜",
+          "Hou Yu-ih",
+          "Hou You-yi",
+          "Hou Youyi",
+          "Hou Yu Yi",
+          "hou"
+        ]
+      },
+      "柯文哲": {
+        "patterns": [
+          "柯文哲",
+          "柯\\s*P",
+          "柯Ｐ",
+          "Ko\\s+Wen-?je",
+          "Ko\\s+Wenje",
+          "Ko\\s+Wen\\s+Je",
+          "Mayor\\s+Ko"
+        ],
+        "self_names_removed_from_cloud": [
+          "柯文哲",
+          "柯P",
+          "柯Ｐ",
+          "柯p",
+          "Ko Wen-je",
+          "Ko Wenje",
+          "Mayor Ko",
+          "ko"
+        ]
+      }
+    },
+    "parties": {
+      "民進黨": {
+        "patterns": [
+          "民主進步黨",
+          "民進黨",
+          "\\bDPP\\b",
+          "Democratic\\s+Progressive\\s+Party"
+        ],
+        "self_names_removed_from_cloud": [
+          "民主進步黨",
+          "民進黨",
+          "DPP",
+          "Democratic Progressive Party",
+          "democratic",
+          "progressive"
+        ]
+      },
+      "國民黨": {
+        "patterns": [
+          "中國國民黨",
+          "國民黨",
+          "\\bKMT\\b",
+          "Kuo-?mintang",
+          "Kuomintang"
+        ],
+        "self_names_removed_from_cloud": [
+          "中國國民黨",
+          "國民黨",
+          "KMT",
+          "Kuomintang",
+          "Kuo-mintang",
+          "kuomintang"
+        ]
+      },
+      "民眾黨": {
+        "patterns": [
+          "台灣民眾黨",
+          "臺灣民眾黨",
+          "民眾黨",
+          "Taiwan\\s+People['’]?s\\s+Party"
+        ],
+        "self_names_removed_from_cloud": [
+          "台灣民眾黨",
+          "臺灣民眾黨",
+          "民眾黨",
+          "Taiwan People's Party",
+          "Taiwan Peoples Party",
+          "people",
+          "party"
+        ]
+      }
+    }
+  },
+  "US2024": {
+    "candidates": {
+      "Kamala Harris": {
+        "patterns": [
+          "Kamala(?:\\s+D(?:ean)?\\.?)?\\s+Harris",
+          "Vice\\s+President\\s+Harris",
+          "VP\\s+Harris",
+          "Harris-Walz",
+          "Harris/Walz",
+          "\\bHarris\\b(?!\\s+County\\b)(?!\\s+Co\\.?\\b)(?!\\s+Township\\b)"
+        ],
+        "self_names_removed_from_cloud": [
+          "kamala",
+          "harris",
+          "walz"
+        ]
+      },
+      "Donald Trump": {
+        "patterns": [
+          "Donald(?:\\s+J(?:ohn)?\\.?)?\\s+Trump",
+          "President\\s+Trump",
+          "\\bTrump\\b",
+          "Trump-Vance",
+          "Trump/Vance"
+        ],
+        "self_names_removed_from_cloud": [
+          "donald",
+          "trump",
+          "vance"
+        ]
+      }
+    },
+    "parties": {
+      "Democratic Party": {
+        "patterns": [
+          "Democratic\\s+Party",
+          "Democratic\\s+National\\s+Committee",
+          "Democratic\\s+(?:nominee|candidate|ticket|presidential|convention)",
+          "\\bDemocrats\\b",
+          "\\bDemocrat\\b",
+          "\\bDems\\b",
+          "\\bDNC\\b"
+        ],
+        "self_names_removed_from_cloud": [
+          "democratic",
+          "democrat",
+          "democrats",
+          "dems",
+          "dnc",
+          "party"
+        ]
+      },
+      "Republican Party": {
+        "patterns": [
+          "Republican\\s+Party",
+          "Republican\\s+National\\s+Committee",
+          "Republican\\s+(?:nominee|candidate|ticket|presidential|convention)",
+          "\\bRepublicans\\b",
+          "\\bRepublican\\b",
+          "\\bGOP\\b",
+          "\\bRNC\\b"
+        ],
+        "self_names_removed_from_cloud": [
+          "republican",
+          "republicans",
+          "gop",
+          "rnc",
+          "party"
+        ]
+      }
+    }
+  }
+}

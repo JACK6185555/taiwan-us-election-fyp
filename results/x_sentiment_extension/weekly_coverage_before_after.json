@@ -1,0 +1,477 @@
+[
+  {
+    "country": "TW",
+    "year": 2016,
+    "window": "2015-12-17..2016-01-15",
+    "tz": "Asia/Taipei",
+    "before_unique": 38,
+    "before_days": 3,
+    "before_day_counts": {
+      "2016-01-05": 13,
+      "2016-01-06": 8,
+      "2016-01-15": 17
+    },
+    "before_weeks": {
+      "W1": {
+        "local": "2015-12-17..2015-12-23",
+        "unique_posts": 0,
+        "days_with_posts": 0
+      },
+      "W2": {
+        "local": "2015-12-24..2015-12-30",
+        "unique_posts": 0,
+        "days_with_posts": 0
+      },
+      "W3": {
+        "local": "2015-12-31..2016-01-06",
+        "unique_posts": 21,
+        "days_with_posts": 2
+      },
+      "W4": {
+        "local": "2016-01-07..2016-01-13",
+        "unique_posts": 0,
+        "days_with_posts": 0
+      },
+      "W5": {
+        "local": "2016-01-14..2016-01-15",
+        "unique_posts": 17,
+        "days_with_posts": 1
+      }
+    },
+    "after_unique": 184,
+    "after_days": 6,
+    "after_day_counts": {
+      "2015-12-23": 31,
+      "2015-12-30": 22,
+      "2016-01-05": 13,
+      "2016-01-06": 32,
+      "2016-01-13": 42,
+      "2016-01-15": 44
+    },
+    "after_weeks": {
+      "W1": {
+        "local": "2015-12-17..2015-12-23",
+        "unique_posts": 31,
+        "days_with_posts": 1
+      },
+      "W2": {
+        "local": "2015-12-24..2015-12-30",
+        "unique_posts": 22,
+        "days_with_posts": 1
+      },
+      "W3": {
+        "local": "2015-12-31..2016-01-06",
+        "unique_posts": 45,
+        "days_with_posts": 2
+      },
+      "W4": {
+        "local": "2016-01-07..2016-01-13",
+        "unique_posts": 42,
+        "days_with_posts": 1
+      },
+      "W5": {
+        "local": "2016-01-14..2016-01-15",
+        "unique_posts": 44,
+        "days_with_posts": 1
+      }
+    }
+  },
+  {
+    "country": "TW",
+    "year": 2020,
+    "window": "2019-12-12..2020-01-10",
+    "tz": "Asia/Taipei",
+    "before_unique": 192,
+    "before_days": 10,
+    "before_day_counts": {
+      "2020-01-01": 8,
+      "2020-01-02": 6,
+      "2020-01-03": 7,
+      "2020-01-04": 2,
+      "2020-01-05": 1,
+      "2020-01-06": 3,
+      "2020-01-07": 4,
+      "2020-01-08": 3,
+      "2020-01-09": 28,
+      "2020-01-10": 130
+    },
+    "before_weeks": {
+      "W1": {
+        "local": "2019-12-12..2019-12-18",
+        "unique_posts": 0,
+        "days_with_posts": 0
+      },
+      "W2": {
+        "local": "2019-12-19..2019-12-25",
+        "unique_posts": 0,
+        "days_with_posts": 0
+      },
+      "W3": {
+        "local": "2019-12-26..2020-01-01",
+        "unique_posts": 8,
+        "days_with_posts": 1
+      },
+      "W4": {
+        "local": "2020-01-02..2020-01-08",
+        "unique_posts": 26,
+        "days_with_posts": 7
+      },
+      "W5": {
+        "local": "2020-01-09..2020-01-10",
+        "unique_posts": 158,
+        "days_with_posts": 2
+      }
+    },
+    "after_unique": 437,
+    "after_days": 13,
+    "after_day_counts": {
+      "2019-12-18": 66,
+      "2019-12-25": 63,
+      "2019-12-31": 2,
+      "2020-01-01": 54,
+      "2020-01-02": 6,
+      "2020-01-03": 7,
+      "2020-01-04": 2,
+      "2020-01-05": 1,
+      "2020-01-06": 3,
+      "2020-01-07": 4,
+      "2020-01-08": 58,
+      "2020-01-09": 28,
+      "2020-01-10": 143
+    },
+    "after_weeks": {
+      "W1": {
+        "local": "2019-12-12..2019-12-18",
+        "unique_posts": 66,
+        "days_with_posts": 1
+      },
+      "W2": {
+        "local": "2019-12-19..2019-12-25",
+        "unique_posts": 63,
+        "days_with_posts": 1
+      },
+      "W3": {
+        "local": "2019-12-26..2020-01-01",
+        "unique_posts": 56,
+        "days_with_posts": 2
+      },
+      "W4": {
+        "local": "2020-01-02..2020-01-08",
+        "unique_posts": 81,
+        "days_with_posts": 7
+      },
+      "W5": {
+        "local": "2020-01-09..2020-01-10",
+        "unique_posts": 171,
+        "days_with_posts": 2
+      }
+    }
+  },
+  {
+    "country": "TW",
+    "year": 2024,
+    "window": "2023-12-14..2024-01-12",
+    "tz": "Asia/Taipei",
+    "before_unique": 328,
+    "before_days": 4,
+    "before_day_counts": {
+      "2024-01-03": 9,
+      "2024-01-04": 35,
+      "2024-01-11": 2,
+      "2024-01-12": 282
+    },
+    "before_weeks": {
+      "W1": {
+        "local": "2023-12-14..2023-12-20",
+        "unique_posts": 0,
+        "days_with_posts": 0
+      },
+      "W2": {
+        "local": "2023-12-21..2023-12-27",
+        "unique_posts": 0,
+        "days_with_posts": 0
+      },
+      "W3": {
+        "local": "2023-12-28..2024-01-03",
+        "unique_posts": 9,
+        "days_with_posts": 1
+      },
+      "W4": {
+        "local": "2024-01-04..2024-01-10",
+        "unique_posts": 35,
+        "days_with_posts": 1
+      },
+      "W5": {
+        "local": "2024-01-11..2024-01-12",
+        "unique_posts": 284,
+        "days_with_posts": 2
+      }
+    },
+    "after_unique": 539,
+    "after_days": 7,
+    "after_day_counts": {
+      "2023-12-20": 64,
+      "2023-12-27": 57,
+      "2024-01-03": 62,
+      "2024-01-04": 35,
+      "2024-01-10": 37,
+      "2024-01-11": 2,
+      "2024-01-12": 282
+    },
+    "after_weeks": {
+      "W1": {
+        "local": "2023-12-14..2023-12-20",
+        "unique_posts": 64,
+        "days_with_posts": 1
+      },
+      "W2": {
+        "local": "2023-12-21..2023-12-27",
+        "unique_posts": 57,
+        "days_with_posts": 1
+      },
+      "W3": {
+        "local": "2023-12-28..2024-01-03",
+        "unique_posts": 62,
+        "days_with_posts": 1
+      },
+      "W4": {
+        "local": "2024-01-04..2024-01-10",
+        "unique_posts": 72,
+        "days_with_posts": 2
+      },
+      "W5": {
+        "local": "2024-01-11..2024-01-12",
+        "unique_posts": 284,
+        "days_with_posts": 2
+      }
+    }
+  },
+  {
+    "country": "US",
+    "year": 2016,
+    "window": "2016-10-09..2016-11-07",
+    "tz": "America/New_York",
+    "before_unique": 131,
+    "before_days": 2,
+    "before_day_counts": {
+      "2016-10-28": 48,
+      "2016-11-07": 83
+    },
+    "before_weeks": {
+      "W1": {
+        "local": "2016-10-09..2016-10-15",
+        "unique_posts": 0,
+        "days_with_posts": 0
+      },
+      "W2": {
+        "local": "2016-10-16..2016-10-22",
+        "unique_posts": 0,
+        "days_with_posts": 0
+      },
+      "W3": {
+        "local": "2016-10-23..2016-10-29",
+        "unique_posts": 48,
+        "days_with_posts": 1
+      },
+      "W4": {
+        "local": "2016-10-30..2016-11-05",
+        "unique_posts": 0,
+        "days_with_posts": 0
+      },
+      "W5": {
+        "local": "2016-11-06..2016-11-07",
+        "unique_posts": 83,
+        "days_with_posts": 1
+      }
+    },
+    "after_unique": 395,
+    "after_days": 6,
+    "after_day_counts": {
+      "2016-10-15": 76,
+      "2016-10-22": 78,
+      "2016-10-28": 48,
+      "2016-10-29": 32,
+      "2016-11-05": 78,
+      "2016-11-07": 83
+    },
+    "after_weeks": {
+      "W1": {
+        "local": "2016-10-09..2016-10-15",
+        "unique_posts": 76,
+        "days_with_posts": 1
+      },
+      "W2": {
+        "local": "2016-10-16..2016-10-22",
+        "unique_posts": 78,
+        "days_with_posts": 1
+      },
+      "W3": {
+        "local": "2016-10-23..2016-10-29",
+        "unique_posts": 80,
+        "days_with_posts": 2
+      },
+      "W4": {
+        "local": "2016-10-30..2016-11-05",
+        "unique_posts": 78,
+        "days_with_posts": 1
+      },
+      "W5": {
+        "local": "2016-11-06..2016-11-07",
+        "unique_posts": 83,
+        "days_with_posts": 1
+      }
+    }
+  },
+  {
+    "country": "US",
+    "year": 2020,
+    "window": "2020-10-04..2020-11-02",
+    "tz": "America/New_York",
+    "before_unique": 378,
+    "before_days": 2,
+    "before_day_counts": {
+      "2020-10-23": 44,
+      "2020-11-02": 334
+    },
+    "before_weeks": {
+      "W1": {
+        "local": "2020-10-04..2020-10-10",
+        "unique_posts": 0,
+        "days_with_posts": 0
+      },
+      "W2": {
+        "local": "2020-10-11..2020-10-17",
+        "unique_posts": 0,
+        "days_with_posts": 0
+      },
+      "W3": {
+        "local": "2020-10-18..2020-10-24",
+        "unique_posts": 44,
+        "days_with_posts": 1
+      },
+      "W4": {
+        "local": "2020-10-25..2020-10-31",
+        "unique_posts": 0,
+        "days_with_posts": 0
+      },
+      "W5": {
+        "local": "2020-11-01..2020-11-02",
+        "unique_posts": 334,
+        "days_with_posts": 1
+      }
+    },
+    "after_unique": 637,
+    "after_days": 6,
+    "after_day_counts": {
+      "2020-10-10": 75,
+      "2020-10-17": 77,
+      "2020-10-23": 44,
+      "2020-10-24": 38,
+      "2020-10-31": 69,
+      "2020-11-02": 334
+    },
+    "after_weeks": {
+      "W1": {
+        "local": "2020-10-04..2020-10-10",
+        "unique_posts": 75,
+        "days_with_posts": 1
+      },
+      "W2": {
+        "local": "2020-10-11..2020-10-17",
+        "unique_posts": 77,
+        "days_with_posts": 1
+      },
+      "W3": {
+        "local": "2020-10-18..2020-10-24",
+        "unique_posts": 82,
+        "days_with_posts": 2
+      },
+      "W4": {
+        "local": "2020-10-25..2020-10-31",
+        "unique_posts": 69,
+        "days_with_posts": 1
+      },
+      "W5": {
+        "local": "2020-11-01..2020-11-02",
+        "unique_posts": 334,
+        "days_with_posts": 1
+      }
+    }
+  },
+  {
+    "country": "US",
+    "year": 2024,
+    "window": "2024-10-06..2024-11-04",
+    "tz": "America/New_York",
+    "before_unique": 438,
+    "before_days": 2,
+    "before_day_counts": {
+      "2024-10-25": 41,
+      "2024-11-04": 397
+    },
+    "before_weeks": {
+      "W1": {
+        "local": "2024-10-06..2024-10-12",
+        "unique_posts": 0,
+        "days_with_posts": 0
+      },
+      "W2": {
+        "local": "2024-10-13..2024-10-19",
+        "unique_posts": 0,
+        "days_with_posts": 0
+      },
+      "W3": {
+        "local": "2024-10-20..2024-10-26",
+        "unique_posts": 41,
+        "days_with_posts": 1
+      },
+      "W4": {
+        "local": "2024-10-27..2024-11-02",
+        "unique_posts": 0,
+        "days_with_posts": 0
+      },
+      "W5": {
+        "local": "2024-11-03..2024-11-04",
+        "unique_posts": 397,
+        "days_with_posts": 1
+      }
+    },
+    "after_unique": 715,
+    "after_days": 6,
+    "after_day_counts": {
+      "2024-10-12": 79,
+      "2024-10-19": 76,
+      "2024-10-25": 41,
+      "2024-10-26": 41,
+      "2024-11-02": 81,
+      "2024-11-04": 397
+    },
+    "after_weeks": {
+      "W1": {
+        "local": "2024-10-06..2024-10-12",
+        "unique_posts": 79,
+        "days_with_posts": 1
+      },
+      "W2": {
+        "local": "2024-10-13..2024-10-19",
+        "unique_posts": 76,
+        "days_with_posts": 1
+      },
+      "W3": {
+        "local": "2024-10-20..2024-10-26",
+        "unique_posts": 82,
+        "days_with_posts": 2
+      },
+      "W4": {
+        "local": "2024-10-27..2024-11-02",
+        "unique_posts": 81,
+        "days_with_posts": 1
+      },
+      "W5": {
+        "local": "2024-11-03..2024-11-04",
+        "unique_posts": 397,
+        "days_with_posts": 1
+      }
+    }
+  }
+]

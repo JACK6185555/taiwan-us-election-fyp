@@ -1,0 +1,15 @@
+﻿window_id,country,axis,entity,bucket,n_headlines,n_unique_terms,source_outlets,window_label
+TW2024,TW,candidate,賴清德,single,548,6282,自由時報、ETtoday、公視新聞、中央社 Focus Taiwan（英文）、Yahoo奇摩新聞,2023-12-01～2024-01-12（台灣時間，選前）
+TW2024,TW,candidate,侯友宜,single,407,5468,自由時報、ETtoday、公視新聞、Yahoo奇摩新聞,2023-12-01～2024-01-12（台灣時間，選前）
+TW2024,TW,candidate,柯文哲,single,338,4447,自由時報、ETtoday、Taipei Times、Yahoo奇摩新聞,2023-12-01～2024-01-12（台灣時間，選前）
+TW2024,TW,candidate,CO_MENTION,co_mention,408,4999,自由時報、ETtoday、公視新聞、Yahoo奇摩新聞,2023-12-01～2024-01-12（台灣時間，選前）
+TW2024,TW,party,民進黨,single,775,8313,自由時報、ETtoday、Taipei Times、中央社 Focus Taiwan（英文）、Yahoo奇摩新聞,2023-12-01～2024-01-12（台灣時間，選前）
+TW2024,TW,party,國民黨,single,540,6978,自由時報、ETtoday、中央社 Focus Taiwan（英文）、Yahoo奇摩新聞,2023-12-01～2024-01-12（台灣時間，選前）
+TW2024,TW,party,民眾黨,single,257,3862,自由時報、ETtoday、中央社 Focus Taiwan（英文）、Yahoo奇摩新聞,2023-12-01～2024-01-12（台灣時間，選前）
+TW2024,TW,party,CO_MENTION,co_mention,1138,10652,自由時報、ETtoday、公視新聞、Taipei Times、Yahoo奇摩新聞,2023-12-01～2024-01-12（台灣時間，選前）
+US2024,US,candidate,Kamala Harris,single,242,2002,CBS News、NPR Politics、The Hill、Washington Post、New York Times、BBC News (US & Canada)、ABC News、Fox News、Politico,2024-10-01～2024-11-05（美國東部時間）
+US2024,US,candidate,Donald Trump,single,487,3348,CBS News、NPR Politics、The Hill、Washington Post、New York Times、BBC News (US & Canada)、ABC News、Fox News、Politico,2024-10-01～2024-11-05（美國東部時間）
+US2024,US,candidate,CO_MENTION,co_mention,369,2393,CBS News、NPR Politics、The Hill、Washington Post、New York Times、BBC News (US & Canada)、ABC News、Fox News,2024-10-01～2024-11-05（美國東部時間）
+US2024,US,party,Democratic Party,single,99,1127,CBS News、NPR Politics、The Hill、Washington Post、New York Times、BBC News (US & Canada)、ABC News、Fox News,2024-10-01～2024-11-05（美國東部時間）
+US2024,US,party,Republican Party,single,265,2214,CBS News、NPR Politics、The Hill、Washington Post、New York Times、BBC News (US & Canada)、ABC News、Fox News、Politico,2024-10-01～2024-11-05（美國東部時間）
+US2024,US,party,CO_MENTION,co_mention,48,592,CBS News、NPR Politics、The Hill、Washington Post、New York Times、BBC News (US & Canada)、ABC News、Fox News、Politico,2024-10-01～2024-11-05（美國東部時間）

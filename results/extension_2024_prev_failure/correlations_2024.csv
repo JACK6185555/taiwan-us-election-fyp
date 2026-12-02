@@ -1,0 +1,9 @@
+x,y,label,pearson_r,n
+prev_error,tpp_share,高估民進黨 vs 2024 民眾黨得票,0.537382,22
+prev_error,kmt_share,高估民進黨 vs 2024 國民黨得票,-0.745866,22
+prev_error,prev_DPP_vote_share,高估民進黨 vs 2020 民進黨得票,0.674527,22
+prev_error,prev_KMT_vote_share,高估民進黨 vs 2020 國民黨得票,-0.709356,22
+dpp_change,tpp_share,民進黨得票變化 vs 2024 民眾黨得票,-0.537382,22
+tpp_share,prev_DPP_vote_share,2024 民眾黨得票 vs 2020 民進黨得票,-0.214229,22
+kmt_change,tpp_share,國民黨得票變化 vs 2024 民眾黨得票,-0.431073,22
+prev_error,tpp_share,高估民進黨 vs 2024 民眾黨得票（剔除金馬）,0.708129,20

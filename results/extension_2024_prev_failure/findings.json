@@ -1,0 +1,134 @@
+{
+  "title": "Taiwan 2024 PreviousShare failure (Extension, not Core)",
+  "timezone": "Asia/Hong_Kong",
+  "panel": "data/county_panel_features_enriched_2000_2024.csv",
+  "core_locked_untouched": {
+    "TW_Prev_MAE": 0.0793,
+    "US_Prev_MAE": 0.0345,
+    "TW_Prev_MAE_by_year": {
+      "2012": 0.0402,
+      "2016": 0.0979,
+      "2020": 0.0193,
+      "2024": 0.1596
+    }
+  },
+  "recomputed_unweighted_county_MAE": {
+    "2012": 0.040249,
+    "2016": 0.097899,
+    "2020": 0.019273,
+    "2024": 0.159638
+  },
+  "national_2020": {
+    "dpp_share": 0.5713072707108764,
+    "kmt_share": 0.3861367854141056,
+    "other_share": 0.04255594387501801,
+    "dpp_votes": 8170231,
+    "kmt_votes": 5522119,
+    "other_votes": 608590,
+    "valid_votes": 14300940
+  },
+  "national_2024": {
+    "dpp_share": 0.40050307201875374,
+    "kmt_share": 0.3349000889478019,
+    "other_share": 0.2645968390334444,
+    "dpp_votes": 5586019,
+    "kmt_votes": 4671021,
+    "other_votes": 3690466,
+    "valid_votes": 13947506
+  },
+  "national_swings_2020_to_2024": {
+    "dpp": -0.17080419869212266,
+    "kmt": -0.051236696466303744,
+    "other_TPP": 0.22204089515842637
+  },
+  "2024_all_22_counties_overpredicted_DPP": true,
+  "prev_mae_2024": 0.15963819053000708,
+  "oracle_uniform_national_swing_mae": 0.025540138597465713,
+  "oracle_known_tpp_2020_split_mae": 0.03878992145308932,
+  "share_of_mae_from_national_shift": 0.8400123522280531,
+  "correlations_ecological_not_individual": {
+    "overprediction_vs_TPP": 0.5373817302151426,
+    "overprediction_vs_2020_DPP": 0.6745273305776588,
+    "overprediction_vs_TPP_ex_Kinmen_Matsu": 0.708129270143816
+  },
+  "largest_overpredictions": [
+    {
+      "region_name": "新竹市",
+      "prev_error": 0.20464949441587188,
+      "dpp_share": 0.3479085097357624,
+      "tpp_share": 0.343047197894808,
+      "prev_DPP_vote_share": 0.5525580041516343
+    },
+    {
+      "region_name": "桃園市",
+      "prev_error": 0.1951006007613036,
+      "dpp_share": 0.3527123346895747,
+      "tpp_share": 0.3061374364076779,
+      "prev_DPP_vote_share": 0.5478129354508783
+    },
+    {
+      "region_name": "新竹縣",
+      "prev_error": 0.19461704169372362,
+      "dpp_share": 0.27418824013399545,
+      "tpp_share": 0.3555140900943258,
+      "prev_DPP_vote_share": 0.4688052818277191
+    },
+    {
+      "region_name": "臺中市",
+      "prev_error": 0.19368263397183783,
+      "dpp_share": 0.37583228239406796,
+      "tpp_share": 0.3005061495323052,
+      "prev_DPP_vote_share": 0.5695149163659058
+    },
+    {
+      "region_name": "彰化縣",
+      "prev_error": 0.19062464726906092,
+      "dpp_share": 0.3810712089003032,
+      "tpp_share": 0.28961865092639555,
+      "prev_DPP_vote_share": 0.5716958561693641
+    }
+  ],
+  "smallest_overpredictions": [
+    {
+      "region_name": "連江縣",
+      "prev_error": 0.09284950429136757,
+      "dpp_share": 0.10521188504627374,
+      "tpp_share": 0.26806299723981164,
+      "prev_DPP_vote_share": 0.1980613893376413
+    },
+    {
+      "region_name": "臺東縣",
+      "prev_error": 0.10712927267492811,
+      "dpp_share": 0.2740651804149498,
+      "tpp_share": 0.23276120828444347,
+      "prev_DPP_vote_share": 0.3811944530898779
+    },
+    {
+      "region_name": "花蓮縣",
+      "prev_error": 0.11129146147392466,
+      "dpp_share": 0.24780514133798814,
+      "tpp_share": 0.2471735273345315,
+      "prev_DPP_vote_share": 0.3590966028119128
+    },
+    {
+      "region_name": "金門縣",
+      "prev_error": 0.11748094907317654,
+      "dpp_share": 0.10017100762957117,
+      "tpp_share": 0.2858458300447251,
+      "prev_DPP_vote_share": 0.2176519567027477
+    },
+    {
+      "region_name": "高雄市",
+      "prev_error": 0.1333470797949337,
+      "dpp_share": 0.48894843007962313,
+      "tpp_share": 0.21875645250164635,
+      "prev_DPP_vote_share": 0.6222955098745568
+    }
+  ],
+  "caveats": [
+    "Explanatory Extension only; not a new Core MAE.",
+    "Oracle decompositions use 2024 outcomes and are not forecasts.",
+    "County correlations are ecological, not individual vote choice.",
+    "2024 Other_votes are TPP/Ko; earlier-year Other is mostly PFP/Soong."
+  ]
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "retrieved_at_hk": "2026-12-01T20:15:32+08:00",
+    "step": "not_rss",
+    "url": "https://web.archive.org/web/20231220202912id_/https://www.storm.mg/feeds",
+    "error": "response did not look like RSS/Atom"
+  },
+  {
+    "retrieved_at_hk": "2026-12-01T20:15:37+08:00",
+    "step": "not_rss",
+    "url": "https://web.archive.org/web/20231220202908id_/https://newtalk.tw/rss",
+    "error": "response did not look like RSS/Atom"
+  }
+]
