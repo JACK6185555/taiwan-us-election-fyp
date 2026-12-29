@@ -1,0 +1,5 @@
+country,election_year,n_posts,issue_tone_v2,se,construct
+TW,2020,88,-0.3215,0.0465,issue keywords on X; not a camp gap
+TW,2024,87,-0.3693,0.0454,issue keywords on X; not a camp gap
+US,2020,112,0.16,0.0383,issue keywords on X; not a camp gap
+US,2024,113,0.1331,0.0382,issue keywords on X; not a camp gap

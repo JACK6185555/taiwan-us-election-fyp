@@ -1,0 +1,9 @@
+country,election_year,n_sources,sources,camp_gap_v2,gap_min,gap_max,se_gap,clears_zero_95,winner_side,winner_name,dpp_vote_share,kmt_vote_share,dem_two_party_actual,sign_matches_winner,construct
+TW,2012,2,"PTT,X",0.0978,0.0751,0.1206,0.1008,False,KMT,馬英九,0.4563,0.516023,,False,equal-weight mean of within-source camp gaps
+TW,2016,1,PTT,-0.0337,-0.0337,-0.0337,0.0449,False,DPP,蔡英文,0.561234,0.310409,,False,equal-weight mean of within-source camp gaps
+TW,2020,2,"PTT,X",0.1129,0.0696,0.1562,0.0797,False,DPP,蔡英文,0.571307,0.386137,,True,equal-weight mean of within-source camp gaps
+TW,2024,2,"PTT,X",0.0943,0.0091,0.1795,0.0606,False,DPP,賴清德,0.400503,0.3349,,True,equal-weight mean of within-source camp gaps
+US,2012,1,Reddit,0.0281,0.0281,0.0281,0.0397,False,DEM,Obama,,,0.520045,True,equal-weight mean of within-source camp gaps
+US,2016,1,Reddit,0.0835,0.0835,0.0835,0.2657,False,GOP,Trump,,,0.511043,False,equal-weight mean of within-source camp gaps
+US,2020,2,"Reddit,X",0.0817,-0.0162,0.1795,0.11,False,DEM,Biden,,,0.522578,True,equal-weight mean of within-source camp gaps
+US,2024,2,"Reddit,X",-0.1021,-0.1725,-0.0316,0.0885,False,GOP,Trump,,,0.492378,True,equal-weight mean of within-source camp gaps

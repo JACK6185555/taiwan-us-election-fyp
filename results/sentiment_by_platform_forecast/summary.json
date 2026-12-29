@@ -1,0 +1,8 @@
+{
+  "built_utc": "2026-12-18T11:43:04Z",
+  "scope": "2020 and 2024 only. Earlier elections remain in the integrated CSV and are not used.",
+  "model": "No slope is fit. 2024 has at most one earlier election in this window, which is not enough to estimate a year-level Ridge.",
+  "comparison": "delta_gap and delta_swing are 2024 minus 2020. delta_gap_clears_zero uses the combined standard error of the two gaps.",
+  "family_a_unchanged": true,
+  "fitted": false
+}

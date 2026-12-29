@@ -1,5 +1,9 @@
 # Guide 問題回答與完成度（2026-10-30 更新）
 
+**交件入口：** [`SUBMISSION.md`](SUBMISSION.md)。主表 Random Forest 用 `results/family_a_county_presidential/` 的 **0.1033**。`analysis/taiwan_core/` 的 0.1041 是另一次重跑，不進主表。
+
+**2026-12-18 完成稿：** [`fyp_report/指南對齊_完成稿.md`](fyp_report/指南對齊_完成稿.md)。四屆 MAE 未改。指南第 6.1 節的 R² 由已存預測補上：`results/family_a_county_presidential/family_a_r2_by_year.csv`、`fyp_us_core/results/family_a_us_r2_by_year.csv`。較早的 `TW_Election_Forecast_FYP_Report_v2.docx` 用了另一套 RQ 編號，交指南時不用那一份的民調主線。
+
 **原版：** 2026-10-27（僅台灣）　｜　**本版：** 納入美國 Core、RQ2／RQ3、文獻脈絡、Extension 民調／政綱。  
 **Guide 原檔：** 筆電 `US_Taiwan_Election_FYP_Research_and_Demo_Guide.docx`（本輪離線未重開）。  
 **總表：** [`GUIDE_COMPLETION_STATUS.md`](GUIDE_COMPLETION_STATUS.md)
@@ -13,7 +17,7 @@
 | Guide 問題 | 答案（2026-10-30） | 證據 |
 |---|---|---|
 | **RQ1** 時間泛化 | 可建 OOT 基準；所測 ML **未穩定勝過** PreviousShare（台／美皆然）。 | TW：`results/family_a_county_presidential/`；US：`results/family_a_us_county_presidential/` |
-| **RQ2** 空間建模 | 總統縣市同窗已比：SGC 相對 NonSpatial 僅微弱或未贏；Prev 仍最好。全縣 trainable US GCN deferred。 | `docs/空間共邊GCN.md`、`docs/RQ2_美台空間.md` |
+| **RQ2** 空間建模 | 總統縣市同窗已比：SGC 相對 NonSpatial 僅微弱或未贏；Prev 仍最好。全縣 Queen 一層 GCN 四屆已完成，ResidualGCN 0.0563、TrainableGCN 0.0787，都高於同一批縣的 0.0345。 | `docs/空間共邊GCN.md`、`docs/RQ2_美台空間.md`、`rq2_us_gcn_queen_mean_mae.csv` |
 | **RQ3** 跨域轉移 | **已測試**管線與真實面板；joint 受美國 N 主導；DA 未穩贏 no_da。**未**宣稱構念同一或政治可轉移。 | `docs/美台對照_RQ3.md` |
 | **RQ4** 不確定性 | 未達「產品級校準」；美國 Ridge 平均覆蓋約 0.91；台灣 improved 協議不穩定。 | `results/conformal_rq4_improved/`、US `conformal_coverage_summary.csv` |
 
@@ -36,9 +40,9 @@
 
 見 `GUIDE_COMPLETION_STATUS.md` §三。重點：Demo 1／7 **已有**；民調／政綱 ablation 為 Extension（UniformPollSwing 0.0266 等**不可**取代核心設定 敘事）。
 
-## 申請資料
+## 資料政策
 
-TEDS／ESC Excel 未取得 → `docs/申請資料未取得時之報告說明.md`。本輪不要求用戶申請。
+2026-12-18 起只用公開資料，見 `docs/public_data_only.md`。TEDS／ESC 官方 Excel／ANES 微資料不進模型。限制段落的舊模板在 `docs/report_when_data_unavailable.md`，它不是待辦清單。
 
 ## 口試簡答
 

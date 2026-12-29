@@ -1,6 +1,8 @@
 # 上載 GitHub 說明
 
-本資料夾已整理成可直接用 **GitHub Desktop** 開嘅 repo 結構。
+本資料夾已整理成可直接用 **GitHub Desktop** 開嘅 repo 結構。口試投影片同講稿不上載。
+
+本機呢個 repo 冇 remote，歷史亦唔等於 GitHub 上嘅 `master`。`fyp_tw_X_data/cec/votedata.zip` 約 105 MB，已經喺本機 git 歷史入面。GitHub 單檔上限 100 MB，所以唔好將成個 SourceCode push 上去。
 
 ## 建議步驟
 

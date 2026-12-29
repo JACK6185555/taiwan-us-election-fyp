@@ -1,0 +1,5 @@
+source,country,status,usable_pair,gap_2020,gap_2024,delta_gap,se_delta,delta_swing,delta_clears_zero,n_2020,n_2024
+Bluesky,TW,missing_year,False,,,,,,,,
+Bluesky,US,missing_year,False,,,,,,,,
+Mastodon,TW,thin_sample,False,0.9187,-0.1165,-1.0352,0.178,-0.1709,False,6/5,49/41
+Mastodon,US,compared,True,0.1622,0.2753,0.1131,0.0614,-0.0226,False,115/380,157/281

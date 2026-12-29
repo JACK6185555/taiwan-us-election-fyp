@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>美國八屆總統選舉</title>
+<style>
+  :root {
+    --bg: #070d16;
+    --card: #0e1826;
+    --ink: #e7f1fb;
+    --muted: #8ea4bb;
+    --line: #1c3348;
+    --accent: #3ee0c5;
+    --accent-2: #4cc3ff;
+    --soft: #102033;
+    --blue: #8fb8d8;
+    --shadow: 0 0 0 1px rgba(62, 224, 197, .04), 0 16px 40px rgba(0, 0, 0, .28);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; color: var(--ink); background: var(--bg);
+    font-family: "Segoe UI", "Microsoft JhengHei", "PingFang TC", sans-serif;
+    font-size: 15px; line-height: 1.55;
+  }
+  .side {
+    position: fixed; top: 0; left: 0; bottom: 0; width: 228px; z-index: 12;
+    overflow: auto; background: linear-gradient(180deg, #0c1828 0%, #070d16 100%);
+    border-right: 1px solid #163044; padding: 18px 0 28px;
+  }
+  .brand { margin: 0 16px; color: var(--accent); letter-spacing: .16em; font-size: 12px; }
+  .brand-sub { margin: 4px 16px 8px; color: var(--ink); font-size: 15px; font-weight: 650; }
+  .side nav { display: flex; flex-direction: column; gap: 2px; margin: 8px 0 0; }
+  .side nav a {
+    color: var(--muted); text-decoration: none; font-size: 14px;
+    padding: 8px 16px; border-left: 2px solid transparent;
+  }
+  .side nav a:hover, .side nav a.on {
+    color: var(--accent); border-left-color: var(--accent); background: rgba(62, 224, 197, .07);
+  }
+  .shell { margin-left: 228px; min-height: 100vh;
+    background:
+      radial-gradient(700px 240px at 90% -10%, rgba(76, 195, 255, .14), transparent 55%),
+      linear-gradient(rgba(76, 195, 255, .035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(76, 195, 255, .035) 1px, transparent 1px),
+      var(--bg);
+    background-size: auto, 28px 28px, 28px 28px, auto;
+  }
+  .yearbar {
+    position: relative; z-index: 20;
+    background: #0c1626; border-bottom: 1px solid var(--line);
+  }
+  .yearbar-inner, .wrap { max-width: 1080px; margin: 0 auto; }
+  .yearbar-inner { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 10px 20px; }
+  .lang-pick { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .yearbar label, .yearbar span, .seg span { color: var(--muted); font-size: 13px; margin-right: 4px; }
+  .yearbar select, .seg select {
+    font: inherit; color: var(--ink); cursor: pointer; color-scheme: dark;
+    border: 1px solid #2a4660; background: #0e1826; border-radius: 8px; padding: 6px 28px 6px 12px;
+  }
+  #electionYear {
+    min-width: 7.5rem; font-size: 16px;
+    border-color: #3ee0c5; background: #12343a;
+  }
+  button {
+    font: inherit; color: var(--ink); cursor: pointer;
+    border: 1px solid #2a4660; background: #0e1826; border-radius: 8px; padding: 6px 12px;
+  }
+  button[aria-pressed="true"] { background: #12343a; color: var(--accent); border-color: var(--accent); }
+  .place-switch { display: inline-flex; gap: 4px; align-items: center; }
+  .place-switch a {
+    color: var(--muted); text-decoration: none; font-size: 13px;
+    border: 1px solid #2a4660; border-radius: 8px; padding: 5px 10px;
+  }
+  .place-switch a.on, .place-switch a:hover { color: var(--accent); border-color: var(--accent); background: rgba(62, 224, 197, .07); }
+  #ageBandPick { margin: 8px 0 12px; }
+  #ageBandPick button { display: inline-flex; align-items: center; gap: 6px; }
+  #ageBandPick button i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  #ageBandPick button[aria-pressed="false"] { color: var(--muted); background: transparent; }
+  #ageBandPick button[aria-pressed="true"] { color: var(--ink); background: #12343a; border-color: var(--accent); }
+  .wrap { padding: 28px 20px 72px; }
+  h1, h2, h3 { font-weight: 650; letter-spacing: -.02em; }
+  h1 { font-size: 34px; line-height: 1.2; margin: 8px 0; }
+  h2 { font-size: 26px; margin: 42px 0 8px; scroll-margin-top: 72px; }
+  h3 { font-size: 18px; margin: 18px 0 8px; }
+  .kicker { letter-spacing: .12em; color: var(--accent); font-size: 12px; margin: 0; text-transform: uppercase; }
+  .lede { max-width: 72ch; color: #c5d5e6; }
+  .check, .note { border-radius: 10px; padding: 10px 14px; margin: 12px 0 16px; }
+  .check.ok { background: #10261c; color: #b6f3cf; border: 1px solid #1f6b45; }
+  .check.bad { background: #2a1418; color: #ffb4a8; border: 1px solid #8e342c; }
+  .note { background: #102033; border-left: 3px solid var(--accent); color: #d5e4f2; }
+  .kpis, .split, .macro-grid { display: grid; gap: 12px; }
+  .kpis { grid-template-columns: repeat(3, 1fr); }
+  .split, .macro-grid { grid-template-columns: 1fr 1fr; }
+  .macro-grid .wide { grid-column: 1 / -1; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 14px 16px; box-shadow: var(--shadow);
+  }
+  .kpi .label, .muted { color: var(--muted); font-size: 12px; }
+  .kpi .value { font-size: 26px; margin: 4px 0; font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+  .kpi .sub { color: var(--muted); }
+  .map-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(260px, .82fr); gap: 14px; align-items: start; }
+  #stateDetail { position: sticky; top: 72px; max-height: calc(100vh - 88px); overflow: auto; }
+  .winner-line { display: flex; align-items: center; gap: 8px; margin: 4px 0 8px; font-size: 16px; }
+  .winner-line i, .legend i { width: 12px; height: 12px; border-radius: 2px; display: inline-block; }
+  .chart { margin: 8px 0 4px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 8px 0 12px; }
+  .legend i { width: 10px; height: 10px; margin-right: 6px; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { color: var(--muted); font-size: 12px; font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .empty { color: var(--muted); padding: 12px 0; }
+  footer { color: var(--muted); font-size: 13px; }
+  footer a { color: var(--accent); }
+  #tip {
+    position: fixed; z-index: 20; max-width: 280px; background: #221c16; color: #fff;
+    padding: 8px 10px; border-radius: 8px; font-size: 12px; line-height: 1.45; pointer-events: none;
+  }
+  #tip[hidden] { display: none; }
+  .heat { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 6px; }
+  .heat button {
+    min-height: 64px; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between;
+    padding: 8px; text-align: left;
+  }
+  .heat b { font-size: 13px; }
+  .heat span { font-variant-numeric: tabular-nums; font-size: 12px; }
+  @media (max-width: 860px) {
+    h1 { font-size: 30px; }
+    .side { position: sticky; top: 0; width: 100%; height: auto; border-right: 0; border-bottom: 1px solid var(--line); padding: 10px 0; }
+    .side nav { flex-direction: row; overflow: auto; margin: 0; }
+    .side nav a { border-left: 0; border-bottom: 2px solid transparent; white-space: nowrap; }
+    .side nav a.on { border-bottom-color: var(--accent); }
+    .shell { margin-left: 0; }
+    .kpis, .split, .map-layout, .macro-grid { grid-template-columns: 1fr; }
+    .macro-grid .wide { grid-column: auto; }
+    #stateDetail { position: static; max-height: none; }
+  }
+</style>
+</head>
+<body>
+<aside class="side" id="sideNav">
+  <p class="brand">FYP · US</p>
+  <p class="brand-sub" id="brandSub">八屆總統選舉</p>
+  <nav>
+    <a href="#overview" data-k="navOverview">總覽</a>
+    <a href="#partyTrend" data-k="navParty">政黨得票走勢</a>
+    <a href="#votes" data-k="navVotes">全國得票</a>
+    <a href="#turnout" data-k="navTurnout">投票率</a>
+    <a href="#heat" data-k="navHeat">各州熱力圖</a>
+    <a href="#ballots" data-k="navBallots">得票與 18 歲以上人口</a>
+    <a href="#state" data-k="navState">各州得票</a>
+    <a href="#people" data-k="navPeople">人口與教育</a>
+    <a href="#ageBands" data-k="navAge">年齡組</a>
+    <a href="#econ" data-k="navEcon">就業與所得</a>
+    <a href="#macro" data-k="navMacro">經濟概況</a>
+    <a href="#gdp" data-k="navGdp">國內生產毛額</a>
+    <a href="#sources" data-k="navSources">來源</a>
+  </nav>
+</aside>
+<div class="shell">
+<div class="yearbar">
+  <div class="yearbar-inner">
+    <label for="electionYear" data-k="yearLabel">選舉年</label>
+    <select id="electionYear" title="選擇年份">
+      <option value="1996">1996</option>
+      <option value="2000">2000</option>
+      <option value="2004">2004</option>
+      <option value="2008">2008</option>
+      <option value="2012">2012</option>
+      <option value="2016">2016</option>
+      <option value="2020">2020</option>
+      <option value="2024" selected>2024</option>
+    </select>
+    <span class="place-switch">
+      <a href="index.html" data-page="index.html" data-k="placeTw">台灣</a>
+      <a href="us.html" data-page="us.html" class="on" data-k="placeUs">美國</a>
+      <a href="compare.html" data-page="compare.html" data-k="placeBoth">對照</a>
+      <a href="results.html" data-page="results.html">研究結果</a>
+    </span>
+    <span data-k="yearHint">方向鍵可換年</span>
+    <span class="lang-pick">
+      <label for="uiLang" data-k="langLabel">語言</label>
+      <select id="uiLang">
+        <option value="zh">中文</option>
+        <option value="en">English</option>
+      </select>
+    </span>
+  </div>
+</div>
+<main class="wrap">
+  <p class="kicker" data-k="kicker">整理日 2026-12-03 · 公開官方資料 · 未寫入核心預測模型</p>
+  <h1 data-k="pageTitle">美國八屆總統選舉</h1>
+  <p class="lede" data-k="lede">這一頁用和臺灣總覽同一類的資料：全國與各州總統得票、投票率、人口、年齡、教育、失業、家庭所得、薪資、職缺率和生產毛額。美國的定義和臺灣不同，頁面分開標明。空白維持空白。顏色只用來辨認政黨。</p>
+  <div id="check" class="check"></div>
+
+  <h2 id="overview" data-k="hOverview">總覽</h2>
+  <div class="kpis" id="kpis"></div>
+
+  <h2 id="partyTrend" data-k="hParty">全國各政黨得票率走勢</h2>
+  <p class="note" data-k="noteParty">得票率是該黨在各州的候選人票加總，除以各州 totalvotes 的合計。totalvotes 每一州只算一次。不滿 1% 的候選人與未具名票留在「其他」。某年沒有該黨，線就斷開。</p>
+  <div class="chart card" id="partyChart"></div>
+  <div class="legend" id="partyLegend"></div>
+
+  <h2 id="votes" data-k="hVotes">全國得票</h2>
+  <p class="note" data-k="noteVotes">當選人是選舉人團的當選人，不是普選票最高的人。2000 與 2016 年兩者不同。圖上只畫全國得票率至少 1% 的候選人，其餘票合成一列，票數仍來自同一份表。</p>
+  <div class="chart card" id="nationalChart"></div>
+  <div id="nationalTable"></div>
+
+  <h2 id="turnout" data-k="hTurnout">投票率</h2>
+  <p class="note" data-k="noteTurnout">這裡的投票率是總統 totalvotes 除以選舉年 7 月 1 日 18 歲以上常住人口。它不是臺灣的投票數除以選舉人數，也不是 McDonald 的投票合格人口比率。沒有 18 歲以上人口的年份留白。</p>
+  <div class="chart card" id="turnoutLine"></div>
+  <div class="row">
+    <h3 data-k="hStateTurnout">各州投票率</h3>
+    <div class="seg" id="turnoutSort">
+      <button type="button" data-sort="rate" aria-pressed="true" data-k="sortRate">依投票率</button>
+      <button type="button" data-sort="name" aria-pressed="false" data-k="sortName">依州名</button>
+    </div>
+  </div>
+  <div class="chart" id="turnoutBars"></div>
+
+  <h2 id="heat" data-k="hHeat">各州熱力圖</h2>
+  <div class="row">
+    <p class="note" id="heatNote"></p>
+    <label class="seg"><span data-k="heatMetricLabel">指標</span>
+      <select id="heatMetric">
+        <option value="turnout" data-k="heatTurnout">投票率</option>
+        <option value="votes" data-k="heatVotes">總統得票數</option>
+        <option value="vap" data-k="heatVap">18 歲以上人口</option>
+        <option value="lead" data-k="heatLead">領先得票率</option>
+      </select>
+    </label>
+  </div>
+  <div id="heatMap"></div>
+
+  <h2 id="ballots" data-k="hBallots">總統得票數與 18 歲以上人口</h2>
+  <p class="note" data-k="noteBallots">深色是 18 歲以上常住人口，亮色是總統 totalvotes。兩者都不是臺灣的選舉人數或投票數。沒有人口的年份只留白，不拿總人口代替。</p>
+  <div class="chart card" id="ballotNational"></div>
+  <h3 data-k="hBallotState">所選年各州</h3>
+  <div class="chart" id="ballotState"></div>
+
+  <h2 id="state" data-k="hState">各州得票</h2>
+  <p class="note" data-k="noteState">顏色是該州普選票最高的政黨，只用來辨認。緬因與內布拉斯加有部分選舉人按國會選區分配，這張圖不拆選區。阿拉斯加、夏威夷是不同比例的附圖。點一州可看年齡、學士以上比率、家庭所得中位數、失業率和名目州生產毛額。</p>
+  <div class="legend" id="mapLegend"></div>
+  <div class="map-layout">
+    <div class="chart card" id="stateMap"></div>
+    <div class="card" id="stateDetail"></div>
+  </div>
+
+  <h2 id="people" data-k="hPeople">人口與教育</h2>
+  <p class="note" data-k="notePeople">人口是 FRED 的常住人口，單位人。65 歲以上占比來自人口估計的年齡組。學士以上是 ACS 1-year 表 B15003，分母是 25 歲以上人口，不是臺灣 15 歲以上大專以上比率。沒有同一年的 ACS 就留白，不用鄰近年份填入。</p>
+  <div class="split">
+    <div class="card"><h3 data-k="hPop">常住人口</h3><div id="popLine"></div></div>
+    <div class="card"><h3 data-k="hAge65">65 歲以上占比</h3><div id="age65"></div></div>
+  </div>
+  <h3 data-k="hEdu">25 歲以上學士以上比率</h3>
+  <div class="chart card" id="eduLine"></div>
+  <div class="chart" id="eduBars"></div>
+
+  <h2 id="ageBands" data-k="hAgeBands">年齡組：折線與熱力圖</h2>
+  <p class="note" data-k="noteAge">八個年齡組是人口普查局 7 月 1 日常住人口估計，份額是該組除以八組合計。按下的年齡組才會畫進折線和兩張熱力圖。打開頁面時先只畫 0–14 歲。最後一組不能關掉。</p>
+  <div class="seg" id="ageBandPick" role="group"></div>
+  <div class="chart card" id="ageLines"></div>
+  <h3 data-k="hAgeHeatNat">全國選舉年</h3>
+  <div class="chart card" id="ageHeatNat"></div>
+  <h3 data-k="hAgeHeatState">所選年各州</h3>
+  <div class="chart card" id="ageHeatState"></div>
+
+  <h2 id="econ" data-k="hEcon">就業、失業與家庭所得</h2>
+  <p class="note" data-k="noteEcon">失業率是 BLS 月資料在該年 12 個月都齊時的平均。家庭所得是人口普查局的家庭所得中位數，現值美元，不是平均每戶可支配所得。勞動力參與率是全國 CIVPART，各州沒有另畫。</p>
+  <h3 data-k="hUnemp">全國失業率</h3>
+  <div class="chart card" id="unempLine"></div>
+  <h3 data-k="hUnempState">各州失業率</h3>
+  <div class="chart" id="unempBars"></div>
+  <h3 data-k="hPart">勞動力參與率</h3>
+  <div class="chart card" id="partLine"></div>
+  <h3 data-k="hIncome">家庭所得中位數</h3>
+  <div class="chart card" id="incomeLine"></div>
+  <div class="chart" id="incomeBars"></div>
+
+  <h2 id="macro" data-k="hMacro">經濟概況</h2>
+  <p class="note" data-k="noteMacro">五項都是全國官方數列：BEA 名目 GDP、BLS 失業率、常住人口、生產與非主管員工平均週薪、JOLTS 職缺開口率。週薪不是全體受僱員工，也不換算成月薪。職缺開口率不是臺灣的職缺率。1996 年 JOLTS 尚未開始。</p>
+  <div class="macro-grid">
+    <div class="card"><h3 data-k="hMacroGdp">名目 GDP（十億美元）</h3><div id="macroGdp"></div></div>
+    <div class="card"><h3 data-k="hMacroUnemp">失業率（%）</h3><div id="macroUnemp"></div></div>
+    <div class="card"><h3 data-k="hMacroPop">常住人口（百萬人）</h3><div id="macroPop"></div></div>
+    <div class="card wide"><h3 data-k="hMacroWage">生產與非主管員工平均週薪（美元）</h3><div id="macroWage"></div></div>
+    <div class="card wide"><h3 data-k="hMacroOpen">職缺開口率（%）</h3><div id="macroOpen"></div></div>
+  </div>
+
+  <h2 id="gdp" data-k="hGdp">國內生產毛額</h2>
+  <p class="note" data-k="noteGdp">全國是 BEA 名目 GDP，FRED 代號 GDPA，單位十億美元。實質成長率用 BEA 的官方年增率；下載不到就留白，不用名目增率代替。各州是 BEA 名目州生產毛額，單位百萬美元。這不是臺灣普查的企業單位生產毛額，也不拿來填任何臺灣縣市。</p>
+  <div class="chart card" id="gdpChart"></div>
+  <div id="gdpTable"></div>
+  <h3 data-k="hStateGdp">所選年各州名目生產毛額</h3>
+  <div class="chart" id="stateGdp"></div>
+
+  <h2 id="sources" data-k="hSources">涵蓋與來源</h2>
+  <div id="coverage"></div>
+  <footer>
+    <p data-k="foot1">總統得票：MIT Election Data and Science Lab，1976–2024，doi:10.7910/DVN/42MVDX，CC0。選舉人團當選人依歷史結果標示，不由普選票最大值推算。</p>
+    <p data-k="foot2">人口、失業、所得、週薪、職缺開口率、GDP：FRED 上的 Census、BLS、BEA 數列。年齡組和 18 歲以上人口是人口普查局 7 月 1 日常住人口，八個選舉年的全國和 51 個州與特區都有。投票率是總統總票數除以該 18 歲以上人口。1996 年各州用 2000 年 8 月的估計（ST-99-40），全國用較晚的跨普查修正，兩者沒有強迫加總一致。學士以上是 ACS 1-year B15003、25 歲以上，只填 2024 年；1996、2000、2004、2008、2012、2016、2020 沒有同年的 1-year 表，留白，沒有抄鄰近年。</p>
+    <p data-k="foot3">這是資料總覽，不是勝選預測，也不是政黨立場。情緒分析不在這一頁。</p>
+  </footer>
+</main>
+</div>
+<div id="tip" hidden></div>
+<script src="us_map.js"></script>
+<script src="us_data.js"></script>
+<script src="us.js?v=20261219f"></script>
+</body>
+</html>

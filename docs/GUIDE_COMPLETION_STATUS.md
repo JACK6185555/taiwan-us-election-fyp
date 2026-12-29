@@ -9,7 +9,7 @@
 
 ## 一、總結一句
 
-核心設定（RQ1）與美國 Core、RQ2 縣市同窗、RQ3、文獻／申請限制已齊；民調／政綱為 **Extension**（已補驗證狀態表＋縣市缺口說明）；US trainable GCN 全縣仍 **DEFERRED**，但已有 **New England `us_gcn_pilot`**；老師報告 **PDF 已重產**；TEDS／ESC Excel／筆電抄 zip／Git remote 仍 blocked。
+核心設定（RQ1）與美國 Core、RQ2 縣市同窗、RQ3、文獻／申請限制已齊；民調／政綱為 **Extension**（已補驗證狀態表＋縣市缺口說明）。**2026-12-18：** 全縣 Queen 一層可訓練 GCN 四屆已完成（ResidualGCN **0.0563**、TrainableGCN **0.0787**，同一批縣上一屆 **0.0345**，不進核心）。New England `us_gcn_pilot` 仍只屬子集。老師報告 **PDF 已重產**。**2026-12-18 資料政策：** 只用公開資料（`docs/public_data_only.md`）。TEDS／ESC 官方 Excel／ANES 改為範圍外。縣市歷史民調面板在公開檔中不存在。Git remote 與人工情緒標註仍未做。
 
 ---
 
@@ -26,7 +26,7 @@
 | **I-G** Git／可重現 | §17；§19 | **PARTIAL** | 本地 commit；腳本可重跑 | 無 remote |
 | **I-H** 美台／跨國 | RQ3；Demo 1／7 | **DONE** | 合成＋真實；美 Prev **0.0345**；TW **0.0793** | 不作政治轉移結論 |
 | **I-I** Conformal | RQ4；Demo 6 | **PARTIAL** | 探索、非產品；US Ridge 覆蓋約 **0.91**；TW 跨年不穩（詳 `RQ2_RQ3_RQ4_誠實框住.md` §三） | 未當校準產品 |
-| **I-J** 空間 vs 非空間 | RQ2 | **DONE**↑ | TW＋US SGC；**NE pilot** Prev≈**0.0314**；全縣 GCN DEFERRED；誠實框住：`RQ2_RQ3_RQ4_誠實框住.md` §一 | 子集數字勿混全縣 |
+| **I-J** 空間 vs 非空間 | RQ2 | **DONE**↑ | TW＋US SGC；全縣 Queen GCN 四屆 ResidualGCN **0.0563**／TrainableGCN **0.0787**（高於 0.0345）；**NE pilot** Prev≈**0.0314** | 子集數字勿混全縣；GCN 不進核心 |
 | **I-K** Domain adaptation | RQ3 Extension | **PARTIAL** | CORAL／MMD／DANN 已跑；DA 未必贏 no_da；框住：`RQ2_RQ3_RQ4_誠實框住.md` §二 | 薄特徵；無政治轉移結論 |
 
 **狀態圖例：** DONE＝齊；PARTIAL＝有產物未達理想／未進 Core；N/A-application＝需申請；DEFERRED＝刻意延後。↑＝本輪有文件／pilot 補強。
@@ -57,7 +57,7 @@
 | Feature ablation（歷史群） | DONE |
 | Explainability（非因果） | DONE |
 | Conformal 產品級 | **未達** → 探索 |
-| 總統同窗 non-spatial vs GCN/SGC | DONE（TW＋US SGC；US 全縣 trainable DEFERRED；**NE pilot DONE**） |
+| 總統同窗 non-spatial vs GCN/SGC | DONE（TW＋US SGC；US 全縣 Queen 一層 GCN 四屆已完成且較差；**NE pilot DONE**） |
 | Shared encoder／DA／low-data | PARTIAL |
 | TEDS／完整 ESC Excel | **N/A-application**（checklist 已刷新） |
 | 縣市／鄉鎮歷史民調面板 | 缺 → Extension 僅全國 |
@@ -76,6 +76,7 @@
 | **RQ2 TW** | Prev 0.0793 最好 |
 | **RQ2 US 全縣** | Prev 0.0345；SGC ~0.0437 |
 | **us_gcn_pilot NE** | Prev ≈**0.0314**（僅子集） |
+| **US 全縣 Queen GCN** | ResidualGCN **0.0563**；TrainableGCN **0.0787**（不取代 0.0345） |
 | **Extension Poll** | UniformPollSwing **0.0266**（探索） |
 | **RQ4** | 不引用單一「已校準」覆蓋率當產品；見 `RQ2_RQ3_RQ4_誠實框住.md` |
 
@@ -83,9 +84,9 @@
 
 ## 六、仍 blocked／DEFERRED
 
-1. **TEDS／ESC Excel** — 見 `待申請資料清單.md`（本輪不代申請、不爬）。  
+1. **TEDS／ESC 官方 Excel／ANES 微資料** — 2026-12-18 定為範圍外。只用 `docs/public_data_only.md` 裡的公開檔。  
 2. **筆電 zip 抄寫** — 用戶機離線；箱上 zip 本輪再刷新。  
-3. **全縣可訓練 US GCN** — DEFERRED；NE pilot 已替代「完全無 trainable 數字」。  
+3. **k-NN／距離衰減的可訓練 US GCN** — 不在已完成的 Queen 一層協議裡；那兩種圖的 SGC 已有。Queen 一層四屆已完成。  
 4. **Git remote** — 需用戶授權。  
 5. **政綱全面 verified=true** — 狀態表已列；逐筆手核仍可後補。
 
@@ -111,7 +112,7 @@
 | 全國民調 Extension | US 已補 538＋Wiki 年代理（2004 空）；TW 既有 long 表 |
 | 政綱 Extension | US APP metadata＋主題；TW Wiki 長表 |
 | 認同／黨性氣候 PROXY | TW ESC；US MEDSL homebrew lean（非 Cook PVI） |
-| 縣市民調／TEDS／ANES | 兩邊皆缺／申請 |
+| 縣市民調／個人微資料 | 公開檔無縣市面板；個人微資料在範圍外（`docs/public_data_only.md`） |
 
 新檔：`data/us_parity_extension/`。**未改 Core specification MAE。**
 

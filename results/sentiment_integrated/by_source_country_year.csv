@@ -1,0 +1,14 @@
+source,country,election_year,n_left,n_right,mean_left,mean_right,camp_gap_v1,camp_gap_v2,se_gap,clears_zero_95,winner_side,winner_name,sign_matches_winner_v1,sign_matches_winner
+PTT,TW,2012,8,12,0.0849,0.0098,-0.1711,0.0751,0.1624,False,KMT,馬英九,True,False
+X,TW,2012,26,56,0.0358,-0.0848,-0.0476,0.1206,0.1193,False,KMT,馬英九,True,False
+PTT,TW,2016,89,108,-0.0444,-0.0107,-0.056,-0.0337,0.0449,False,DPP,蔡英文,False,False
+PTT,TW,2020,130,165,-0.0553,-0.125,0.188,0.0696,0.038,False,DPP,蔡英文,True,True
+X,TW,2020,22,34,0.1421,-0.0141,-0.1565,0.1562,0.1548,False,DPP,蔡英文,False,True
+PTT,TW,2024,67,48,-0.2013,-0.2104,0.0976,0.0091,0.0573,False,DPP,賴清德,True,True
+X,TW,2024,65,39,0.0168,-0.1627,-0.01,0.1795,0.1067,False,DPP,賴清德,False,True
+Reddit,US,2012,197,199,0.1558,0.1277,0.0166,0.0281,0.0397,False,DEM,Obama,True,True
+Reddit,US,2016,10,9,0.1493,0.0658,0.2096,0.0835,0.2657,False,GOP,Trump,False,False
+Reddit,US,2020,9,12,0.2055,0.026,0.3156,0.1795,0.1649,False,DEM,Biden,True,True
+X,US,2020,24,29,0.0007,0.017,0.171,-0.0162,0.1456,False,DEM,Biden,True,False
+Reddit,US,2024,10,15,0.0047,0.1772,-0.2533,-0.1725,0.1494,False,GOP,Trump,True,True
+X,US,2024,45,55,0.1817,0.2133,-0.0336,-0.0316,0.0948,False,GOP,Trump,True,True

@@ -1,0 +1,12 @@
+query,window_utc,post_id,created_at_utc,author,text,url,note
+馬英九 (總統 OR 選舉) lang:zh,2011-12-01..2012-01-15,153631971044626433,2012-01-02T00:21:30Z,明鏡新聞網,台灣總統大選 馬英九經濟牌為何無法生效？,https://x.com/MingJingNews/status/153631971044626433,news wire; only post returned; not scored
+蔡英文 (總統 OR 選舉) lang:zh,2015-12-01..2016-01-17,688979208329035779,2016-01-18T07:00:18Z,蘋果新聞網,台灣第一女總統蔡英文，有這11個秘密,https://x.com/TW_nextmedia/status/688979208329035779,after election day 2016-01-16; not scored
+蔡英文 (總統 OR 選舉) lang:zh,2015-12-01..2016-01-17,688974765734801408,2016-01-18T06:42:39Z,雅虎奇摩新聞,另類689效應 三星彩早封牌,https://x.com/yahootaiwannews/status/688974765734801408,after election day; not scored
+蔡英文 (總統 OR 選舉) lang:zh,2015-12-01..2016-01-17,688968259652038656,2016-01-18T06:16:48Z,吳奕軍 JasonWu,過去4年，蔡英文怎麼把自己練成女總統？,https://x.com/jasonbosox/status/688968259652038656,after election day; not scored
+蔡英文 (總統 OR 選舉) lang:zh,2015-12-01..2016-01-17,688959242607312898,2016-01-18T05:40:58Z,Stalin Chen,過去4年，蔡英文怎麼把自己練成女總統？,https://x.com/stalinone/status/688959242607312898,after election day; not scored
+蔡英文 (總統 OR 選舉) lang:zh,2015-12-01..2016-01-17,688941417335357440,2016-01-18T04:30:08Z,蘋果新聞網,馬英九總統：蔡英文若不同意多數黨組閣，不會批毛揆辭呈,https://x.com/TW_nextmedia/status/688941417335357440,after election day; not scored
+朱立倫 (總統 OR 選舉) lang:zh,2015-12-01..2016-01-17,688987523851264001,2016-01-18T07:33:21Z,Tasuka Hsu,RT 蘋果日報：朱立倫請假拚總統 薪水只被扣五天,https://x.com/Tasuka/status/688987523851264001,retweet leaked through filter; not scored
+朱立倫 (總統 OR 選舉) lang:zh,2015-12-01..2016-01-17,688897947703111681,2016-01-18T01:37:24Z,DQ 地球圖輯隊,「蔡英文會像梅克爾」 外國網友看台灣總統大選,https://x.com/DQ_yam/status/688897947703111681,after election day; not scored
+朱立倫 (總統 OR 選舉) lang:zh,2015-12-01..2016-01-17,688655929399611394,2016-01-17T09:35:42Z,明鏡新聞網,港媒乘蔡英文勝出台灣大選看香港遭遇,https://x.com/MingJingNews/status/688655929399611394,after election day; not scored
+朱立倫 (總統 OR 選舉) lang:zh,2015-12-01..2016-01-17,688636356981997568,2016-01-17T08:17:56Z,明鏡新聞網,國民黨敗選 朱立倫：請把責任指向我,https://x.com/MingJingNews/status/688636356981997568,after election day; not scored
+朱立倫 (總統 OR 選舉) lang:zh,2015-12-01..2016-01-17,688520424188071936,2016-01-17T00:37:15Z,高伐林,華盛頓郵報：台灣變天代表選民的國族認同轉變,https://x.com/GaoFalin/status/688520424188071936,after election day; not scored

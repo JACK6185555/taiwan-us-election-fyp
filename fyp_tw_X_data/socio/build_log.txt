@@ -1,0 +1,101 @@
+start socio download
+saved c0110102_sex_8500_11300.csv 32776 bytes
+saved c0110101_land_pop_8500_11300.csv 38050 bytes
+saved c0110405_tertiary_8600_11300.csv 113502 bytes
+saved c0110203_age_85_87.csv 108462 bytes
+saved c0110203_age_88_90.csv 109111 bytes
+saved c0110203_age_91_93.csv 109800 bytes
+saved c0110203_age_94_96.csv 110471 bytes
+saved c0110203_age_97_99.csv 110939 bytes
+saved c0110203_age_100_102.csv 111718 bytes
+saved c0110203_age_103_105.csv 112397 bytes
+saved c0110203_age_106_108.csv 112860 bytes
+saved c0110203_age_109_111.csv 113147 bytes
+saved c0110203_age_112_113.csv 75751 bytes
+saved c0110404_probe_113.csv 3778 bytes
+nid 6640 人力資源調查縣市別失業率 resources=1
+saved mp0101a10_county_unemployment.xml 316188 bytes
+nid 6637 人力資源調查失業率 resources=1
+saved mp0101a07_national_unemployment.xml 1027370 bytes
+nid 33441 人力資源調查重要結果 resources=11
+saved 104年人力資源調查重要結果_xml.xml 54996 bytes
+saved 105年人力資源調查重要結果_xml.xml 55071 bytes
+saved 106年人力資源調查重要結果_xml.xml 55069 bytes
+saved 107年人力資源調查重要結果_xml.xml 55070 bytes
+saved 108年人力資源調查重要結果_xml.xml 55072 bytes
+saved 109年人力資源調查重要結果_xml.xml 54322 bytes
+saved 110年人力資源調查重要結果_xml.xml 54288 bytes
+saved 111年人力資源調查重要結果_xml.xml 54287 bytes
+saved 112年人力資源調查重要結果_xml.xml 53426 bytes
+saved 113年人力資源調查重要結果_xml.xml 55076 bytes
+saved 114年人力資源調查重要結果_xml.xml 56871 bytes
+nid 9415 家庭收支調查-平均每戶可支配所得按區域別分 resources=1
+FAIL income 9415 UnicodeEncodeError: 'ascii' codec can't encode characters in position 45-58: ordinal not in range(128)
+nid 9417 家庭收支調查-平均每戶所得總額按區域別分 resources=1
+FAIL income 9417 UnicodeEncodeError: 'ascii' codec can't encode characters in position 45-57: ordinal not in range(128)
+nid 9418 家庭收支調查-平均每戶所得收入總計按區域別分 resources=1
+FAIL income 9418 UnicodeEncodeError: 'ascii' codec can't encode characters in position 45-59: ordinal not in range(128)
+nid 9419 家庭收支調查-平均每戶受僱人員報酬按區域別分 resources=1
+FAIL income 9419 UnicodeEncodeError: 'ascii' codec can't encode characters in position 45-59: ordinal not in range(128)
+nid 8409 各村里教育程度資料 resources=14
+saved village_edu_105.csv 1296864 bytes
+village edu 105 cols=50 rows=7852
+saved village_edu_114.csv 1363482 bytes
+village edu 114 cols=51 rows=7753
+saved village_edu_113.csv 1364651 bytes
+village edu 113 cols=51 rows=7749
+saved village_edu_104.csv 1296882 bytes
+village edu 104 cols=50 rows=7852
+saved village_edu_110.csv 1366193 bytes
+village edu 110 cols=51 rows=7735
+saved village_edu_111.csv 1366960 bytes
+village edu 111 cols=51 rows=7749
+saved village_edu_102.csv 356620 bytes
+FAIL parse village edu 102 'utf-8' codec can't decode byte 0xa0 in position 10: invalid start byte
+saved village_edu_108.csv 1374704 bytes
+village edu 108 cols=51 rows=7761
+saved village_edu_103.csv 357259 bytes
+FAIL parse village edu 103 'utf-8' codec can't decode byte 0xed in position 10: invalid continuation byte
+saved village_edu_106.csv 1390450 bytes
+village edu 106 cols=51 rows=7852
+saved village_edu_112.csv 1366157 bytes
+village edu 112 cols=51 rows=7749
+saved village_edu_109.csv 1371866 bytes
+village edu 109 cols=51 rows=7761
+saved village_edu_107.csv 1376128 bytes
+village edu 107 cols=51 rows=7761
+sex columns: roc_year | area | slice_name | 人口數性別概況 | 人口數_人 | 男_人 | 女_人 | 人口性比例_女=100
+population_sex_county rows=667 areas=23
+sex 113 areas: 區域別總計、南投縣、嘉義市、嘉義縣、基隆市、宜蘭縣、屏東縣、彰化縣、新北市、新竹市、新竹縣、桃園市、澎湖縣、臺中市、臺北市、臺南市、臺東縣、花蓮縣、苗栗縣、連江縣、金門縣、雲林縣、高雄市
+sex numeric cols: 人口數_人 | 男_人 | 女_人 | 人口性比例_女=100
+base columns: roc_year | area | slice_name | 土地面積、戶數與人口數 | 土地面積(平方公里) | 人口數(人) | 人口密度(人/平方公里) | 戶數(戶) | 戶量(人/戶)
+population_land_county rows=667
+edu columns: roc_year | area | slice_name | 15歲以上大專以上人口數 | 15歲以上大專以上人口 | 研究所(含博士班) | 大學學院 | 專科(含二、三年制、五專後二年) | 15歲以上大專以上比率(%)
+education_tertiary_county rows=1932
+edu detail 113 columns: roc_year | area | slice_name | 15歲以上人口數 | 總計_人 | 識字者_人 | 不識字者_人 | 不識字率_%
+age columns sample: roc_year | area | slice_name | 人口數 | 總計 | 0歲 | 1歲 | 2歲 ... n=107
+population_age_single_county rows=206103
+population_age_band_county rows=2001
+age total col 總計 113 national-like rows=69
+education_attainment_county rows=4069 years=[np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2020), np.int64(2021), np.int64(2022), np.int64(2023), np.int64(2024), np.int64(2025)]
+unemployment xml records=146 keys=['年月別_Year_and_month', '臺灣地區_Taiwan_Area_百分比', '北部地區_Northern_region_百分比', '新北市_New_Taipei_City_百分比', '臺北市_Taipei_City_百分比', '桃園市_Taoyuan_City_百分比']
+unemployment annual rows=1324 years=3889-3937
+Taiwan-area annual unemployment:
+Empty DataFrame
+Columns: [roc_year, ce_year, area, geo_level, unemployment_rate_pct, n_months]
+Index: []
+national unemployment groups=11 rows=13335
+employment 104年人力資源調查重要結果_xml.xml rows=25 cols=18
+employment 105年人力資源調查重要結果_xml.xml rows=25 cols=18
+employment 106年人力資源調查重要結果_xml.xml rows=25 cols=18
+employment 107年人力資源調查重要結果_xml.xml rows=25 cols=18
+employment 108年人力資源調查重要結果_xml.xml rows=25 cols=18
+employment 109年人力資源調查重要結果_xml.xml rows=25 cols=18
+employment 110年人力資源調查重要結果_xml.xml rows=25 cols=18
+employment 111年人力資源調查重要結果_xml.xml rows=25 cols=18
+employment 112年人力資源調查重要結果_xml.xml rows=25 cols=18
+employment 113年人力資源調查重要結果_xml.xml rows=25 cols=18
+employment 114年人力資源調查重要結果_xml.xml rows=25 cols=18
+employment_county_annual_wide rows=275 cols=40
+employment columns: 按地區別分_District_or_region | 總人口_Total_population_千人 | 年齡15歲以上民間人口_總計_Civilian_population_aged_15_years_and_over_Total_千人 | 年齡15歲以上民間人口_男_Civilian_population_aged_15_years_and_over_Male_千人 | 年齡15歲以上民間人口_女_Civilian_population_aged_15_years_and_over_Female_千人 | 勞動力_合計_Labor__Force_Total_千人 | 勞動力_男_Labor__Force_Male_千人 | 勞動力_女_Labor__Force_Female_千人 | 勞動力_就業者_小計_Labor__Force_Employed_Total_千人 | 勞動力_就業者_男_Labor__Force_Employed_Male_千人 | 勞動力_就業者_女_Labor__Force_Employed_Female_千人 | 勞動力_失業者_小計_Labor__Force_Unemployed_Total_千人 | 勞動力_失業者_男_Labor__Force_Unemployed_Male_千人 | 勞動力_失業者_女_Labor__Force_Unemployed_Female_千人 | 非勞動力_合計_Not_in_labor_force_Total_千人 | 非勞動力_男_Not_in_labor_force_Male_千人 | 非勞動力_女_Not_in_labor_force_Female_千人 | source_file
+wrote build_log

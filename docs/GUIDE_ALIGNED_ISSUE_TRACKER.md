@@ -22,7 +22,7 @@
 | **I-G** | 可重現 | 無 .git | **PARTIAL** | 本地 git init；Core 可重跑對齊四位；無 remote |
 | **I-H** | RQ3；Demo 1／7 | 無美國面板 | **DONE** | 合成 harness＋MEDSL 真實 US；country-only／joint／transfer |
 | **I-I** | RQ4；Demo 6 | 覆蓋 2.9–13.6% | **PARTIAL** | improved protocols＋US ~0.91 Ridge；**仍標探索** |
-| **I-J** | RQ2 | 僅地方 GCN | **DONE** | 總統縣市同窗 TW＋US SGC；trainable US GCN deferred |
+| **I-J** | RQ2 | 僅地方 GCN | **DONE** | 總統縣市同窗 TW＋US SGC；全縣 Queen 一層 GCN 四屆已完成且高於 0.0345 |
 | **I-K** | DA／low-data | 未做 | **PARTIAL** | CORAL／MMD／DANN／low-data 已跑；DA 未穩贏 |
 
 ---
@@ -61,8 +61,8 @@
 | 美國縣級面板（MEDSL＋社經） | **已有**（I-H 不再 blocker） |
 | 總統 RQ2 同窗 | **已有** |
 | History+Poll／Platform ablation | **已複製為 Extension**（見 `results/extension_poll_platform/README.md`） |
-| TEDS | 仍 **N/A-application** |
-| 全縣 trainable US GCN | **DEFERRED** |
+| TEDS／ANES 微資料 | **範圍外**（2026-12-18 只用公開資料；`docs/public_data_only.md`） |
+| 全縣 Queen 一層 trainable US GCN | **DONE**（2026-12-18；ResidualGCN 0.0563、TrainableGCN 0.0787；不進核心） |
 
 ### Teacher feedback (2026-10-30 16:32 Asia/Hong_Kong (UTC+8))
 Reorganized teacher report; edu/econ/media factor Extension at `results/factor_importance_edu_econ_media/`; citations in intro/lit/analysis; prediction after §4. Core specification unchanged.

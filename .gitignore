@@ -1,28 +1,6 @@
 __pycache__/
-*.py[cod]
-*$py.class
-.Python
+*.pyc
 .venv/
 venv/
-env/
 .env
-.DS_Store
-Thumbs.db
-*.zip
-*.tgz
-*.tar.gz
-raw/
-.idea/
-.vscode/
-~$*
-.ipynb_checkpoints/
-.fonts/
-.canvas_draft.tsx
-
-# local venv for news wordcloud extension
-.venv-news-wc/
-
-# bulky / regenerable news-wordcloud artifacts (keep headlines.csv + provenance)
-data/extension_news_wordcloud/rss_snapshots/
-data/extension_news_wordcloud/jieba_dict.txt.big
-data/extension_news_wordcloud/headlines_raw.csv
+fyp_us_taiwan_transfer/rq2_us_county/counties.geojson

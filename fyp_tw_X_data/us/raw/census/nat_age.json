@@ -1,0 +1,72 @@
+{
+  "US": {
+    "1996": {
+      "bands": [58703911, 36796805, 41809305, 43551263, 32799965, 21589986, 18824488, 15318561],
+      "vap": 199168835,
+      "total": 269394284,
+      "source": "https://www2.census.gov/programs-surveys/popest/datasets/1990-2000/intercensal/national/us-est90int-07-1996.csv",
+      "vintage": "1990-2000 intercensal"
+    },
+    "2000": {
+      "bands": [60279841, 39411622, 39804497, 45168843, 37998974, 24429066, 18383937, 16685631],
+      "vap": 209786222,
+      "total": 282162411,
+      "source": "https://www2.census.gov/programs-surveys/popest/datasets/2000-2010/intercensal/state/st-est00int-agesex.csv",
+      "vintage": "2000-2010 intercensal"
+    },
+    "2004": {
+      "bands": [60651802, 41948112, 39266556, 43800275, 41629930, 29305304, 18667533, 17535786],
+      "vap": 219507563,
+      "total": 292805298,
+      "source": "https://www2.census.gov/programs-surveys/popest/datasets/2000-2010/intercensal/state/st-est00int-agesex.csv",
+      "vintage": "2000-2010 intercensal"
+    },
+    "2008": {
+      "bands": [60907384, 43391492, 40207473, 42192486, 44460447, 34157063, 20505679, 18271942],
+      "vap": 229989364,
+      "total": 304093966,
+      "source": "https://www2.census.gov/programs-surveys/popest/datasets/2000-2010/intercensal/state/st-est00int-agesex.csv",
+      "vintage": "2000-2010 intercensal"
+    },
+    "2012": {
+      "bands": [61127458, 43970419, 42304034, 40511710, 44255965, 38575865, 23993263, 19138948],
+      "vap": 240164688,
+      "total": 313877662,
+      "source": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/national/asrh/nc-est2020-agesex-res.csv",
+      "vintage": "Vintage 2020"
+    },
+    "2016": {
+      "bands": [61021294, 43507796, 44775127, 40463900, 42703288, 41391871, 28593127, 20615352],
+      "vap": 249372462,
+      "total": 323071755,
+      "source": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/national/asrh/nc-est2020-agesex-res.csv",
+      "vintage": "Vintage 2020"
+    },
+    "2020": {
+      "bands": [60293426, 42555684, 46069646, 42136192, 40366133, 42403677, 32549398, 23109967],
+      "vap": 256662010,
+      "total": 329484123,
+      "source": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/national/asrh/nc-est2020-agesex-res.csv",
+      "vintage": "Vintage 2020"
+    },
+    "2024": {
+      "bands": [59698140, 44797761, 46453864, 45539224, 40780356, 41661725, 35444962, 25734956],
+      "vap": 266978268,
+      "total": 340110988,
+      "source": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/national/asrh/nc-est2024-agesex-res.csv",
+      "vintage": "Vintage 2024"
+    }
+  },
+  "checks": [
+    "1996 pass: July 1 both-sexes ages 0-99+100+ sum to All Age 269394284; VAP 199168835",
+    "2000 pass: US SEX 0 ages 0-85 sum to AGE 999 POPESTIMATE2000 282162411; VAP 209786222",
+    "2004 pass: US SEX 0 ages 0-85 sum to AGE 999 POPESTIMATE2004 292805298; VAP 219507563",
+    "2008 pass: US SEX 0 ages 0-85 sum to AGE 999 POPESTIMATE2008 304093966; VAP 229989364",
+    "2012 pass: SEX 0 ages 0-100 sum to AGE 999 POPESTIMATE2012 313877662; VAP 240164688",
+    "2016 pass: SEX 0 ages 0-100 sum to AGE 999 POPESTIMATE2016 323071755; VAP 249372462",
+    "2020 pass: SEX 0 AGE 999 POPESTIMATE2020 is 329484123; ages 0-100 sum matches; VAP 256662010",
+    "2024 pass: SEX 0 AGE 999 POPESTIMATE2024 is 340110988; VAP ages 18-100 is 266978268",
+    "pass: age 85 open end in 2000-2010 intercensal used once; age 999 and All Age not added on top",
+    "pass: vintage-2024 POPESTIMATE2020 was not written into the 2020 key; no year omitted"
+  ]
+}

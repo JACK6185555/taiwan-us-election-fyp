@@ -1,0 +1,4 @@
+family,model,adjacency,mae,rmse,n_years
+baseline,PreviousShare,queen_nodes,0.03448224207936683,0.04314920077448444,4
+trainable_gnn,ResidualGCN_L1,queen,0.056274458720888786,0.06912579344226144,4
+trainable_gnn,TrainableGCN_L1,queen,0.07872767384851637,0.0999723595458947,4

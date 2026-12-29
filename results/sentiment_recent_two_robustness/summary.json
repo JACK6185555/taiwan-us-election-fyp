@@ -1,0 +1,20 @@
+{
+  "built_utc": "2026-12-18T12:16:06Z",
+  "scope": "2020 and 2024",
+  "pre_election_cutoff": {
+    "TW_2020": "2020-01-11T00:00:00Z",
+    "TW_2024": "2024-01-13T00:00:00Z",
+    "US_2020": "2020-11-03T00:00:00Z",
+    "US_2024": "2024-11-05T00:00:00Z"
+  },
+  "taiwan_phases": "30-day thirds of the 90-day window, ending before polls open",
+  "scores": {
+    "v2": "published blend, including the PTT push/boo weight",
+    "v2_no_push": "v2 text score before the 0.65/0.35 push blend",
+    "lexicon_only": "posts with at least one lexicon hit; score is the lexicon mean",
+    "v2_no_notice": "v2 after dropping PTT titles tagged 公告"
+  },
+  "x_earlier_slices": "not fetched; full-archive search returned credits depleted",
+  "human_labels": "annotation_sample_2020_2024.csv is unlabeled",
+  "family_a_unchanged": true
+}

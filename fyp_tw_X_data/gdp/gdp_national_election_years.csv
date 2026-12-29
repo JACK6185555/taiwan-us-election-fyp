@@ -1,0 +1,9 @@
+election_year,roc_year,area,gdp_current_million_ntd,gdp_current_annual_change_pct,gdp_current_million_usd,gdp_chained_2021_million_ntd,real_growth_pct,gni_current_million_ntd,chain_reference_year,publication,source_file
+1996,85,全國,8031305,8.66,292473,8040421,6.18,8140368,2021,國民所得統計年報113年第1表,https://ws.dgbas.gov.tw/001/Upload/463/relfile/11025/235627/t1.xlsx
+2000,89,全國,10328549,5.34,330725,10082522,6.31,10465202,2021,國民所得統計年報113年第1表,https://ws.dgbas.gov.tw/001/Upload/463/relfile/11025/235627/t1.xlsx
+2004,93,全國,11596241,6.15,346881,11689118,6.95,11959648,2021,國民所得統計年報113年第1表,https://ws.dgbas.gov.tw/001/Upload/463/relfile/11025/235627/t1.xlsx
+2008,97,全國,13115096,-1.86,415824,14032900,0.80,13420912,2021,國民所得統計年報113年第1表,https://ws.dgbas.gov.tw/001/Upload/463/relfile/11025/235627/t1.xlsx
+2012,101,全國,14677765,2.91,495536,16130510,2.22,15109951,2021,國民所得統計年報113年第1表,https://ws.dgbas.gov.tw/001/Upload/463/relfile/11025/235627/t1.xlsx
+2016,105,全國,17555268,2.93,543002,17945024,2.17,18006409,2021,國民所得統計年報113年第1表,https://ws.dgbas.gov.tw/001/Upload/463/relfile/11025/235627/t1.xlsx
+2020,109,全國,20023752,5.53,676935,20402197,3.42,20682033,2021,國民所得統計年報113年第1表,https://ws.dgbas.gov.tw/001/Upload/463/relfile/11025/235627/t1.xlsx
+2024,113,全國,25737088,9.06,801529,23790526,5.27,26708991,2021,國民所得統計年報113年第1表,https://ws.dgbas.gov.tw/001/Upload/463/relfile/11025/235627/t1.xlsx

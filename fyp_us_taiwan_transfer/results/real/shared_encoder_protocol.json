@@ -1,0 +1,13 @@
+{
+  "features": [
+    "prev_share_A",
+    "log_total_votes",
+    "z_income",
+    "z_log_density"
+  ],
+  "epochs": 80,
+  "seed": 42,
+  "window": "train year < test year",
+  "not_core_specification": true,
+  "note": "Country heads share the encoder. One-head is the pooled control."
+}

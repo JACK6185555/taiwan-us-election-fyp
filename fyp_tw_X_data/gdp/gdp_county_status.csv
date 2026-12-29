@@ -1,0 +1,3 @@
+checked_date,geography,election_years,indicator,status,official_statement_url,note
+2026-12-02,縣市（現行22縣市及2010年前舊縣市）,1996;2000;2004;2008;2012;2016;2020;2024,國內生產毛額,未編製,https://www.dgbas.gov.tw/News_Content.aspx?n=3988&s=103078,行政院主計總處綜合統計處：未編製縣市別GDP。開放資料10935與縣市指標選單均無此指標。選舉年縣市GDP維持空白。
+2026-12-02,普查年的縣市,1996與2016有同年普查；2000;2004;2008;2012;2020;2024留白,工業及服務業普查企業單位生產毛額,已另存普查表,https://eng.stat.gov.tw/News_Content.aspx?n=2395&s=234023,第2個方法。檔案 census_enterprise_value_added_by_county.csv。當年價格、新臺幣千元。企業單位歸戶，含工業及服務業。縣市加總已對上各表總計。未併入 Core。

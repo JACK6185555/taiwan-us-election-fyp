@@ -1,0 +1,17 @@
+{
+  "taiwan_source": "https://www.ptt.cc/bbs/HatePolitics public HTML. 90-day windows from ptt_partial.json.",
+  "us_2016_2020_2024": "Earlier PullPush r/politics sample kept as-is (about 8 posts per entity). Not recrawled.",
+  "us_2012": "PullPush r/politics, persons only: Obama 200 and Romney 200, two pages each, cap 200. No party query in this partial.",
+  "arctic_shift": "Not used in this merge. Earlier Arctic Shift attempts returned HTTP 422 timeouts and were stopped.",
+  "pullpush_later_status": "A later PullPush request returned HTTP 429 and said it does not provide free scraping for agents. The 2012 rows were already stored before that refusal.",
+  "not_x_html_scrape": true,
+  "bodies_stored": false,
+  "ptt_2012": "HatePolitics in the 90-day window does not reach 20 posts per side. Left as a thin sample.",
+  "checkpoints_kept": [
+    "ptt_partial.json",
+    "reddit_partial.json"
+  ],
+  "not_family_a": true,
+  "robots": "PTT User-agent * Allow /; Content-Signal search=yes, ai-train=no, use=reference. No model training on the text.",
+  "date_built": "2026-12-18T11:32:33Z"
+}

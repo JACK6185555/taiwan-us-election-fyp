@@ -50,7 +50,7 @@
 | 民調可得性 | `docs/POLLS_AVAILABILITY.md`（**無**鄉鎮歷史民調面板） |
 | **香港因素**（敘事；未入模） | `docs/香港因素.md`；`data/hongkong_factor/`（MAC／教育部／民調 CSV） |
 
-**仍需申請：** TEDS 微資料（SRDA／TEDS 會員）；ESC **官方**趨勢 Excel（完整政黨偏好）。見 `docs/DATA_GAPS.md`。
+**資料政策（2026-12-18）：** 只用公開、免登入、免付費資料。TEDS、ESC 官方 Excel、ANES 微資料不進模型。清單見 [`docs/public_data_only.md`](docs/public_data_only.md)。
 
 **文獻脈絡（預測線 × 解釋線）：** [`docs/文獻脈絡路線.md`](docs/文獻脈絡路線.md)；申請資料未取得可貼 [`docs/申請資料未取得時之報告說明.md`](docs/申請資料未取得時之報告說明.md)。
 
@@ -100,7 +100,6 @@ taiwan-election-github/
 │   ├── parties/ / legislative/        # 補充：鄉鎮三黨
 │   ├── improved/ / improved_r2/       # 補充
 │   └── spatial_* / us_taiwan_transfer # 補充 RQ2／RQ3
-│   └── us_census_adjacency_pilot/     # US Census 鄰接＋SGC／MA GCN-lite
 ├── analysis/taiwan_core/              # 核心設定 鏡像
 ├── scripts/
 │   ├── taiwan_core_backtest.py        # ★ 核心設定

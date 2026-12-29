@@ -1,0 +1,11 @@
+{
+  "source": "https://www2.census.gov/programs-surveys/popest/datasets/1990-2000/intercensal/national/us-est90int-07-1996.csv",
+  "vintage": "1990-2000 intercensal resident, July 1 1996, both sexes",
+  "US": {
+    "1996": {
+      "bands": [58703911, 36796805, 41809305, 43551263, 32799965, 21589986, 18824488, 15318561],
+      "vap": 199168835,
+      "total": 269394284
+    }
+  }
+}

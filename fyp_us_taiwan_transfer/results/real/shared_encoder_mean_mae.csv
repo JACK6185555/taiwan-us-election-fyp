@@ -1,0 +1,7 @@
+model,country,mae,n_years
+SharedEncoder_one_head,TW,0.07438350200826849,4
+PreviousShare,TW,0.0792648157080057,4
+SharedEncoder_country_heads,TW,0.07995474344655559,4
+PreviousShare,US,0.0344831542219855,4
+SharedEncoder_one_head,US,0.03487474379941261,4
+SharedEncoder_country_heads,US,0.0349537269305507,4

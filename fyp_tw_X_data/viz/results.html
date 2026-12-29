@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-18 預測結果｜美台選舉</title>
+<style>
+  :root {
+    --bg: #070d16;
+    --card: #0e1826;
+    --ink: #e7f1fb;
+    --muted: #8ea4bb;
+    --line: #1c3348;
+    --accent: #3ee0c5;
+    --accent-2: #4cc3ff;
+    --shadow: 0 0 0 1px rgba(62, 224, 197, .04), 0 16px 40px rgba(0, 0, 0, .28);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; color: var(--ink); background: var(--bg);
+    font-family: "Segoe UI", "Microsoft JhengHei", "PingFang TC", sans-serif;
+    font-size: 15px; line-height: 1.55;
+  }
+  .side {
+    position: fixed; top: 0; left: 0; bottom: 0; width: 228px; z-index: 12;
+    overflow: auto;
+    background: linear-gradient(180deg, #0c1828 0%, #070d16 100%);
+    border-right: 1px solid #163044; padding: 18px 0 28px;
+  }
+  .brand { margin: 0 16px; color: var(--accent); letter-spacing: .16em; font-size: 12px; }
+  .brand-sub { margin: 4px 16px 8px; color: var(--ink); font-size: 15px; font-weight: 650; }
+  .side nav { display: flex; flex-direction: column; gap: 2px; margin: 8px 0 0; }
+  .side nav a {
+    color: var(--muted); text-decoration: none; font-size: 14px;
+    padding: 8px 16px; border-left: 2px solid transparent;
+  }
+  .side nav a:hover, .side nav a.on {
+    color: var(--accent); border-left-color: var(--accent);
+    background: rgba(62, 224, 197, .07);
+  }
+  .shell { margin-left: 228px; min-height: 100vh;
+    background:
+      radial-gradient(700px 240px at 90% -10%, rgba(76, 195, 255, .14), transparent 55%),
+      linear-gradient(rgba(76, 195, 255, .035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(76, 195, 255, .035) 1px, transparent 1px),
+      var(--bg);
+    background-size: auto, 28px 28px, 28px 28px, auto;
+  }
+  .yearbar {
+    position: relative; z-index: 20;
+    background: #0c1626;
+    border-bottom: 1px solid var(--line);
+  }
+  #electionYear {
+    min-width: 7.5rem; font-size: 16px; color-scheme: dark;
+    color: var(--ink); background: #12343a; border: 1px solid #3ee0c5; border-radius: 8px;
+    padding: 6px 28px 6px 12px;
+  }
+  .yearbar-inner, .wrap { max-width: 1080px; margin: 0 auto; }
+  .yearbar-inner { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 10px 20px; }
+  .place-switch { display: inline-flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+  .place-switch a {
+    color: var(--muted); text-decoration: none; font-size: 13px;
+    border: 1px solid #2a4660; border-radius: 8px; padding: 5px 10px;
+  }
+  .place-switch a.on, .place-switch a:hover { color: var(--accent); border-color: var(--accent); background: rgba(62, 224, 197, .07); }
+  .yearbar label { color: var(--muted); font-size: 13px; }
+  .wrap { padding: 28px 20px 46vh; }
+  h1, h2, h3 { font-weight: 650; letter-spacing: -.02em; }
+  h1 { font-size: 34px; line-height: 1.2; margin: 8px 0; }
+  h2 { font-size: 26px; margin: 42px 0 8px; scroll-margin-top: 72px; }
+  h3 { font-size: 18px; margin: 18px 0 8px; }
+  .kicker { letter-spacing: .12em; color: var(--accent); font-size: 12px; margin: 0; }
+  .lede { max-width: 74ch; color: #c5d5e6; }
+  .note { background: #102033; border-left: 3px solid var(--accent); border-radius: 10px; padding: 10px 14px; margin: 12px 0 16px; color: #d5e4f2; }
+  .kpis, .split { display: grid; gap: 12px; }
+  .kpis { grid-template-columns: repeat(4, 1fr); }
+  .split { grid-template-columns: 1fr 1fr; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 14px 16px; box-shadow: var(--shadow);
+  }
+  .kpi .label { color: var(--muted); font-size: 12px; }
+  .kpi .value { font-size: 28px; margin: 4px 0; font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+  .kpi .sub { color: var(--muted); font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+  th { color: var(--muted); font-size: 12px; font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .bar { display: grid; grid-template-columns: 9.5em 1fr 4.6em; gap: 8px; align-items: center; margin: 7px 0; }
+  .bar span.name { color: #c5d5e6; font-size: 13px; }
+  .track { height: 10px; background: #102033; border-radius: 99px; overflow: hidden; }
+  .fill { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #1a8f86, var(--accent)); }
+  .fill.us { background: linear-gradient(90deg, #1d6f99, var(--accent-2)); }
+  .fill.warn { background: linear-gradient(90deg, #8a5a22, #e0b15a); }
+  .bar b { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; color: var(--muted); font-size: 13px; margin: 4px 0 10px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  svg.chart { width: 100%; height: auto; display: block; }
+  svg.chart text { font-family: "Segoe UI", "Microsoft JhengHei", "PingFang TC", sans-serif; }
+  .score { display: flex; align-items: baseline; gap: 10px; }
+  .score strong { font-size: 42px; letter-spacing: -.04em; color: var(--accent); }
+  footer { color: var(--muted); font-size: 13px; }
+  footer a, .note a { color: var(--accent); }
+  @media (max-width: 860px) {
+    h1 { font-size: 30px; }
+    .side { position: sticky; top: 0; width: 100%; height: auto; border-right: 0; border-bottom: 1px solid var(--line); padding: 10px 0; }
+    .side nav { flex-direction: row; overflow: auto; }
+    .side nav a { border-left: 0; border-bottom: 2px solid transparent; white-space: nowrap; }
+    .shell { margin-left: 0; }
+    .kpis, .split { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<aside class="side">
+  <p class="brand">FYP · 2026-12-18</p>
+  <p class="brand-sub">預測結果</p>
+  <nav>
+    <a class="on" href="#score">完成度</a>
+    <a href="#core">核心誤差</a>
+    <a href="#groups">特徵組</a>
+    <a href="#encoder">共享編碼器</a>
+    <a href="#spatial">空間模型</a>
+    <a href="#interval">區間</a>
+    <a href="#open">尚未補上</a>
+  </nav>
+</aside>
+<div class="shell">
+<div class="yearbar">
+  <div class="yearbar-inner">
+    <label for="electionYear">年份</label>
+    <select id="electionYear" title="選擇年份">
+      <option value="all" selected>四年</option>
+      <option value="2012">2012</option>
+      <option value="2016">2016</option>
+      <option value="2020">2020</option>
+      <option value="2024">2024</option>
+    </select>
+    <span class="place-switch">
+      <a href="index.html">台灣</a>
+      <a href="us.html">美國</a>
+      <a href="compare.html">對照</a>
+      <a href="results.html" class="on">研究結果</a>
+    </span>
+  </div>
+</div>
+<div class="wrap">
+  <p class="kicker">EXPANDING WINDOW · 2012 / 2016 / 2020 / 2024</p>
+  <h1>今天的縣級得票份額結果</h1>
+  <p class="lede">訓練年早於測試年。臺灣目標是縣市 DPP 有效票份額，美國目標是縣 Democratic 兩黨份額。這一頁只報誤差、覆蓋率與完成度，不報誰當選。</p>
+  <p class="note">核心數字沒有改寫。共享編碼器、k-NN 圖與區間實驗都在各自的結果裡，沒有寫進 0.0793 與 0.0345。</p>
+
+  <h2 id="score">完成度</h2>
+  <div class="kpis">
+    <div class="card kpi"><div class="label">完成度</div><div class="value">91/100</div><div class="sub">原 83，這次補上 8</div></div>
+    <div class="card kpi"><div class="label">臺灣上一屆 MAE</div><div class="value">0.0793</div><div class="sub">四年平均，22 縣</div></div>
+    <div class="card kpi"><div class="label">美國上一屆 MAE</div><div class="value">0.0345</div><div class="sub">四年平均，約 3,111 縣</div></div>
+    <div class="card kpi"><div class="label">仍未補上</div><div class="value">9</div><div class="sub">區間、縣市民調、距離衰減</div></div>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <table>
+      <thead><tr><th>項目</th><th class="num">原缺</th><th class="num">這次</th><th>結果</th></tr></thead>
+      <tbody>
+        <tr><td>主表數字對齊</td><td class="num">2</td><td class="num">+2</td><td>臺灣 Random Forest 鎖定 0.1033。0.1041 是另一次重跑。</td></tr>
+        <tr><td>空間模型</td><td class="num">2</td><td class="num">+1</td><td>k-NN 一層 GCN 已跑完，平均誤差高於上一屆。</td></tr>
+        <tr><td>跨國共享編碼器</td><td class="num">3</td><td class="num">+2</td><td>已跑完。美國四年平均沒有低過 0.0345。</td></tr>
+        <tr><td>單一交件</td><td class="num">3</td><td class="num">+3</td><td>本地記錄在專案根目錄 commit 3c648d4。這一頁是公開預覽。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="core">核心誤差</h2>
+  <div class="split">
+    <div class="card">
+      <h3>臺灣 · 縣市 DPP 份額</h3>
+      <div class="bar"><span class="name">上一屆</span><span class="track"><span class="fill" style="width:44.4%"></span></span><b>0.0793</b></div>
+      <div class="bar"><span class="name">Random Forest</span><span class="track"><span class="fill warn" style="width:57.9%"></span></span><b>0.1033</b></div>
+      <div class="bar"><span class="name">HistGradient</span><span class="track"><span class="fill warn" style="width:66.6%"></span></span><b>0.1189</b></div>
+      <div class="bar"><span class="name">Ridge</span><span class="track"><span class="fill warn" style="width:100%"></span></span><b>0.1786</b></div>
+      <p class="lede" style="margin:8px 0 0">條的長度以 Ridge 0.1786 為滿格。越短越好。四年平均仍是上一屆最低。2024 年 HistGradientBoosting 0.1508 低於上一屆 0.1596，沒有改變四年平均。</p>
+    </div>
+    <div class="card">
+      <h3>美國 · 縣 Democratic 兩黨份額</h3>
+      <div class="bar"><span class="name">上一屆</span><span class="track"><span class="fill us" style="width:62.3%"></span></span><b>0.0345</b></div>
+      <div class="bar"><span class="name">Random Forest</span><span class="track"><span class="fill us" style="width:95.5%"></span></span><b>0.0529</b></div>
+      <div class="bar"><span class="name">Ridge</span><span class="track"><span class="fill us" style="width:97.3%"></span></span><b>0.0539</b></div>
+      <div class="bar"><span class="name">HistGradient</span><span class="track"><span class="fill us" style="width:100%"></span></span><b>0.0554</b></div>
+      <p class="lede" style="margin:8px 0 0">條的長度以 HistGradientBoosting 0.0554 為滿格。2016 年訓練模型略低於上一屆 0.0661。四年平均仍是上一屆最低。</p>
+    </div>
+  </div>
+
+  <h2 id="groups">特徵組</h2>
+  <p class="lede">同一套時間外回測。條越短越好。青線是上一屆得票原值，沒有再配係數。金條是 Ridge，藍條是 Random Forest。這張圖不改核心主表的 0.0793 與 0.0345。</p>
+  <div class="split">
+    <div class="card">
+      <h3>臺灣 · 特徵組</h3>
+      <div class="legend"><span><i style="background:#3ee0c5"></i>上一屆原值</span><span><i style="background:#e0b15a"></i>Ridge</span><span><i style="background:#4cc3ff"></i>Random Forest</span></div>
+      <svg class="chart" viewBox="0 0 760 320" role="img" aria-label="臺灣特徵組四年平均 MAE。只有上一屆加經濟的 Ridge 0.0725 低於上一屆 0.0793，Random Forest 都更高。只有教育或只有經濟明顯更高。">
+        <line x1="408.9" y1="18" x2="408.9" y2="300" stroke="#3ee0c5" stroke-dasharray="4 3"/>
+        <g font-size="13" fill="#c5d5e6">
+          <text x="8" y="46">上一屆</text>
+          <rect x="176" y="32" width="232.9" height="14" rx="3" fill="#3ee0c5"/>
+          <text x="414" y="44" fill="#e7f1fb">0.0793</text>
+          <text x="8" y="94">+經濟</text>
+          <rect x="176" y="74" width="213" height="12" rx="3" fill="#e0b15a"/>
+          <text x="394" y="84" fill="#e7f1fb">0.0725</text>
+          <rect x="176" y="90" width="259.1" height="12" rx="3" fill="#4cc3ff"/>
+          <text x="440" y="100" fill="#e7f1fb">0.0882</text>
+          <text x="8" y="142">+教育</text>
+          <rect x="176" y="122" width="261.4" height="12" rx="3" fill="#e0b15a"/>
+          <text x="442" y="132" fill="#e7f1fb">0.0890</text>
+          <rect x="176" y="138" width="272.6" height="12" rx="3" fill="#4cc3ff"/>
+          <text x="454" y="148" fill="#e7f1fb">0.0928</text>
+          <text x="8" y="190">+教育+經濟</text>
+          <rect x="176" y="170" width="228" height="12" rx="3" fill="#e0b15a"/>
+          <text x="410" y="180" fill="#e7f1fb">0.0776</text>
+          <rect x="176" y="186" width="277.9" height="12" rx="3" fill="#4cc3ff"/>
+          <text x="460" y="196" fill="#e7f1fb">0.0946</text>
+          <text x="8" y="238">只有經濟</text>
+          <rect x="176" y="218" width="310.8" height="12" rx="3" fill="#e0b15a"/>
+          <text x="492" y="228" fill="#e7f1fb">0.1058</text>
+          <rect x="176" y="234" width="355.7" height="12" rx="3" fill="#4cc3ff"/>
+          <text x="538" y="244" fill="#e7f1fb">0.1211</text>
+          <text x="8" y="286">只有教育</text>
+          <rect x="176" y="266" width="391" height="12" rx="3" fill="#e0b15a"/>
+          <text x="572" y="276" fill="#e7f1fb">0.1331</text>
+          <rect x="176" y="282" width="421.8" height="12" rx="3" fill="#4cc3ff"/>
+          <text x="604" y="292" fill="#e7f1fb">0.1436</text>
+        </g>
+      </svg>
+      <p class="lede" style="margin:8px 0 0">橫軸滿格是 0.16。金條 0.0725 在青線左邊，但同組藍條 0.0882 在右邊。不能寫成「加入經濟就更好」。</p>
+    </div>
+    <div class="card">
+      <h3>美國 · 特徵組</h3>
+      <div class="legend"><span><i style="background:#3ee0c5"></i>上一屆原值</span><span><i style="background:#e0b15a"></i>Ridge</span><span><i style="background:#4cc3ff"></i>Random Forest</span></div>
+      <svg class="chart" viewBox="0 0 760 320" role="img" aria-label="美國特徵組四年平均 MAE。所有加上教育或經濟的模型都高於上一屆 0.0345。拿掉上一屆之後誤差約 0.12 到 0.13。">
+        <line x1="284.1" y1="18" x2="284.1" y2="300" stroke="#3ee0c5" stroke-dasharray="4 3"/>
+        <g font-size="13" fill="#c5d5e6">
+          <text x="8" y="46">上一屆</text>
+          <rect x="176" y="32" width="108.1" height="14" rx="3" fill="#3ee0c5"/>
+          <text x="290" y="44" fill="#e7f1fb">0.0345</text>
+          <text x="8" y="94">+經濟</text>
+          <rect x="176" y="74" width="137.9" height="12" rx="3" fill="#e0b15a"/>
+          <text x="320" y="84" fill="#e7f1fb">0.0440</text>
+          <rect x="176" y="90" width="145.1" height="12" rx="3" fill="#4cc3ff"/>
+          <text x="328" y="100" fill="#e7f1fb">0.0463</text>
+          <text x="8" y="142">+教育</text>
+          <rect x="176" y="122" width="132.9" height="12" rx="3" fill="#e0b15a"/>
+          <text x="314" y="132" fill="#e7f1fb">0.0424</text>
+          <rect x="176" y="138" width="141.3" height="12" rx="3" fill="#4cc3ff"/>
+          <text x="324" y="148" fill="#e7f1fb">0.0451</text>
+          <text x="8" y="190">+教育+經濟</text>
+          <rect x="176" y="170" width="137.2" height="12" rx="3" fill="#e0b15a"/>
+          <text x="320" y="180" fill="#e7f1fb">0.0438</text>
+          <rect x="176" y="186" width="148.5" height="12" rx="3" fill="#4cc3ff"/>
+          <text x="330" y="196" fill="#e7f1fb">0.0474</text>
+          <text x="8" y="238">只有經濟</text>
+          <rect x="176" y="218" width="402.9" height="12" rx="3" fill="#e0b15a"/>
+          <text x="584" y="228" fill="#e7f1fb">0.1286</text>
+          <rect x="176" y="234" width="375.1" height="12" rx="3" fill="#4cc3ff"/>
+          <text x="558" y="244" fill="#e7f1fb">0.1197</text>
+          <text x="8" y="286">只有教育</text>
+          <rect x="176" y="266" width="408.3" height="12" rx="3" fill="#e0b15a"/>
+          <text x="590" y="276" fill="#e7f1fb">0.1303</text>
+          <rect x="176" y="282" width="369.4" height="12" rx="3" fill="#4cc3ff"/>
+          <text x="552" y="292" fill="#e7f1fb">0.1179</text>
+        </g>
+      </svg>
+      <p class="lede" style="margin:8px 0 0">橫軸滿格是 0.15。含上一屆的組都在青線右邊。沒有上一屆的組大約是三到四倍長。</p>
+    </div>
+  </div>
+
+  <h3>臺灣核心模型 · 拿掉一組</h3>
+  <p class="lede">16 個特徵的核心模型。每一列是拿掉該組之後的四屆平均 MAE。青線仍是 0.0793。三個模型的每一條都在線的右邊。</p>
+  <div class="card">
+    <div class="legend"><span><i style="background:#e0b15a"></i>Ridge</span><span><i style="background:#d18bd0"></i>HistGradientBoosting</span><span><i style="background:#4cc3ff"></i>Random Forest</span><span><i style="background:#3ee0c5"></i>上一屆原值</span></div>
+    <svg class="chart" viewBox="0 0 760 340" role="img" aria-label="臺灣拿掉特徵組後的 MAE。全部特徵的 Ridge 是 0.1786。只配上一屆的 Ridge 是 0.1013，仍高於不配係數的 0.0793。">
+      <line x1="310.7" y1="16" x2="310.7" y2="324" stroke="#3ee0c5" stroke-dasharray="4 3"/>
+      <g font-size="13" fill="#c5d5e6">
+        <text x="4" y="40">全部特徵</text>
+        <rect x="168" y="26" width="321.5" height="9" rx="2" fill="#e0b15a"/><text x="500" y="34" fill="#e7f1fb">0.1786</text>
+        <rect x="168" y="37" width="214" height="9" rx="2" fill="#d18bd0"/><text x="500" y="45" fill="#e7f1fb">0.1189</text>
+        <rect x="168" y="48" width="185.9" height="9" rx="2" fill="#4cc3ff"/><text x="500" y="56" fill="#e7f1fb">0.1033</text>
+        <text x="4" y="92">只配上一屆</text>
+        <rect x="168" y="78" width="182.3" height="9" rx="2" fill="#e0b15a"/><text x="500" y="86" fill="#e7f1fb">0.1013</text>
+        <rect x="168" y="89" width="209.7" height="9" rx="2" fill="#d18bd0"/><text x="500" y="97" fill="#e7f1fb">0.1165</text>
+        <rect x="168" y="100" width="207.2" height="9" rx="2" fill="#4cc3ff"/><text x="500" y="108" fill="#e7f1fb">0.1151</text>
+        <text x="4" y="144">拿掉上一屆</text>
+        <rect x="168" y="130" width="196.2" height="9" rx="2" fill="#e0b15a"/><text x="500" y="138" fill="#e7f1fb">0.1090</text>
+        <rect x="168" y="141" width="172.1" height="9" rx="2" fill="#d18bd0"/><text x="500" y="149" fill="#e7f1fb">0.0956</text>
+        <rect x="168" y="152" width="188.1" height="9" rx="2" fill="#4cc3ff"/><text x="500" y="160" fill="#e7f1fb">0.1045</text>
+        <text x="4" y="196">拿掉更早選舉</text>
+        <rect x="168" y="182" width="318.6" height="9" rx="2" fill="#e0b15a"/><text x="500" y="190" fill="#e7f1fb">0.1770</text>
+        <rect x="168" y="193" width="216.9" height="9" rx="2" fill="#d18bd0"/><text x="500" y="201" fill="#e7f1fb">0.1205</text>
+        <rect x="168" y="204" width="187.4" height="9" rx="2" fill="#4cc3ff"/><text x="500" y="212" fill="#e7f1fb">0.1041</text>
+        <text x="4" y="248">拿掉得票差</text>
+        <rect x="168" y="234" width="340.4" height="9" rx="2" fill="#e0b15a"/><text x="520" y="242" fill="#e7f1fb">0.1891</text>
+        <rect x="168" y="245" width="220.1" height="9" rx="2" fill="#d18bd0"/><text x="500" y="253" fill="#e7f1fb">0.1223</text>
+        <rect x="168" y="256" width="186.8" height="9" rx="2" fill="#4cc3ff"/><text x="500" y="264" fill="#e7f1fb">0.1038</text>
+        <text x="4" y="300">拿掉投票率變化</text>
+        <rect x="168" y="286" width="291.8" height="9" rx="2" fill="#e0b15a"/><text x="500" y="294" fill="#e7f1fb">0.1621</text>
+        <rect x="168" y="297" width="203.8" height="9" rx="2" fill="#d18bd0"/><text x="500" y="305" fill="#e7f1fb">0.1132</text>
+        <rect x="168" y="308" width="185.4" height="9" rx="2" fill="#4cc3ff"/><text x="500" y="316" fill="#e7f1fb">0.1030</text>
+      </g>
+    </svg>
+  </div>
+  <p class="note">橫軸滿格是 0.20。Ridge 把 16 個特徵一起放進去是 0.1786；只拿上一屆再配係數仍是 0.1013。兩種都高於不配係數的上一屆。</p>
+
+  <h3>臺灣 · 上一屆與「上一屆 + 經濟」按年</h3>
+  <p class="lede">上方的 0.0725 是四年平均。下面四組柱把年份拆開。上方年份選單會把沒選到的年份變淡。</p>
+  <div class="card">
+    <div class="legend"><span><i style="background:#3ee0c5"></i>上一屆</span><span><i style="background:#e0b15a"></i>上一屆 + 經濟 Ridge</span></div>
+    <svg class="chart" viewBox="0 0 760 300" role="img" aria-label="臺灣 2012、2016、2020、2024。只有 2016 年上一屆加經濟的 Ridge 明顯短於上一屆。2024 年更長。">
+      <line x1="48" y1="240" x2="730" y2="240" stroke="#1c3348"/>
+      <text x="8" y="20" fill="#8ea4bb" font-size="12">0.20</text>
+      <text x="8" y="244" fill="#8ea4bb" font-size="12">0</text>
+      <g data-chart-year="2012">
+        <rect x="90" y="201.8" width="36" height="38.2" rx="3" fill="#3ee0c5"/>
+        <rect x="134" y="197.6" width="36" height="42.4" rx="3" fill="#e0b15a"/>
+        <text x="108" y="190" fill="#e7f1fb" font-size="12" text-anchor="middle">0.040</text>
+        <text x="152" y="186" fill="#e7f1fb" font-size="12" text-anchor="middle">0.045</text>
+        <text x="130" y="262" fill="#c5d5e6" font-size="14" text-anchor="middle">2012</text>
+      </g>
+      <g data-chart-year="2016">
+        <rect x="260" y="147" width="36" height="93" rx="3" fill="#3ee0c5"/>
+        <rect x="304" y="195.9" width="36" height="44.1" rx="3" fill="#e0b15a"/>
+        <text x="278" y="136" fill="#e7f1fb" font-size="12" text-anchor="middle">0.098</text>
+        <text x="322" y="184" fill="#e7f1fb" font-size="12" text-anchor="middle">0.046</text>
+        <text x="300" y="262" fill="#c5d5e6" font-size="14" text-anchor="middle">2016</text>
+      </g>
+      <g data-chart-year="2020">
+        <rect x="430" y="221.7" width="36" height="18.3" rx="3" fill="#3ee0c5"/>
+        <rect x="474" y="216.2" width="36" height="23.8" rx="3" fill="#e0b15a"/>
+        <text x="448" y="210" fill="#e7f1fb" font-size="12" text-anchor="middle">0.019</text>
+        <text x="492" y="204" fill="#e7f1fb" font-size="12" text-anchor="middle">0.025</text>
+        <text x="470" y="262" fill="#c5d5e6" font-size="14" text-anchor="middle">2020</text>
+      </g>
+      <g data-chart-year="2024">
+        <rect x="600" y="88.4" width="36" height="151.6" rx="3" fill="#3ee0c5"/>
+        <rect x="644" y="74.6" width="36" height="165.4" rx="3" fill="#e0b15a"/>
+        <text x="618" y="78" fill="#e7f1fb" font-size="12" text-anchor="middle">0.160</text>
+        <text x="662" y="64" fill="#e7f1fb" font-size="12" text-anchor="middle">0.174</text>
+        <text x="640" y="262" fill="#c5d5e6" font-size="14" text-anchor="middle">2024</text>
+      </g>
+    </svg>
+  </div>
+  <p class="note">2016 年 Ridge 從 0.0979 降到 0.0464。2012、2020、2024 都比上一屆高。四年平均 0.0725 幾乎是這一年拉下來的。</p>
+
+  <h3>打亂特徵組之後，誤差上升多少</h3>
+  <p class="lede">在「上一屆 + 教育 + 經濟」的 Random Forest 上置換一組。上升越多，模型越依賴那一組。這是預測依賴，不是因果。</p>
+  <div class="split">
+    <div class="card">
+      <h3>臺灣</h3>
+      <svg class="chart" viewBox="0 0 640 150" role="img" aria-label="臺灣群組置換。上一屆使 MAE 上升 0.0548，經濟 0.0006，教育是負 0.0002。">
+        <g font-size="13" fill="#c5d5e6">
+          <text x="8" y="36">上一屆</text>
+          <rect x="90" y="22" width="438" height="16" rx="3" fill="#3ee0c5"/>
+          <text x="536" y="35" fill="#e7f1fb">0.0548</text>
+          <text x="8" y="76">經濟</text>
+          <rect x="90" y="64" width="8" height="16" rx="3" fill="#e0b15a"/>
+          <text x="106" y="77" fill="#e7f1fb">0.0006</text>
+          <text x="8" y="116">教育</text>
+          <text x="90" y="117" fill="#e7f1fb">−0.0002</text>
+        </g>
+      </svg>
+      <p class="lede" style="margin:8px 0 0">橫軸滿格 0.06。教育打亂後誤差沒有上升。</p>
+    </div>
+    <div class="card">
+      <h3>美國</h3>
+      <svg class="chart" viewBox="0 0 640 150" role="img" aria-label="美國群組置換。上一屆使 MAE 上升 0.1284，經濟 0.0014，教育 0.0007。">
+        <g font-size="13" fill="#c5d5e6">
+          <text x="8" y="36">上一屆</text>
+          <rect x="90" y="22" width="458" height="16" rx="3" fill="#4cc3ff"/>
+          <text x="556" y="35" fill="#e7f1fb">0.1284</text>
+          <text x="8" y="76">經濟</text>
+          <rect x="90" y="64" width="6" height="16" rx="3" fill="#e0b15a"/>
+          <text x="104" y="77" fill="#e7f1fb">0.0014</text>
+          <text x="8" y="116">教育</text>
+          <rect x="90" y="104" width="4" height="16" rx="3" fill="#d18bd0"/>
+          <text x="102" y="117" fill="#e7f1fb">0.0007</text>
+        </g>
+      </svg>
+      <p class="lede" style="margin:8px 0 0">橫軸滿格 0.14。教育和經濟相對上一屆幾乎看不見。</p>
+    </div>
+  </div>
+
+  <h2 id="encoder">共享編碼器</h2>
+  <p class="lede">四個共用特徵，各國仍用自己的上一屆得票。共享 MLP 後面接單一輸出頭，或分國輸出頭。80 個 epoch，batch 512，種子 42。這不是把一國的政治直接搬到另一國。</p>
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>模型</th><th class="num">臺灣四年</th><th class="num" data-year="2012">2012</th><th class="num" data-year="2016">2016</th><th class="num" data-year="2020">2020</th><th class="num" data-year="2024">2024</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>上一屆</td><td class="num">0.0793</td><td class="num">0.0402</td><td class="num">0.0979</td><td class="num">0.0193</td><td class="num">0.1596</td></tr>
+        <tr><td>單一輸出頭</td><td class="num">0.0744</td><td class="num">0.0181</td><td class="num">0.0747</td><td class="num">0.0276</td><td class="num">0.1771</td></tr>
+        <tr><td>分國輸出頭</td><td class="num">0.0800</td><td class="num">0.0318</td><td class="num">0.0915</td><td class="num">0.0357</td><td class="num">0.1608</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <table>
+      <thead>
+        <tr><th>模型</th><th class="num">美國四年</th><th class="num" data-year="2012">2012</th><th class="num" data-year="2016">2016</th><th class="num" data-year="2020">2020</th><th class="num" data-year="2024">2024</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>上一屆</td><td class="num">0.0345</td><td class="num">0.0343</td><td class="num">0.0661</td><td class="num">0.0189</td><td class="num">0.0187</td></tr>
+        <tr><td>單一輸出頭</td><td class="num">0.0349</td><td class="num">0.0417</td><td class="num">0.0589</td><td class="num">0.0233</td><td class="num">0.0157</td></tr>
+        <tr><td>分國輸出頭</td><td class="num">0.0350</td><td class="num">0.0420</td><td class="num">0.0588</td><td class="num">0.0236</td><td class="num">0.0155</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">臺灣單一輸出頭的 0.0744 來自 2012 與 2016。2024 年是 0.177，上一屆是 0.160。美國四年平均 0.0349 與 0.0350 都高於 0.0345。</p>
+
+  <h2 id="spatial">空間模型 · 美國全縣</h2>
+  <p class="lede">同一批約 3,111 個縣。Queen 與 k-NN（k = 5）的一層可訓練 GCN 都已跑完。距離衰減那張圖的可訓練版沒有跑，該圖上的 SGC 已經高於上一屆。</p>
+  <div class="card">
+    <table>
+      <thead><tr><th>圖</th><th>模型</th><th class="num">四年平均 MAE</th></tr></thead>
+      <tbody>
+        <tr><td>同一批縣</td><td>上一屆</td><td class="num">0.0345</td></tr>
+        <tr><td>Queen</td><td>ResidualGCN 一層</td><td class="num">0.0563</td></tr>
+        <tr><td>Queen</td><td>TrainableGCN 一層</td><td class="num">0.0787</td></tr>
+        <tr><td>k-NN</td><td>ResidualGCN 一層</td><td class="num">0.0565</td></tr>
+        <tr><td>k-NN</td><td>TrainableGCN 一層</td><td class="num">0.0818</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="interval">區間</h2>
+  <p class="lede">名義覆蓋率 90%。校正年是測試年的前一屆，模型只在更早的選舉上擬合。半寬取共形分位數與測試年前縣級擺幅 90% 分位的較大者。測試年的真實得票沒有用來選寬度。</p>
+  <div class="card">
+    <table>
+      <thead><tr><th>美國</th><th class="num">共形最低覆蓋</th><th class="num">包絡最低覆蓋</th><th class="num">包絡平均寬度</th></tr></thead>
+      <tbody>
+        <tr><td>Ridge</td><td class="num">0.787</td><td class="num">0.787</td><td class="num">0.235</td></tr>
+        <tr><td>HistGradientBoosting</td><td class="num">0.724</td><td class="num">0.724</td><td class="num">0.234</td></tr>
+        <tr><td>Random Forest</td><td class="num">0.713</td><td class="num">0.713</td><td class="num">0.225</td></tr>
+        <tr><td>上一屆</td><td class="num">0.581</td><td class="num">0.581</td><td class="num">0.193</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">最低點都在 2016。共形半寬本來就寬過擺幅下限，所以包絡沒有把 2016 拉到 90%。臺灣 2024 在這次選舉特徵重配下仍遠低於 90%。區間維持探索結果。</p>
+
+  <h2 id="open">尚未補上的 9 分</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th>項目</th><th class="num">分數</th><th>原因</th></tr></thead>
+      <tbody>
+        <tr><td>區間，以及 Demo 6</td><td class="num">5</td><td>2016 美國 Ridge 覆蓋率停在 0.787。臺灣 2024 遠低於 90%。</td></tr>
+        <tr><td>縣市歷史民調</td><td class="num">2</td><td>公開、免登入、機器可讀的縣市面板不存在。全國民調留在延伸實驗。</td></tr>
+        <tr><td>距離衰減可訓練 GCN</td><td class="num">1</td><td>該圖邊數約為 Queen 的 17 倍，其上 SGC 已較差。</td></tr>
+        <tr><td>遷移剩下的部分</td><td class="num">1</td><td>共用特徵仍然只有上一屆得票、票數與兩個社會經濟變數。</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">情緒分析不在這 91 分裡。93 則標註樣本還沒有人工語氣標籤。這一頁不把模型分數當成人工標籤，也不把討論區情緒加進得票誤差。</p>
+  <footer>
+    <p>頁面日期 2026-12-18。資料總覽仍在 <a href="index.html">台灣</a>、<a href="us.html">美國</a>、<a href="compare.html">對照</a>。這一頁的數字是縣級得票份額的時間外誤差，不是勝選機率。</p>
+  </footer>
+</div>
+</div>
+<script>
+(function () {
+  var links = document.querySelectorAll(".side nav a");
+  function mark() {
+    var current = links[0];
+    document.querySelectorAll(".wrap h2").forEach(function (node) {
+      if (node.getBoundingClientRect().top < 120) {
+        var match = document.querySelector('.side nav a[href="#' + node.id + '"]');
+        if (match) current = match;
+      }
+    });
+    links.forEach(function (a) { a.classList.toggle("on", a === current); });
+  }
+  links.forEach(function (a) {
+    a.addEventListener("click", function () {
+      links.forEach(function (x) { x.classList.toggle("on", x === a); });
+    });
+  });
+  window.addEventListener("scroll", mark, { passive: true });
+  mark();
+  var sel = document.getElementById("electionYear");
+  function showYear(year) {
+    document.querySelectorAll("table").forEach(function (table) {
+      var head = table.tHead && table.tHead.rows[0];
+      if (!head) return;
+      var yearCols = [];
+      for (var i = 0; i < head.cells.length; i++) {
+        if (head.cells[i].dataset.year) yearCols.push(i);
+      }
+      if (!yearCols.length) return;
+      for (var r = 0; r < table.rows.length; r++) {
+        yearCols.forEach(function (i) {
+          if (!table.rows[r].cells[i]) return;
+          var colYear = head.cells[i].dataset.year;
+          table.rows[r].cells[i].style.display = (year === "all" || colYear === year) ? "" : "none";
+        });
+      }
+    });
+    document.querySelectorAll("[data-chart-year]").forEach(function (node) {
+      var y = node.getAttribute("data-chart-year");
+      node.style.opacity = (year === "all" || y === year) ? "1" : "0.22";
+    });
+  }
+  sel.addEventListener("change", function () { showYear(sel.value); });
+  var start = new URLSearchParams(location.search).get("year");
+  if (start && sel.querySelector('option[value="' + start + '"]')) {
+    sel.value = start;
+    showYear(start);
+  }
+})();
+</script>
+</body>
+</html>

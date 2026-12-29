@@ -1,0 +1,7 @@
+{
+  "conformal": "fit on years < calibration year; calibration year is the previous election",
+  "envelope": "half-width = max(conformal quantile, 90% quantile of pre-test county absolute swings)",
+  "alpha": 0.1,
+  "core_mae_unchanged": true,
+  "test_labels_used_to_choose_width": false
+}

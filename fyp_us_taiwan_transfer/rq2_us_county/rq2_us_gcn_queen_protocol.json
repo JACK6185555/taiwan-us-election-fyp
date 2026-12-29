@@ -1,0 +1,10 @@
+{
+  "protocol": "expanding window, train year < test year, queen graph, four test years",
+  "nodes": 3111,
+  "islands_added": 7,
+  "max_epochs": 40,
+  "patience": 10,
+  "seed": 42,
+  "not_core_specification": true,
+  "core_us_previous_mae_unchanged": 0.0345
+}

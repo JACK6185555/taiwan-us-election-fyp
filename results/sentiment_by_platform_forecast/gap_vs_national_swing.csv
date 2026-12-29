@@ -1,0 +1,9 @@
+source,country,election_year,camp_gap_v2,national_swing,sign_matches_swing,n_counties,n_left,n_right,se_gap,role
+PTT,TW,2020,0.0696,0.0113,True,22,130,165,0.038,usable
+PTT,TW,2024,0.0091,-0.1596,False,22,67,48,0.0573,usable
+Reddit,US,2020,0.1795,0.0055,True,3111,9,12,0.1649,thin_sample
+Reddit,US,2024,-0.1725,-0.0171,True,3112,10,15,0.1494,thin_sample
+X,TW,2020,0.1562,0.0113,True,22,22,34,0.1548,usable
+X,TW,2024,0.1795,-0.1596,False,22,65,39,0.1067,usable
+X,US,2020,-0.0162,0.0055,False,3111,24,29,0.1456,usable
+X,US,2024,-0.0316,-0.0171,True,3112,45,55,0.0948,usable

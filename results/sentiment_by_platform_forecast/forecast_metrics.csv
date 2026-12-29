@@ -1,0 +1,9 @@
+source,country,test_year,train_years,n_train_elections,n_train,n_test,model,predicted_swing,mae,rmse,delta_mae_vs_previous,status
+PTT,TW,2020,,0,0,22,not_fitted,,,,,need_two_earlier_elections
+PTT,TW,2024,2020,1,22,22,not_fitted,,,,,one_prior_election
+Reddit,US,2020,,0,0,3111,not_fitted,,,,,thin_sample
+Reddit,US,2024,,0,0,3112,not_fitted,,,,,thin_sample
+X,TW,2020,,0,0,22,not_fitted,,,,,need_two_earlier_elections
+X,TW,2024,2020,1,22,22,not_fitted,,,,,one_prior_election
+X,US,2020,,0,0,3111,not_fitted,,,,,need_two_earlier_elections
+X,US,2024,2020,1,3111,3112,not_fitted,,,,,one_prior_election

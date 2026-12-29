@@ -1,0 +1,5 @@
+source,country,gap_2020,se_2020,n_left_2020,n_right_2020,swing_2020,role_2020,gap_2024,se_2024,n_left_2024,n_right_2024,swing_2024,role_2024,delta_gap,delta_swing,se_delta_gap,delta_gap_clears_zero,change_same_sign,gap_2024_matches_swing
+PTT,TW,0.0696,0.038,130,165,0.0113,usable,0.0091,0.0573,67,48,-0.1596,usable,-0.0605,-0.1709,0.0688,False,True,False
+Reddit,US,0.1795,0.1649,9,12,0.0055,thin_sample,-0.1725,0.1494,10,15,-0.0171,thin_sample,-0.352,-0.0226,0.2225,False,True,True
+X,TW,0.1562,0.1548,22,34,0.0113,usable,0.1795,0.1067,65,39,-0.1596,usable,0.0233,-0.1709,0.188,False,False,False
+X,US,-0.0162,0.1456,24,29,0.0055,usable,-0.0316,0.0948,45,55,-0.0171,usable,-0.0154,-0.0226,0.1737,False,True,True

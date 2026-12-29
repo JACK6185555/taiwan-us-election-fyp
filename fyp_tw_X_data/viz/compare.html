@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>臺灣與美國對照</title>
+<style>
+  :root {
+    --bg: #070d16; --card: #0e1826; --ink: #e7f1fb; --muted: #8ea4bb;
+    --line: #1c3348; --accent: #3ee0c5; --shadow: 0 0 0 1px rgba(62, 224, 197, .04), 0 16px 40px rgba(0, 0, 0, .28);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; color: var(--ink); background: var(--bg); font-family: "Segoe UI", "Microsoft JhengHei", "PingFang TC", sans-serif; font-size: 15px; line-height: 1.55; }
+  .side { position: fixed; top: 0; left: 0; bottom: 0; width: 228px; z-index: 12; overflow: auto; background: linear-gradient(180deg, #0c1828, #070d16); border-right: 1px solid #163044; padding: 18px 0 28px; }
+  .brand { margin: 0 16px; color: var(--accent); letter-spacing: .16em; font-size: 12px; }
+  .brand-sub { margin: 4px 16px 8px; font-size: 15px; font-weight: 650; }
+  .side nav { display: flex; flex-direction: column; gap: 2px; }
+  .side nav a { color: var(--muted); text-decoration: none; font-size: 14px; padding: 8px 16px; border-left: 2px solid transparent; }
+  .side nav a:hover, .side nav a.on { color: var(--accent); border-left-color: var(--accent); background: rgba(62, 224, 197, .07); }
+  .shell { margin-left: 228px; min-height: 100vh; background: radial-gradient(700px 240px at 90% -10%, rgba(76, 195, 255, .14), transparent 55%), linear-gradient(rgba(76, 195, 255, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(76, 195, 255, .035) 1px, transparent 1px), var(--bg); background-size: auto, 28px 28px, 28px 28px, auto; }
+  .yearbar { position: relative; z-index: 20; background: #0c1626; border-bottom: 1px solid var(--line); }
+  #electionYear { min-width: 7.5rem; font-size: 16px; border-color: #3ee0c5; background: #12343a; }
+  .yearbar-inner, .wrap { max-width: 1080px; margin: 0 auto; }
+  .yearbar-inner { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 10px 20px; }
+  .lang-pick { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .yearbar label, .yearbar span { color: var(--muted); font-size: 13px; }
+  select, button { font: inherit; color: var(--ink); cursor: pointer; color-scheme: dark; border: 1px solid #2a4660; background: #0e1826; border-radius: 8px; padding: 6px 12px; }
+  button[aria-pressed="true"] { background: #12343a; color: var(--accent); border-color: var(--accent); }
+  .place-switch { display: inline-flex; gap: 4px; }
+  .place-switch a { color: var(--muted); text-decoration: none; font-size: 13px; border: 1px solid #2a4660; border-radius: 8px; padding: 5px 10px; }
+  .place-switch a.on, .place-switch a:hover { color: var(--accent); border-color: var(--accent); background: rgba(62, 224, 197, .07); }
+  .wrap { padding: 28px 20px 72px; }
+  h1 { font-size: 34px; line-height: 1.2; margin: 8px 0; }
+  h2 { font-size: 26px; margin: 42px 0 8px; scroll-margin-top: 72px; }
+  h3 { font-size: 18px; margin: 18px 0 8px; }
+  .kicker { letter-spacing: .12em; color: var(--accent); font-size: 12px; margin: 0; }
+  .lede, .note { color: #d5e4f2; }
+  .note { background: #102033; border-left: 3px solid var(--accent); border-radius: 10px; padding: 10px 14px; margin: 12px 0 16px; }
+  .check { border-radius: 10px; padding: 10px 14px; margin: 12px 0 16px; }
+  .check.ok { background: #10261c; color: #b6f3cf; border: 1px solid #1f6b45; }
+  .check.bad { background: #2a1418; color: #ffb4a8; border: 1px solid #8e342c; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow); }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 8px 0 12px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+  th { color: var(--muted); font-size: 12px; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .empty, .muted, footer { color: var(--muted); }
+  footer { font-size: 13px; }
+  footer a { color: var(--accent); }
+  @media (max-width: 860px) {
+    .side { position: sticky; top: 0; width: 100%; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+    .side nav { flex-direction: row; overflow: auto; }
+    .side nav a { border-left: 0; border-bottom: 2px solid transparent; white-space: nowrap; }
+    .shell { margin-left: 0; }
+    .split { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<aside class="side">
+  <p class="brand">FYP · TW × US</p>
+  <p class="brand-sub" id="brandSub">對照</p>
+  <nav>
+    <a href="#overview" data-k="navOverview">總覽</a>
+    <a href="#winner" data-k="navWinner">當選人得票率</a>
+    <a href="#turnout" data-k="navTurnout">投票率</a>
+    <a href="#unemp" data-k="navUnemp">失業率</a>
+    <a href="#gdp" data-k="navGdp">GDP 指數</a>
+    <a href="#pop" data-k="navPop">人口指數</a>
+    <a href="#age" data-k="navAge">年齡組</a>
+    <a href="#edu" data-k="navEdu">教育</a>
+    <a href="#income" data-k="navIncome">家庭所得</a>
+    <a href="#pay" data-k="navPay">薪資與職缺</a>
+    <a href="#sources" data-k="navSources">來源</a>
+  </nav>
+</aside>
+<div class="shell">
+<div class="yearbar">
+  <div class="yearbar-inner">
+    <label for="electionYear" data-k="yearLabel">選舉年</label>
+    <select id="electionYear" title="選擇年份">
+      <option value="1996">1996</option>
+      <option value="2000">2000</option>
+      <option value="2004">2004</option>
+      <option value="2008">2008</option>
+      <option value="2012">2012</option>
+      <option value="2016">2016</option>
+      <option value="2020">2020</option>
+      <option value="2024" selected>2024</option>
+    </select>
+    <span class="place-switch">
+      <a href="index.html" data-page="index.html" data-k="placeTw">台灣</a>
+      <a href="us.html" data-page="us.html" data-k="placeUs">美國</a>
+      <a href="compare.html" data-page="compare.html" class="on" data-k="placeBoth">對照</a>
+      <a href="results.html" data-page="results.html">研究結果</a>
+    </span>
+    <span data-k="yearHint">方向鍵可換年</span>
+    <span class="lang-pick">
+      <label for="uiLang" data-k="langLabel">語言</label>
+      <select id="uiLang"><option value="zh">中文</option><option value="en">English</option></select>
+    </span>
+  </div>
+</div>
+<main class="wrap">
+  <p class="kicker" data-k="kicker">整理日 2026-12-03 · 兩邊各自的官方數字 · 不混成一個模型</p>
+  <h1 data-k="pageTitle">臺灣與美國對照</h1>
+  <p class="lede" data-k="lede">這一頁把兩國同一類的全國數字放在一起。單位不同的數列只畫成各自的指數，或分成兩張圖。縣市和州不加總，也不平均。顏色只用來分辨臺灣與美國。</p>
+  <div id="check" class="check"></div>
+  <h2 id="overview" data-k="hOverview">所選年</h2>
+  <div class="card" id="yearTable"></div>
+  <h2 id="winner" data-k="hWinner">當選人的得票率</h2>
+  <p class="note" data-k="noteWinner">臺灣是中選會印出的得票率，分母是有效票。美國是選舉人團當選人的普選票除以各州 totalvotes 合計。2000 與 2016 年美國當選人不是普選票最高的人。兩條線都是百分比，定義仍不相同。</p>
+  <div class="legend" id="legendWinner"></div>
+  <div class="chart card" id="winnerChart"></div>
+  <h2 id="turnout" data-k="hTurnout">兩種投票率</h2>
+  <p class="note" data-k="noteTurnout">臺灣是投票數除以選舉人數。美國若有數字，是總統 totalvotes 除以 18 歲以上常住人口，不是同一個分母。美國這一格若留白，圖上就沒有美國的點。</p>
+  <div class="legend" id="legendTurnout"></div>
+  <div class="chart card" id="turnoutChart"></div>
+  <h2 id="unemp" data-k="hUnemp">失業率</h2>
+  <p class="note" data-k="noteUnemp">兩邊都是百分比。臺灣是主計總處的臺灣地區失業率。美國是 BLS 失業率 12 個月平均。調查定義不完全相同，所以這張圖只並排，不把差額解讀成同一套調查的差距。</p>
+  <div class="legend" id="legendUnemp"></div>
+  <div class="chart card" id="unempChart"></div>
+  <h2 id="gdp" data-k="hGdp">名目 GDP 指數</h2>
+  <p class="note" data-k="noteGdp">1996 年各自等於 100。臺灣是新臺幣名目 GDP，美國是美元名目 GDP。圖上沒有金額，因為不能畫在同一條軸。</p>
+  <div class="legend" id="legendGdp"></div>
+  <div class="chart card" id="gdpChart"></div>
+  <h2 id="pop" data-k="hPop">人口指數</h2>
+  <p class="note" data-k="notePop">1996 年各自等於 100。臺灣是年底戶籍人口。美國是 7 月常住人口。不是同一天的同一種人口，只比較各自的變化。</p>
+  <div class="legend" id="legendPop"></div>
+  <div class="chart card" id="popChart"></div>
+  <h2 id="age" data-k="hAge">年齡組</h2>
+  <p class="note" data-k="noteAge">八個組別的切法相同。臺灣是年底戶籍，美國是 7 月 1 日常住人口。份額是該組除以八組合計。美國年齡檔若沒有下載到，這一節只留臺灣，不拿別的年齡分類代替。</p>
+  <div class="chart card" id="ageChart"></div>
+  <h2 id="edu" data-k="hEdu">教育</h2>
+  <p class="note" data-k="noteEdu">這兩張圖不能合成一條軸。臺灣是 15 歲以上大專以上比率。美國是 25 歲以上學士以上，而且只在同一選舉年有 ACS 時才畫。沒有就留白。</p>
+  <div class="split">
+    <div class="card"><h3 data-k="hEduTw">臺灣 · 15 歲以上大專以上</h3><div id="eduTw"></div></div>
+    <div class="card"><h3 data-k="hEduUs">美國 · 25 歲以上學士以上</h3><div id="eduUs"></div></div>
+  </div>
+  <h2 id="income" data-k="hIncome">家庭所得指數</h2>
+  <p class="note" id="incomeNote"></p>
+  <div class="legend" id="legendIncome"></div>
+  <div class="chart card" id="incomeChart"></div>
+  <h2 id="pay" data-k="hPay">薪資與職缺</h2>
+  <p class="note" data-k="notePay">薪資不換算，也不畫成指數。左圖是臺灣每人每月總薪資，單位新臺幣。右圖是美國生產與非主管員工平均週薪，單位美元。職缺同樣分成兩張：臺灣是選舉年 8 月的職缺率，美國是 JOLTS 職缺開口率的年平均。</p>
+  <div class="split">
+    <div class="card"><h3 data-k="hPayTw">臺灣每月總薪資（元）</h3><div id="payTw"></div></div>
+    <div class="card"><h3 data-k="hPayUs">美國平均週薪（美元）</h3><div id="payUs"></div></div>
+    <div class="card"><h3 data-k="hVacTw">臺灣 8 月職缺率（%）</h3><div id="vacTw"></div></div>
+    <div class="card"><h3 data-k="hVacUs">美國職缺開口率（%）</h3><div id="vacUs"></div></div>
+  </div>
+  <h2 id="sources" data-k="hSources">來源</h2>
+  <footer>
+    <p data-k="foot1">臺灣數字來自這個網站的臺灣頁。美國數字來自美國頁。對照頁不重新計算得票率，也不把兩邊的 GDP 或所得換匯。</p>
+    <p data-k="foot2">這是資料對照，不是勝選預測，也不是政黨立場。情緒分析不在這一頁。</p>
+  </footer>
+</main>
+</div>
+<script src="data.js"></script>
+<script src="extra.js"></script>
+<script src="us_data.js"></script>
+<script src="compare.js?v=20261219e"></script>
+</body>
+</html>

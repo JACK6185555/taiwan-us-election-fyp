@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>八屆總統選舉資料總覽</title>
+<style>
+  :root {
+    --bg: #070d16;
+    --card: #0e1826;
+    --ink: #e7f1fb;
+    --muted: #8ea4bb;
+    --line: #1c3348;
+    --accent: #3ee0c5;
+    --accent-2: #4cc3ff;
+    --soft: #102033;
+    --blue: #8fb8d8;
+    --shadow: 0 0 0 1px rgba(62, 224, 197, .04), 0 16px 40px rgba(0, 0, 0, .28);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--bg);
+    font-family: "Segoe UI", "Microsoft JhengHei", "PingFang TC", sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .side {
+    position: fixed; top: 0; left: 0; bottom: 0; width: 228px; z-index: 12;
+    overflow: auto;
+    background: linear-gradient(180deg, #0c1828 0%, #070d16 100%);
+    border-right: 1px solid #163044;
+    padding: 18px 0 28px;
+  }
+  .brand { margin: 0 16px; color: var(--accent); letter-spacing: .16em; font-size: 12px; }
+  .brand-sub { margin: 4px 16px 8px; color: var(--ink); font-size: 15px; font-weight: 650; }
+  .side nav { display: flex; flex-direction: column; gap: 2px; margin: 8px 0 0; }
+  .side nav a {
+    color: var(--muted); text-decoration: none; font-size: 14px;
+    padding: 8px 16px; border-left: 2px solid transparent;
+  }
+  .side nav a:hover, .side nav a.on {
+    color: var(--accent); border-left-color: var(--accent);
+    background: rgba(62, 224, 197, .07);
+  }
+  .shell { margin-left: 228px; min-height: 100vh;
+    background:
+      radial-gradient(700px 240px at 90% -10%, rgba(76, 195, 255, .14), transparent 55%),
+      linear-gradient(rgba(76, 195, 255, .035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(76, 195, 255, .035) 1px, transparent 1px),
+      var(--bg);
+    background-size: auto, 28px 28px, 28px 28px, auto;
+  }
+  .yearbar {
+    position: relative; z-index: 20;
+    background: #0c1626;
+    border-bottom: 1px solid var(--line);
+  }
+  .yearbar-inner, .wrap { max-width: 1080px; margin: 0 auto; }
+  .yearbar-inner {
+    display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+    padding: 10px 20px;
+  }
+  .lang-pick { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .yearbar label, .yearbar span, .seg span { color: var(--muted); font-size: 13px; margin-right: 4px; }
+  .yearbar select, .seg select {
+    font: inherit; color: var(--ink); cursor: pointer; color-scheme: dark;
+    border: 1px solid #2a4660; background: #0e1826;
+    border-radius: 8px; padding: 6px 28px 6px 12px;
+  }
+  #electionYear {
+    min-width: 7.5rem; font-size: 16px;
+    border-color: #3ee0c5; background: #12343a;
+  }
+  button {
+    font: inherit; color: var(--ink); cursor: pointer;
+    border: 1px solid #2a4660; background: #0e1826;
+    border-radius: 8px; padding: 6px 12px;
+  }
+  button[aria-pressed="true"] { background: #12343a; color: var(--accent); border-color: var(--accent); }
+  .place-switch { display: inline-flex; gap: 4px; align-items: center; }
+  .place-switch a {
+    color: var(--muted); text-decoration: none; font-size: 13px;
+    border: 1px solid #2a4660; border-radius: 8px; padding: 5px 10px;
+  }
+  .place-switch a.on, .place-switch a:hover { color: var(--accent); border-color: var(--accent); background: rgba(62, 224, 197, .07); }
+  #ageBandPick { margin: 8px 0 12px; }
+  #ageBandPick button { display: inline-flex; align-items: center; gap: 6px; }
+  #ageBandPick button i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  #ageBandPick button[aria-pressed="false"] { color: var(--muted); background: transparent; }
+  #ageBandPick button[aria-pressed="true"] { color: var(--ink); background: #12343a; border-color: var(--accent); }
+  .wrap { padding: 28px 20px 72px; }
+  h1, h2, h3 { font-weight: 650; letter-spacing: -.02em; }
+  h1 { font-size: 34px; line-height: 1.2; margin: 8px 0; }
+  h2 { font-size: 26px; margin: 42px 0 8px; scroll-margin-top: 72px; }
+  h3 { font-size: 18px; margin: 18px 0 8px; }
+  .kicker { letter-spacing: .12em; color: var(--accent); font-size: 12px; margin: 0; text-transform: uppercase; }
+  .lede { max-width: 72ch; color: #c5d5e6; }
+  .check, .note {
+    border-radius: 10px; padding: 10px 14px; margin: 12px 0 16px;
+  }
+  .check.ok { background: #10261c; color: #b6f3cf; border: 1px solid #1f6b45; }
+  .check.bad { background: #2a1418; color: #ffb4a8; border: 1px solid #8e342c; }
+  .note { background: #102033; border-left: 3px solid var(--accent); color: #d5e4f2; }
+  .kpis, .split, .facts, .macro-grid { display: grid; gap: 12px; }
+  .kpis { grid-template-columns: repeat(3, 1fr); }
+  .split, .macro-grid { grid-template-columns: 1fr 1fr; }
+  .macro-grid .wide { grid-column: 1 / -1; }
+  .facts { grid-template-columns: repeat(3, 1fr); gap: 0 16px; margin-top: 8px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 14px 16px; box-shadow: var(--shadow);
+  }
+  .kpi .label, .facts .k { color: var(--muted); font-size: 12px; }
+  .kpi .value { font-size: 26px; margin: 4px 0; font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+  .kpi .sub, .muted, .facts .v { color: var(--muted); }
+  .facts div { padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .facts .v { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .map-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(260px, .82fr); gap: 14px; align-items: start; }
+  #countyDetail { position: sticky; top: 72px; max-height: calc(100vh - 88px); overflow: auto; }
+  #countyDetail table { font-size: 13px; }
+  #countyDetail th, #countyDetail td { padding: 6px 4px; }
+  .map-stats { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 12px 0 4px; }
+  .stat { background: #0c1824; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .stat .value { font-size: 28px; margin: 4px 0; font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+  .winner-line { display: flex; align-items: center; gap: 8px; margin: 4px 0 8px; font-size: 16px; }
+  .winner-line i { width: 12px; height: 12px; border-radius: 2px; display: inline-block; }
+  .chart { margin: 8px 0 4px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 8px 0 12px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { color: var(--muted); font-size: 12px; font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .empty { color: var(--muted); padding: 12px 0; }
+  details { margin: 10px 0 18px; }
+  summary { cursor: pointer; color: var(--blue); }
+  footer { color: var(--muted); font-size: 13px; }
+  footer a { color: var(--accent); }
+  #tip {
+    position: fixed; z-index: 20; max-width: 280px;
+    background: #221c16; color: #fff; padding: 8px 10px; border-radius: 8px;
+    font-size: 12px; line-height: 1.45; pointer-events: none;
+  }
+  #tip[hidden] { display: none; }
+  .yes { color: #8ee0b0; }
+  .no { color: #8ea4bb; }
+  @media (max-width: 860px) {
+    h1 { font-size: 30px; }
+    .side { position: sticky; top: 0; width: 100%; height: auto; border-right: 0; border-bottom: 1px solid var(--line); padding: 10px 0; }
+    .side nav { flex-direction: row; overflow: auto; margin: 0; }
+    .side nav a { border-left: 0; border-bottom: 2px solid transparent; white-space: nowrap; }
+    .side nav a.on { border-bottom-color: var(--accent); }
+    .shell { margin-left: 0; }
+    .kpis, .split, .facts, .map-stats, .map-layout, .macro-grid { grid-template-columns: 1fr; }
+    .macro-grid .wide { grid-column: auto; }
+    #countyDetail { position: static; }
+  }
+</style>
+</head>
+<body>
+<aside class="side" id="sideNav">
+  <p class="brand" data-i18n="brand">FYP · TW</p>
+  <p class="brand-sub" data-i18n="brandSub">八屆總統選舉</p>
+  <nav>
+    <a href="#overview" data-i18n="navOverview">總覽</a>
+    <a href="#partyTrend" data-i18n="navParty">政黨得票走勢</a>
+    <a href="#votes" data-i18n="navVotes">全國得票</a>
+    <a href="#turnout" data-i18n="navTurnout">投票率</a>
+    <a href="#heat" data-i18n="navHeat">各區熱力圖</a>
+    <a href="#ballots" data-i18n="navBallots">投票與登記</a>
+    <a href="#county" data-i18n="navCounty">各縣市得票</a>
+    <a href="#people" data-i18n="navPeople">人口與教育</a>
+    <a href="#ageBands" data-i18n="navAge">年齡組</a>
+    <a href="#econ" data-i18n="navEcon">就業與所得</a>
+    <a href="#macro" data-i18n="navMacro">經濟概況</a>
+    <a href="#gdp" data-i18n="navGdp">全國 GDP</a>
+    <a href="#census" data-i18n="navCensus">普查生產毛額</a>
+    <a href="#sources" data-i18n="navSources">來源</a>
+  </nav>
+</aside>
+<div class="shell">
+<div class="yearbar">
+  <div class="yearbar-inner" id="years">
+    <label for="electionYear" data-i18n="yearLabel">選舉年</label>
+    <select id="electionYear" title="選擇年份">
+      <option value="1996">1996</option>
+      <option value="2000">2000</option>
+      <option value="2004">2004</option>
+      <option value="2008">2008</option>
+      <option value="2012">2012</option>
+      <option value="2016">2016</option>
+      <option value="2020">2020</option>
+      <option value="2024" selected>2024</option>
+    </select>
+    <span class="place-switch">
+      <a href="index.html" data-page="index.html" class="on" data-i18n="placeTw">台灣</a>
+      <a href="us.html" data-page="us.html" data-i18n="placeUs">美國</a>
+      <a href="compare.html" data-page="compare.html" data-i18n="placeBoth">對照</a>
+      <a href="results.html" data-page="results.html">研究結果</a>
+    </span>
+    <span data-i18n="yearHint">方向鍵可換年</span>
+    <span class="lang-pick">
+      <label for="uiLang" data-i18n="langLabel">語言</label>
+      <select id="uiLang">
+        <option value="zh">中文</option>
+        <option value="en">English</option>
+      </select>
+    </span>
+  </div>
+</div>
+<main class="wrap">
+  <p class="kicker" data-i18n="kicker">整理日 2026-12-02 · 公開官方資料 · 未寫入核心預測模型</p>
+  <h1 data-i18n="pageTitle">八屆總統選舉資料總覽</h1>
+  <p class="lede" data-i18n="lede">這一頁畫的是當天整理好的表：中央選舉委員會的投票與得票、內政部的人口與教育、行政院主計總處的失業、就業、家庭所得、每人每月薪資、職缺率與全國國內生產毛額，以及工業及服務業普查的縣市生產毛額。頁內數字直接來自這些表，空白維持空白。</p>
+  <div id="check" class="check"></div>
+
+  <h2 id="overview" data-i18n="hOverview">總覽</h2>
+  <div class="kpis" id="kpis"></div>
+
+  <h2 id="partyTrend" data-i18n="hParty">全國各政黨得票率走勢</h2>
+  <p class="note" data-i18n="noteParty">每一條線是中選會印出的得票率，沒有把同一年的兩張連署票加在一起。連署與無黨籍用候選人分開畫。某年沒有該黨，線就在那裡斷開。</p>
+  <div class="chart card" id="partyChart"></div>
+  <div class="legend" id="partyTrendLegend"></div>
+
+  <h2 id="votes" data-i18n="hVotes">全國得票</h2>
+  <p class="note" data-i18n="noteVotes">得票率是候選人票數除以有效票，沿用中選會全國列。少數年份與用票數重算差 0.01 個百分點。顏色用來辨認政黨。點任一屆可換頁面上方的選舉年。</p>
+  <div class="legend" id="partyLegend"></div>
+  <div class="chart card" id="nationalChart"></div>
+  <div id="nationalTable"></div>
+
+  <h2 id="turnout" data-i18n="hTurnout">投票率</h2>
+  <p class="note" data-i18n="noteTurnout">投票率是投票數除以選舉人數。1996–2008 年是 25 個選區；2012–2024 年是 22 個縣市。2012 年投票地名仍是桃園縣。</p>
+  <div class="chart card" id="turnoutLine"></div>
+  <div id="turnoutMeta"></div>
+  <div class="row">
+    <h3 data-i18n="hCountyTurnout">各縣市投票率</h3>
+    <div class="seg" id="turnoutSort">
+      <button type="button" data-sort="rate" aria-pressed="true" data-i18n="sortRate">依投票率</button>
+      <button type="button" data-sort="geo" aria-pressed="false" data-i18n="sortGeo">依地理</button>
+    </div>
+  </div>
+  <p class="muted" id="turnoutCaption"></p>
+  <div class="chart" id="turnoutBars"></div>
+
+  <h2 id="heat" data-i18n="hHeat">各區熱力圖</h2>
+  <div class="row">
+    <p class="note" id="heatNote"></p>
+    <label class="seg"><span data-i18n="heatMetricLabel">指標</span>
+      <select id="heatMetric">
+        <option value="turnout" data-i18n="heatTurnout">投票率</option>
+        <option value="ballots" data-i18n="heatBallots">投票數</option>
+        <option value="eligible" data-i18n="heatEligible">選舉人</option>
+        <option value="lead" data-i18n="heatLead">領先得票率</option>
+      </select>
+    </label>
+  </div>
+  <div class="chart card" id="heatMap"></div>
+
+  <h2 id="ballots" data-i18n="hBallots">實際投票人數與登記選民</h2>
+  <p class="note" data-i18n="noteBallots">登記選民是中選會的選舉人數。實際投票人數是投票數，不是有效票。投票率等於投票數除以選舉人數。深色是選舉人，亮色是投票數。</p>
+  <div class="legend">
+    <span><i style="background:#1f4e89"></i><span data-i18n="legEligible">選舉人</span></span>
+    <span><i style="background:#2f9e8f"></i><span data-i18n="legBallots">投票數</span></span>
+  </div>
+  <div class="chart card" id="ballotNational"></div>
+  <h3 data-i18n="hBallotCounty">所選年各縣市</h3>
+  <p class="muted" data-i18n="noteBallotCounty">外框長度是選舉人，填色長度是投票數。右邊是投票數／選舉人。</p>
+  <div class="chart" id="ballotCounty"></div>
+
+  <h2 id="county" data-i18n="hCounty">各縣市得票</h2>
+  <p class="note" data-i18n="noteCounty">顏色是該縣市得票最高的政黨，只用來辨認。點一個縣市，下面顯示當年的年齡結構、15 歲以上大專以上比率，和平均每戶可支配所得。1996–2008 用合併前的 25 個縣市界；2012 年起用合併後的界。右側離島有放大，比例和本島不同。</p>
+  <div class="legend" id="mapLegend"></div>
+  <div class="map-layout">
+    <div class="chart card" id="countyMap"></div>
+    <div class="card" id="countyDetail"></div>
+  </div>
+
+  <h2 id="people" data-i18n="hPeople">人口與教育</h2>
+  <p class="note" id="peopleNote"></p>
+  <div class="split">
+    <div class="card"><h3 data-i18n="hPop">戶籍人口</h3><div id="popLine"></div></div>
+    <div class="card"><h3 data-i18n="hAge65">65 歲以上占比</h3><div id="ageTrend"></div></div>
+  </div>
+  <h3 data-i18n="hAgeElection">選舉年的年齡結構</h3>
+  <p class="muted" data-i18n="noteAgeElection">年底戶籍。黃是 0–14 歲，藍是 15–64 歲，紅是 65 歲以上。三段相加為 100%。所選選舉年以紅框標出。</p>
+  <div class="chart card" id="ageElection"></div>
+  <h3 id="age8title">所選年的年齡細分</h3>
+  <div class="chart card" id="age8chart"></div>
+
+  <h2 id="ageBands" data-i18n="hAgeBands">年齡組：折線與熱力圖</h2>
+  <p class="note" data-i18n="noteAgeBands">八個年齡組來自內政部年底戶籍、性別總計，份額是該組人數除以八組合計。按下的年齡組才會畫進折線和兩張熱力圖，可以同時選多於一組。打開頁面時先只畫 0–14 歲。</p>
+  <div class="seg" id="ageBandPick" role="group"></div>
+  <div class="chart card" id="ageLines"></div>
+  <h3 data-i18n="hAgeHeatNat">全國選舉年</h3>
+  <div class="chart card" id="ageHeatNat"></div>
+  <h3 data-i18n="hAgeHeatCounty">所選年各縣市</h3>
+  <p class="muted" id="ageCountyNote"></p>
+  <div class="chart card" id="ageHeatCounty"></div>
+  <h3 data-i18n="hTertiary">15 歲以上大專以上比率</h3>
+  <p class="muted" data-i18n="noteTertiary">內政部公布比率，含在學。1997 年起有縣市數字。桃園市 1997–2009 年這欄是空的。</p>
+  <div class="chart" id="tertiaryBars"></div>
+  <h3 data-i18n="hAttain">村里教育程度加總：大專畢業者占 15 歲以上人口</h3>
+  <p class="muted" data-i18n="noteAttain">只計博士、碩士、大學、專科的畢業者，不含肄業。和上一張公布比率是兩套數字。村里檔從 2013 年開始。</p>
+  <div class="chart" id="attainBars"></div>
+  <div class="split">
+    <div class="card"><h3 data-i18n="hIllit">不識字率</h3><div id="illitLine"></div></div>
+    <div class="card"><h3 data-i18n="hDensity">人口密度</h3><div id="densityBars"></div></div>
+  </div>
+
+  <h2 id="econ" data-i18n="hEcon">就業、失業與家庭所得</h2>
+  <p class="note" id="econNote"></p>
+  <h3 data-i18n="hUnemp">臺灣地區失業率</h3>
+  <div class="chart card" id="unempLine"></div>
+  <h3 data-i18n="hUnempCounty">各縣市失業率</h3>
+  <div class="chart" id="unempBars"></div>
+  <h3 data-i18n="hLfp">勞動力參與率</h3>
+  <p class="muted" data-i18n="noteLfp">人力資源調查，2015 年起，單位是千人。用就業、失業人數反推的失業率，和上面一位小數的公布值通常差在 0.1 個百分點以內。</p>
+  <div class="chart card" id="empChart"></div>
+  <div class="chart" id="lfpBars"></div>
+  <h3 data-i18n="hIncome">平均每戶可支配所得</h3>
+  <p class="muted" data-i18n="noteIncome">家庭收支調查的平均每戶金額，不是中位數。各縣不要相加。部分縣市樣本少，排序只供看分布。金門、連江沒有這張表。1998 年起。</p>
+  <div class="chart" id="incomeBars"></div>
+
+  <h2 id="macro" data-i18n="hMacro">經濟概況</h2>
+  <p class="note" data-i18n="noteMacro">五項都是全國官方數列：名目 GDP、臺灣地區失業率、戶籍人口、受僱員工每人每月薪資、工業及服務業職缺率。主計總處沒有公布平均週薪，這裡不把月薪換算成週薪。也沒有縣市 GDP，沒有縣市職缺率。</p>
+  <div class="macro-grid">
+    <div class="card"><h3 data-i18n="hMacroGdp">名目 GDP（百萬元）</h3><div id="macroGdp"></div></div>
+    <div class="card"><h3 data-i18n="hMacroUnemp">失業率（%）</h3><div id="macroUnemp"></div></div>
+    <div class="card"><h3 data-i18n="hMacroPop">戶籍人口（百萬人）</h3><div id="macroPop"></div></div>
+    <div class="card wide"><h3 data-i18n="hMacroWage">每人每月薪資（元）</h3><div id="macroWage"></div><p class="muted" id="macroWageNote"></p></div>
+    <div class="card wide"><h3 data-i18n="hMacroVac">職缺率（%）</h3><div id="macroVac"></div><p class="muted" id="macroVacNote"></p></div>
+  </div>
+
+  <h2 id="gdp" data-i18n="hGdp">全國國內生產毛額</h2>
+  <p class="note" data-i18n="noteGdp">國民所得統計年報，範圍是全國。名目 GDP 是當期價格，單位百萬元。實質成長率是連鎖實質，參考年 2021，和當期價格年增率是兩欄。主計總處未編製縣市國內生產毛額，所以這裡沒有各縣市 GDP。</p>
+  <div class="chart card" id="gdpChart"></div>
+  <div id="gdpTable"></div>
+
+  <h2 id="census" data-i18n="hCensus">普查生產毛額</h2>
+  <p class="note" id="censusNote"></p>
+  <div class="seg" id="censusYears">
+    <span data-i18n="censusYearLabel">普查年</span>
+    <button type="button" data-census="1996">1996</button>
+    <button type="button" data-census="2001">2001</button>
+    <button type="button" data-census="2006">2006</button>
+    <button type="button" data-census="2011">2011</button>
+    <button type="button" data-census="2016">2016</button>
+    <button type="button" data-census="2021">2021</button>
+  </div>
+  <div class="kpis" id="censusKpis"></div>
+  <div class="chart" id="censusChart"></div>
+  <details>
+    <summary data-i18n="censusSummary">這一普查年的生產總額與生產毛額（新臺幣千元）</summary>
+    <div id="censusTable"></div>
+  </details>
+
+  <h2 id="sources" data-i18n="hSources">涵蓋與來源</h2>
+  <div id="coverage"></div>
+  <footer>
+    <p data-i18n="foot1">投票：中央選舉委員會選舉資料庫。人口、性別、年齡、大專以上比率、識字、土地：內政部統計處。村里教育程度：內政部戶政司。失業、就業、家庭所得、每人每月薪資、職缺率、全國 GDP、工業及服務業普查：行政院主計總處。</p>
+    <p data-i18n-html="foot2">授權：政府資料開放授權條款第 1 版，<a href="https://data.gov.tw/license">data.gov.tw/license</a>。縣市 GDP 說明：<a href="https://www.dgbas.gov.tw/News_Content.aspx?n=3988&amp;s=103078">主計總處綜合統計處</a>。</p>
+    <p data-i18n-html="foot3">原始表在這個網頁上一層的 <code>cec</code>、<code>socio</code>、<code>gdp</code>。單一年齡檔 <code>socio/population_age_single_county.csv</code> 列數很多，沒有畫進圖裡。選舉前一年的縣市快照在 <code>socio/county_election_lag_snapshot.csv</code>。這一頁的人口與經濟圖用選舉當年，沒有改畫成前一年。縣市界是簡化後的公開界線，合併前用 1984 年、合併後用 2010 年。</p>
+    <p data-i18n="foot4">這是資料總覽，不是勝選預測，也不是政黨立場。</p>
+  </footer>
+</main>
+</div>
+<div id="tip" hidden></div>
+<script src="maps.js"></script>
+<script src="data.js"></script>
+<script src="extra.js"></script>
+<script src="i18n.js?v=20261219f"></script>
+<script src="charts_extra.js?v=16be46d"></script>
+<script>
+const GEO = ["臺北市","新北市","臺北縣","基隆市","桃園市","桃園縣","新竹市","新竹縣","苗栗縣","臺中市","臺中縣","彰化縣","南投縣","雲林縣","嘉義市","嘉義縣","臺南市","臺南縣","高雄市","高雄縣","屏東縣","宜蘭縣","花蓮縣","臺東縣","澎湖縣","金門縣","連江縣"];
+const PARTY_COLOR = {
+  "中國國民黨": "#1f4e89",
+  "民主進步黨": "#1b7a3a",
+  "台灣民眾黨": "#1f8a96",
+  "親民黨": "#c45c26",
+  "新黨": "#c6a15b"
+};
+const NEUTRAL = ["#5c534c", "#7a6a58", "#8d8680", "#a89880", "#6d6560"];
+const NS = "http://www.w3.org/2000/svg";
+let electionYear = 2024;
+let censusYear = "2021";
+let selectedCounty = "臺北市";
+let turnoutSort = "rate";
+const tip = document.getElementById("tip");
+
+function t(key) { return I18N.t(key); }
+function tf(key, map) { return I18N.tf(key, map); }
+window.addEventListener("error", (ev) => {
+  const host = document.getElementById("check");
+  host.className = "check bad";
+  host.textContent = t("scriptError") + ev.message;
+});
+
+function svg(tag, attrs) {
+  const n = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs || {})) if (v != null) n.setAttribute(k, String(v));
+  return n;
+}
+function el(tag, attrs, kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "class") n.className = v;
+    else if (v != null) n.setAttribute(k, v);
+  }
+  for (const kid of kids || []) n.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+  return n;
+}
+function mountSvg(host, w, h, label) {
+  host.replaceChildren();
+  const s = svg("svg", { viewBox: "0 0 " + w + " " + h, role: "img" });
+  if (label) s.setAttribute("aria-label", label);
+  s.style.display = "block";
+  s.style.width = "100%";
+  s.style.height = "auto";
+  s.style.fontFamily = '"Segoe UI","Microsoft JhengHei",sans-serif';
+  host.append(s);
+  return s;
+}
+function bindTip(node, text) {
+  node.addEventListener("mousemove", (ev) => {
+    tip.hidden = false;
+    tip.textContent = text;
+    tip.style.left = Math.min(ev.clientX + 14, window.innerWidth - 300) + "px";
+    tip.style.top = Math.min(ev.clientY + 14, window.innerHeight - 72) + "px";
+  });
+  node.addEventListener("mouseleave", () => { tip.hidden = true; });
+}
+function fmt(n) {
+  if (n == null || Number.isNaN(Number(n))) return "—";
+  return Math.round(Number(n)).toLocaleString(I18N.numLocale());
+}
+function pct(n) {
+  if (n == null || Number.isNaN(Number(n))) return "—";
+  return Number(n).toLocaleString(I18N.numLocale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "%";
+}
+function pctFlex(n) {
+  if (n == null || Number.isNaN(Number(n))) return "—";
+  return Number(n).toLocaleString(I18N.numLocale(), { minimumFractionDigits: 1, maximumFractionDigits: 2 }) + "%";
+}
+function textOn(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+  return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.64 ? "#221c16" : "#ffffff";
+}
+function colorOf(party, president) {
+  if (PARTY_COLOR[party]) return PARTY_COLOR[party];
+  let h = 0;
+  const s = president || party || "";
+  for (const ch of s) h = (h + ch.charCodeAt(0)) % NEUTRAL.length;
+  return NEUTRAL[h];
+}
+function geoIndex(name) {
+  const i = GEO.indexOf(name);
+  return i < 0 ? 99 : i;
+}
+function candidatesOf(y) {
+  return FYP.nationalCandidates.filter((d) => d.year === y).slice().sort((a, b) => b.votes - a.votes);
+}
+function turnoutOf(y) {
+  return FYP.nationalTurnout.find((d) => d.year === y);
+}
+function at(map, area, y) {
+  if (!area || !map || !map[area]) return null;
+  const v = map[area][String(y)];
+  return v == null ? null : v;
+}
+function socioJoin(name, y) {
+  if (name === "臺北縣") return { area: "新北市", note: t("joinTaipei") };
+  if (name === "桃園縣") return { area: "桃園市", note: t("joinTaoyuan") };
+  if (y <= 2008 && ["臺中市", "臺南市", "高雄市", "臺中縣", "臺南縣", "高雄縣"].includes(name)) {
+    return { area: null, note: t("joinOld") };
+  }
+  return { area: name, note: "" };
+}
+function makeTable(headers, rows) {
+  const t = el("table");
+  t.append(el("thead", {}, [el("tr", {}, headers.map((h) => el("th", { class: h.num ? "num" : "" }, [h.label])))]));
+  const tb = el("tbody");
+  rows.forEach((r) => tb.append(el("tr", {}, r.map((c) => {
+    const cls = [c.num ? "num" : "", c.yes ? "yes" : "", c.no ? "no" : ""].filter(Boolean).join(" ");
+    return el("td", { class: cls }, [c.text]);
+  }))));
+  t.append(tb);
+  return t;
+}
+function empty(host, text) {
+  host.replaceChildren(el("p", { class: "empty" }, [text]));
+}
+
+function hBars(host, items, opts) {
+  opts = opts || {};
+  if (!items.length) { empty(host, opts.empty || t("noCountyNumbers")); return; }
+  const rowH = opts.rowH || 24;
+  const W = 880, lab = opts.lab != null ? opts.lab : (I18N.lang === "en" ? 118 : 78), right = opts.right || 108;
+  const H = items.length * rowH + 6;
+  const max = (opts.max != null ? opts.max : Math.max(...items.map((d) => d.value))) || 1;
+  const s = mountSvg(host, W, H, opts.aria || "");
+  items.forEach((d, i) => {
+    const y = 3 + i * rowH;
+    const bw = Math.max(0, (W - lab - right) * (d.value / max));
+    const rect = svg("rect", { x: lab, y: y, width: bw, height: rowH - 6, rx: 3, fill: d.color || "#4cc3ff" });
+    s.append(rect);
+    bindTip(rect, d.tip || (d.label + " " + d.value));
+    const lt = svg("text", { x: lab - 8, y: y + 12, "text-anchor": "end", "font-size": 12, fill: d.active ? "#3ee0c5" : "#d7e7f5", "font-weight": d.active ? 700 : 400 });
+    lt.textContent = d.label;
+    s.append(lt);
+    const rt = svg("text", { x: lab + bw + 6, y: y + 12, "font-size": 12, fill: "#8ea4bb" });
+    rt.textContent = d.right != null ? d.right : (opts.fmt ? opts.fmt(d.value) : String(d.value));
+    s.append(rt);
+    if (d.onClick) {
+      [rect, lt, rt].forEach((node) => {
+        node.style.cursor = "pointer";
+        node.addEventListener("click", d.onClick);
+      });
+    }
+  });
+}
+
+function lineChart(host, points, opts) {
+  opts = opts || {};
+  const usable = points.filter((p) => p.y != null);
+  if (!usable.length) { empty(host, opts.empty || t("noNumbers")); return; }
+  const W = 860, H = opts.h || 250;
+  const pad = { l: 52, r: 14, t: 16, b: 36 };
+  const s = mountSvg(host, W, H, opts.aria || "");
+  let min = opts.min != null ? opts.min : Math.min(...usable.map((p) => p.y));
+  let max = opts.max != null ? opts.max : Math.max(...usable.map((p) => p.y));
+  if (opts.zero) min = Math.min(min, 0);
+  if (min === max) { min -= 1; max += 1; }
+  const span = max - min || 1;
+  min -= span * 0.08; max += span * 0.08;
+  if (usable.every((p) => p.y >= 0) && min < 0) min = 0;
+  const innerW = W - pad.l - pad.r, innerH = H - pad.t - pad.b;
+  const X = (i) => pad.l + (points.length === 1 ? innerW / 2 : innerW * i / (points.length - 1));
+  const Y = (v) => pad.t + innerH * (1 - (v - min) / (max - min));
+  for (let t = 0; t <= 4; t++) {
+    const v = min + (max - min) * t / 4;
+    const y = Y(v);
+    s.append(svg("line", { x1: pad.l, x2: W - pad.r, y1: y, y2: y, stroke: "#1c3348" }));
+    const tx = svg("text", { x: pad.l - 6, y: y + 4, "text-anchor": "end", "font-size": 11, fill: "#8ea4bb" });
+    tx.textContent = opts.tick ? opts.tick(v) : String(Math.round(v));
+    s.append(tx);
+  }
+  let d = "";
+  points.forEach((p, i) => {
+    if (p.y == null) { d += " "; return; }
+    const cmd = (i > 0 && points[i - 1].y != null) ? "L" : "M";
+    d += cmd + X(i) + "," + Y(p.y);
+  });
+  s.append(svg("path", { d: d.trim(), fill: "none", stroke: opts.color || "#4cc3ff", "stroke-width": 2 }));
+  points.forEach((p, i) => {
+    if (p.y == null) return;
+    const election = FYP.electionYears.includes(p.x);
+    const c = svg("circle", { cx: X(i), cy: Y(p.y), r: p.x === electionYear ? 5 : election ? 3.5 : 2.2, fill: p.x === electionYear ? "#3ee0c5" : (opts.color || "#4cc3ff") });
+    s.append(c);
+    bindTip(c, p.tip || (p.x + " " + p.y));
+    if (election) c.style.cursor = "pointer";
+    if (election) c.addEventListener("click", () => setYear(p.x));
+    if (election || p.x % 4 === 0) {
+      const tx = svg("text", { x: X(i), y: H - 12, "text-anchor": "middle", "font-size": 11, fill: p.x === electionYear ? "#3ee0c5" : "#8ea4bb" });
+      tx.textContent = String(p.x);
+      if (election) {
+        tx.style.cursor = "pointer";
+        tx.addEventListener("click", () => setYear(p.x));
+      }
+      s.append(tx);
+    }
+  });
+}
+
+function renderYears() {
+  const sel = document.getElementById("electionYear");
+  if (sel && sel.value !== String(electionYear)) sel.value = String(electionYear);
+  document.title = tf("docTitle", { year: electionYear });
+}
+function renderLegend() {
+  const host = document.getElementById("partyLegend");
+  const items = [
+    ["中國國民黨", t("legendKmt")],
+    ["民主進步黨", t("legendDpp")],
+    ["親民黨", t("legendPfp")],
+    ["台灣民眾黨", t("legendTpp")],
+    ["新黨", t("legendNp")],
+    ["連署", t("legendOther")]
+  ];
+  host.replaceChildren(...items.map(([party, label]) => {
+    const i = el("i");
+    i.style.background = colorOf(party, party === "連署" ? "" : label);
+    return el("span", {}, [i, label]);
+  }));
+}
+function renderKpis() {
+  const list = candidatesOf(electionYear);
+  const turn = turnoutOf(electionYear);
+  const gdp = FYP.gdp.find((d) => d.year === electionYear);
+  const cov = FYP.censusCoverage.find((d) => d.election === electionYear);
+  const pop = at(FYP.pop, "區域別總計", electionYear);
+  const age = at(FYP.age3, "區域別總計", electionYear);
+  const un = at(FYP.unemployment, "臺灣地區", electionYear);
+  const inc = at(FYP.income, "臺灣地區", electionYear);
+  const gap = Math.round((list[0].share - list[1].share) * 100) / 100;
+  const cards = [
+    [tf("electionDay", { date: turn.date }), pct(turn.turnout), tf("kpiEligible", { eligible: fmt(turn.eligible), ballots: fmt(turn.ballots) })],
+    [t("kpiLeader"), I18N.who(list[0].president) + " " + pct(list[0].share), tf("kpiGap", { gap: gap.toFixed(2), votes: fmt(list[0].votes) })],
+    [t("kpiPop"), fmt(pop && pop.pop), (age && pop) ? tf("kpiPopSub", { old: pct(age.a65), sex: pop.sexRatio }) : ""],
+    [t("kpiGdp"), (gdp.current / 1e6).toLocaleString(I18N.numLocale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + t("trillionSuffix"), tf("kpiReal", { real: pct(gdp.real), current: fmt(gdp.current) })],
+    [t("kpiUnemp"), un == null ? "—" : pctFlex(un), inc ? tf("kpiIncome", { income: fmt(inc.disposable) }) : t("kpiNoIncome")],
+    [t("kpiCensus"), cov.census ? tf("kpiCensusSame", { year: cov.census }) : t("kpiCensusNone"), I18N.phrase(cov.note)]
+  ];
+  const host = document.getElementById("kpis");
+  host.replaceChildren(...cards.map(([label, value, sub]) => el("div", { class: "card kpi" }, [
+    el("div", { class: "label" }, [label]),
+    el("div", { class: "value" }, [value]),
+    el("div", { class: "sub" }, [sub])
+  ])));
+}
+function renderNational() {
+  const years = FYP.electionYears;
+  const W = 880, H = 390;
+  const pad = { l: 42, r: 8, t: 18, b: 52 };
+  const s = mountSvg(document.getElementById("nationalChart"), W, H, t("nationalAria"));
+  const innerW = W - pad.l - pad.r, innerH = H - pad.t - pad.b;
+  const gap = 14;
+  const barW = (innerW - gap * (years.length - 1)) / years.length;
+  for (const tick of [0, 25, 50, 75, 100]) {
+    const y = pad.t + innerH * (1 - tick / 100);
+    s.append(svg("line", { x1: pad.l, x2: W - pad.r, y1: y, y2: y, stroke: "#1c3348" }));
+    const tx = svg("text", { x: pad.l - 6, y: y + 4, "text-anchor": "end", "font-size": 11, fill: "#8ea4bb" });
+    tx.textContent = String(tick);
+    s.append(tx);
+  }
+  years.forEach((y, i) => {
+    const x = pad.l + i * (barW + gap);
+    const list = candidatesOf(y);
+    if (y === electionYear) s.append(svg("rect", { x: x - 4, y: pad.t - 6, width: barW + 8, height: innerH + 10, rx: 6, fill: "#143044" }));
+    let bottom = pad.t + innerH;
+    list.forEach((p) => {
+      const h = innerH * (p.share / 100);
+      bottom -= h;
+      const fill = colorOf(p.party, p.president);
+      const r = svg("rect", { x: x, y: bottom, width: barW, height: Math.max(h, 0.4), fill: fill });
+      s.append(r);
+      bindTip(r, tf("tipCandidate", { year: y, name: I18N.who(p.president), vice: I18N.who(p.vice), party: I18N.party(p.party), share: pct(p.share), votes: fmt(p.votes) }));
+      r.style.cursor = "pointer";
+      r.addEventListener("click", () => setYear(y));
+      if (h > 22) {
+        const tx = svg("text", { x: x + barW / 2, y: bottom + h / 2 + 4, "text-anchor": "middle", "font-size": 11, fill: textOn(fill) });
+        tx.textContent = pct(p.share).replace("%", "");
+        tx.style.pointerEvents = "none";
+        s.append(tx);
+      }
+    });
+    const lab = svg("text", { x: x + barW / 2, y: H - 28, "text-anchor": "middle", "font-size": 13, fill: y === electionYear ? "#3ee0c5" : "#d7e7f5", "font-weight": y === electionYear ? 700 : 500 });
+    lab.textContent = String(y);
+    lab.style.cursor = "pointer";
+    lab.addEventListener("click", () => setYear(y));
+    s.append(lab);
+    const sub = svg("text", { x: x + barW / 2, y: H - 10, "text-anchor": "middle", "font-size": 12, fill: "#8ea4bb" });
+    sub.textContent = I18N.whoShort(list[0].president);
+    sub.style.cursor = "pointer";
+    sub.addEventListener("click", () => setYear(y));
+    s.append(sub);
+  });
+  const list = candidatesOf(electionYear);
+  document.getElementById("nationalTable").replaceChildren(makeTable(
+    [{ label: t("colCandidate") }, { label: t("colVice") }, { label: t("colParty") }, { label: t("colVotes"), num: true }, { label: t("colShare"), num: true }, { label: t("colResult") }],
+    list.map((p) => [
+      { text: I18N.who(p.president) },
+      { text: I18N.who(p.vice) },
+      { text: I18N.party(p.party) },
+      { text: fmt(p.votes), num: true },
+      { text: pct(p.share), num: true },
+      { text: p.elected ? t("elected") : "" }
+    ])
+  ));
+}
+function renderTurnout() {
+  const points = FYP.nationalTurnout.map((d) => ({ x: d.year, y: d.turnout, tip: tf("turnoutTip", { year: d.year, rate: pct(d.turnout), ballots: fmt(d.ballots) }) }));
+  lineChart(document.getElementById("turnoutLine"), points, { min: 60, max: 90, tick: (v) => v.toFixed(0) + "%", aria: t("turnoutAria"), color: "#4cc3ff" });
+  const turn = turnoutOf(electionYear);
+  document.getElementById("turnoutMeta").replaceChildren(el("p", { class: "muted" }, [
+    tf("turnoutMeta", { year: electionYear, eligible: fmt(turn.eligible), ballots: fmt(turn.ballots), valid: fmt(turn.valid), invalid: fmt(turn.invalid), turnout: pct(turn.turnout), validOf: pct(turn.validOfBallots) })
+  ]));
+  const rows = FYP.countyTurnout[String(electionYear)].slice();
+  rows.sort((a, b) => turnoutSort === "geo" ? geoIndex(a.name) - geoIndex(b.name) : b.turnout - a.turnout);
+  document.getElementById("turnoutCaption").textContent = tf("turnoutCaption", { n: rows.length });
+  document.querySelectorAll("#turnoutSort button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.sort === turnoutSort ? "true" : "false"));
+  hBars(document.getElementById("turnoutBars"), rows.map((r) => ({
+    label: I18N.placeBar(r.name),
+    value: r.turnout,
+    right: pct(r.turnout),
+    color: r.name === selectedCounty ? "#3ee0c5" : "#1f6f9a",
+    active: r.name === selectedCounty,
+    tip: tf("turnoutCountyTip", { name: I18N.place(r.name), rate: pct(r.turnout), eligible: fmt(r.eligible), ballots: fmt(r.ballots) }),
+    onClick: () => selectCounty(r.name)
+  })), { max: 100, aria: tf("turnoutCountyAria", { year: electionYear }) });
+}
+function mapPack() {
+  return electionYear <= 2008 ? TWMAP.pre : TWMAP.post;
+}
+function voteNameFromMap(name) {
+  if (electionYear >= 2016 && name === "桃園縣") return "桃園市";
+  return name;
+}
+function winnerOf(name) {
+  const rows = (FYP.countyVotes[String(electionYear)] || {})[name];
+  if (!rows || !rows.length) return null;
+  return rows.slice().sort((a, b) => b.votes - a.votes)[0];
+}
+function shortPlace(name) {
+  if (I18N.lang === "en") return I18N.placeShort(name);
+  const special = {
+    "臺北市": "北市", "臺北縣": "北縣", "新北市": "新北",
+    "臺中市": "中市", "臺中縣": "中縣",
+    "臺南市": "南市", "臺南縣": "南縣",
+    "高雄市": "高市", "高雄縣": "高縣",
+    "基隆市": "基隆", "桃園市": "桃園", "桃園縣": "桃園",
+    "新竹市": "竹市", "新竹縣": "竹縣",
+    "嘉義市": "嘉市", "嘉義縣": "嘉縣"
+  };
+  return special[name] || name.slice(0, 2);
+}
+function renderMapLegend() {
+  const host = document.getElementById("mapLegend");
+  const seen = [];
+  mapPack().forEach((place) => {
+    const win = winnerOf(voteNameFromMap(place.name));
+    if (!win) return;
+    const key = win.president + "|" + win.party;
+    if (seen.some((s) => s.key === key)) return;
+    seen.push({ key, win });
+  });
+  const order = candidatesOf(electionYear);
+  seen.sort((a, b) => order.findIndex((o) => o.president === a.win.president) - order.findIndex((o) => o.president === b.win.president));
+  host.replaceChildren(...seen.map(({ win }) => {
+    const sw = el("i");
+    sw.style.background = colorOf(win.party, win.president);
+    return el("span", {}, [sw, I18N.who(win.president)]);
+  }));
+}
+function renderCounty() {
+  const host = document.getElementById("countyMap");
+  if (!window.TWMAP) {
+    empty(host, t("mapMissing"));
+    renderCountyDetail();
+    return;
+  }
+  const [W, H] = TWMAP.view;
+  const s = mountSvg(host, W, H, tf("mapAria", { year: electionYear }));
+  s.append(svg("rect", { x: 0, y: 0, width: W, height: H, rx: 12, fill: "#071422" }));
+  const titles = {
+    penghu: I18N.lang === "en" ? "Penghu" : "澎湖縣",
+    kinmen: I18N.lang === "en" ? "Kinmen" : "金門縣",
+    lienchiang: I18N.lang === "en" ? "Lienchiang" : "連江縣"
+  };
+  ["penghu", "kinmen", "lienchiang"].forEach((key) => {
+    const box = TWMAP.boxes[key];
+    s.append(svg("rect", { x: box[0], y: box[1], width: box[2], height: box[3], rx: 12, fill: "#0c1e30", stroke: "#1c3d55" }));
+    const t = svg("text", { x: box[0] + 12, y: box[1] + 18, "font-size": 13, fill: "#d7e7f5" });
+    t.textContent = titles[key];
+    t.style.pointerEvents = "none";
+    s.append(t);
+  });
+  const labels = [];
+  mapPack().forEach((place) => {
+    const vname = voteNameFromMap(place.name);
+    const win = winnerOf(vname);
+    const fill = win ? colorOf(win.party, win.president) : "#d9d3c7";
+    const on = vname === selectedCounty;
+    const path = svg("path", {
+      d: place.d,
+      fill: fill,
+      stroke: on ? "#3ee0c5" : "#071422",
+      "stroke-width": on ? 2.6 : 0.7,
+      "fill-rule": "evenodd"
+    });
+    path.style.cursor = "pointer";
+    const tipText = win
+      ? tf("mapTip", { name: I18N.place(vname), person: I18N.who(win.president), share: pct(win.share), party: I18N.party(win.party) })
+      : tf("mapNoVotes", { name: I18N.place(vname) });
+    bindTip(path, tipText);
+    path.addEventListener("click", () => selectCounty(vname));
+    path.addEventListener("mouseenter", () => { if (vname !== selectedCounty) path.setAttribute("stroke-width", "1.8"); });
+    path.addEventListener("mouseleave", () => { if (vname !== selectedCounty) path.setAttribute("stroke-width", "0.7"); });
+    const title = svg("title");
+    title.textContent = tipText;
+    path.append(title);
+    s.append(path);
+    labels.push({ vname, place });
+  });
+  const nudge = {
+    "嘉義市": [-28, -12], "嘉義縣": [20, 18],
+    "臺北市": [-8, -12], "新北市": [24, 18], "臺北縣": [24, 20],
+    "基隆市": [18, -10], "新竹市": [-20, -6]
+  };
+  labels.forEach(({ vname, place }) => {
+    const shift = nudge[place.name] || [0, 0];
+    const t = svg("text", { x: place.lx + shift[0], y: place.ly + 4 + shift[1], "text-anchor": "middle", "font-size": 11, fill: "#e8f4ff", stroke: "#071422", "stroke-width": 3, "paint-order": "stroke" });
+    t.textContent = shortPlace(vname);
+    t.style.pointerEvents = "none";
+    s.append(t);
+  });
+  const cap = svg("text", { x: 18, y: H - 14, "font-size": 12, fill: "#8ea4bb" });
+  cap.textContent = electionYear <= 2008 ? t("mapCapPre") : (electionYear === 2012 ? t("mapCap2012") : t("mapCapNow"));
+  cap.style.pointerEvents = "none";
+  s.append(cap);
+  const cap2 = svg("text", { x: 548, y: H - 16, "font-size": 12, fill: "#8ea4bb" });
+  cap2.textContent = t("mapIslands");
+  cap2.style.pointerEvents = "none";
+  s.append(cap2);
+  renderMapLegend();
+  renderCountyDetail();
+}
+function statShell(title, body, sub) {
+  const node = el("div", { class: "stat" }, [el("div", { class: "k" }, [title])]);
+  node.append(body instanceof Node ? body : el("div", { class: "value" }, [String(body)]));
+  node.append(el("div", { class: "sub" }, [sub]));
+  return node;
+}
+function ageMini(age) {
+  const wrap = el("div");
+  const s = svg("svg", { viewBox: "0 0 320 22", role: "img" });
+  s.style.display = "block";
+  s.style.width = "100%";
+  s.style.height = "auto";
+  s.setAttribute("aria-label", tf("ageAria", { a: pct(age.a014), b: pct(age.a1564), c: pct(age.a65) }));
+  let x = 0;
+  [["a014", "#d7b56d"], ["a1564", "#3d5a80"], ["a65", "#8e342c"]].forEach(([k, fill]) => {
+    const w = 320 * (age[k] / 100);
+    s.append(svg("rect", { x: x, y: 2, width: Math.max(w, 0), height: 18, fill: fill }));
+    x += w;
+  });
+  wrap.append(s);
+  return wrap;
+}
+function renderCountyDetail() {
+  const host = document.getElementById("countyDetail");
+  const votes = (FYP.countyVotes[String(electionYear)] || {})[selectedCounty];
+  const turn = (FYP.countyTurnout[String(electionYear)] || []).find((r) => r.name === selectedCounty);
+  if (!votes || !turn) { host.replaceChildren(el("p", { class: "empty" }, [t("clickMap")])); return; }
+  const join = socioJoin(selectedCounty, electionYear);
+  const win = votes.slice().sort((a, b) => b.votes - a.votes)[0];
+  const head = el("h3", {}, [I18N.place(selectedCounty) + " · " + electionYear]);
+  const chip = el("p", { class: "winner-line" });
+  const sw = el("i");
+  sw.style.background = colorOf(win.party, win.president);
+  chip.append(sw, document.createTextNode(I18N.who(win.president) + " " + pct(win.share) + " · " + I18N.party(win.party) + " · " + t("localLeader")));
+  const meta = el("p", { class: "muted" }, [tf("detailMeta", { rate: pct(turn.turnout), eligible: fmt(turn.eligible), valid: fmt(turn.valid) })]);
+  const bits = [head, chip, meta];
+  if (join.note) bits.push(el("p", { class: "note" }, [join.note]));
+  const area = join.area;
+  const age = area ? at(FYP.age3, area, electionYear) : null;
+  const ter = area ? at(FYP.tertiary, area, electionYear) : null;
+  const att = area ? at(FYP.attainment, area, electionYear) : null;
+  const inc = area ? at(FYP.income, area, electionYear) : null;
+  const ageBody = age ? ageMini(age) : "—";
+  const ageSub = age
+    ? tf("ageSub", { a: pct(age.a014), b: pct(age.a1564), c: pct(age.a65) })
+    : t("ageMiss");
+  let terSub = t("terSub");
+  if (ter == null) terSub = area ? t("terEarly") : t("terMiss");
+  if (att) terSub += tf("terVillage", { share: pct(att.gradShare) });
+  let incSub = t("incSub");
+  if (inc == null) {
+    incSub = !area ? t("incMiss")
+      : (area === "金門縣" || area === "連江縣" ? t("incIsland") : t("incEarly"));
+  }
+  const stats = el("div", { class: "map-stats" });
+  stats.append(statShell(t("ageTitle"), ageBody, ageSub));
+  stats.append(statShell(t("terTitle"), ter == null ? "—" : pct(ter), terSub));
+  stats.append(statShell(t("incTitle"), inc == null ? "—" : (fmt(inc.disposable) + " " + t("ntd")), incSub));
+  bits.push(stats);
+  bits.push(makeTable(
+    [{ label: t("colCandidate") }, { label: t("colParty") }, { label: t("colVotes"), num: true }, { label: t("colShare"), num: true }],
+    votes.slice().sort((a, b) => b.votes - a.votes).map((p) => [
+      { text: I18N.who(p.president) + (p.elected ? t("leadMark") : "") },
+      { text: I18N.party(p.party) },
+      { text: fmt(p.votes), num: true },
+      { text: pct(p.share), num: true }
+    ])
+  ));
+  host.replaceChildren(...bits);
+}
+function renderPeople() {
+  document.getElementById("peopleNote").textContent = t("peopleNote");
+  const popYears = Object.keys(FYP.pop["區域別總計"]).map(Number).sort((a, b) => a - b);
+  lineChart(document.getElementById("popLine"), popYears.map((y) => {
+    const p = FYP.pop["區域別總計"][String(y)];
+    return { x: y, y: p.pop / 1e6, tip: tf("popTip", { year: y, pop: fmt(p.pop) }) };
+  }), { tick: (v) => v.toFixed(1) + t("millionSuffix"), aria: t("popAria"), color: "#d6e35c" });
+  const ageYears = Object.keys(FYP.age3["區域別總計"]).map(Number).sort((a, b) => a - b);
+  lineChart(document.getElementById("ageTrend"), ageYears.map((y) => {
+    const a = FYP.age3["區域別總計"][String(y)];
+    return { x: y, y: a.a65, tip: tf("age65Tip", { year: y, share: pct(a.a65) }) };
+  }), { tick: (v) => v.toFixed(0) + "%", aria: t("age65Aria"), color: "#ff7a59" });
+  renderAgeElection();
+  renderAge8();
+  const areas = GEO.filter((name) => FYP.tertiary[name]);
+  const terItems = areas.map((name) => ({ name, value: at(FYP.tertiary, name, electionYear) })).filter((d) => d.value != null);
+  terItems.sort((a, b) => b.value - a.value);
+  hBars(document.getElementById("tertiaryBars"), terItems.map((d) => ({
+    label: I18N.placeBar(d.name), value: d.value, right: pct(d.value),
+    color: "#7eb6e0",
+    tip: tf("terTip", { name: I18N.place(d.name), year: electionYear, share: pct(d.value) }),
+    active: socioJoin(selectedCounty, electionYear).area === d.name
+  })), { max: Math.max(80, ...terItems.map((d) => d.value)), empty: tf("terEmpty", { year: electionYear }), aria: t("terAria") });
+  const attItems = areas.map((name) => {
+    const a = at(FYP.attainment, name, electionYear);
+    return a ? { name, value: a.gradShare, pop15: a.pop15, graduated: a.graduated } : null;
+  }).filter(Boolean).sort((a, b) => b.value - a.value);
+  hBars(document.getElementById("attainBars"), attItems.map((d) => ({
+    label: I18N.placeBar(d.name), value: d.value, right: pct(d.value), color: "#e0a36a",
+    tip: tf("attTip", { name: I18N.place(d.name), grad: fmt(d.graduated), pop: fmt(d.pop15) })
+  })), { max: Math.max(70, ...attItems.map((d) => d.value), 1), empty: tf("attEmpty", { year: electionYear }), aria: t("attAria") });
+  const illYears = Object.keys(FYP.illiteracy["區域別總計"] || {}).map(Number).sort((a, b) => a - b);
+  lineChart(document.getElementById("illitLine"), illYears.map((y) => ({
+    x: y, y: FYP.illiteracy["區域別總計"][String(y)],
+    tip: tf("illitTip", { year: y, share: pct(FYP.illiteracy["區域別總計"][String(y)]) })
+  })), { tick: (v) => v.toFixed(1) + "%", aria: t("illitAria"), color: "#e0a36a" });
+  const denItems = GEO.filter((n) => FYP.density[n]).map((name) => {
+    const d = at(FYP.density, name, electionYear);
+    return d ? { name, value: d.density, km2: d.km2 } : null;
+  }).filter(Boolean).sort((a, b) => b.value - a.value);
+  hBars(document.getElementById("densityBars"), denItems.map((d) => ({
+    label: I18N.placeBar(d.name), value: d.value, right: fmt(d.value), color: "#4cc3ff",
+    tip: tf("denTip", { name: I18N.place(d.name), value: fmt(d.value), km: Number(d.km2).toLocaleString(I18N.numLocale()) })
+  })), { empty: t("denEmpty"), aria: t("denAria") });
+}
+function renderAgeElection() {
+  const years = FYP.electionYears;
+  const W = 880, H = 280, pad = { l: 42, r: 8, t: 12, b: 32 };
+  const s = mountSvg(document.getElementById("ageElection"), W, H, t("ageElectionAria"));
+  const innerW = W - pad.l - pad.r, innerH = H - pad.t - pad.b;
+  const gap = 16, barW = (innerW - gap * (years.length - 1)) / years.length;
+  const colors = { a014: "#d7b56d", a1564: "#3d5a80", a65: "#8e342c" };
+  const labels = { a014: "0–14", a1564: "15–64", a65: "65+" };
+  for (const tick of [0, 50, 100]) {
+    const y = pad.t + innerH * (1 - tick / 100);
+    s.append(svg("line", { x1: pad.l, x2: W - pad.r, y1: y, y2: y, stroke: "#1c3348" }));
+  }
+  years.forEach((y, i) => {
+    const x = pad.l + i * (barW + gap);
+    const a = at(FYP.age3, "區域別總計", y);
+    if (!a) return;
+    if (y === electionYear) s.append(svg("rect", { x: x - 3, y: pad.t, width: barW + 6, height: innerH, fill: "none", stroke: "#3ee0c5" }));
+    let bottom = pad.t + innerH;
+    ["a014", "a1564", "a65"].forEach((k) => {
+      const h = innerH * (a[k] / 100);
+      bottom -= h;
+      const r = svg("rect", { x: x, y: bottom, width: barW, height: Math.max(h, 0), fill: colors[k] });
+      s.append(r);
+      bindTip(r, y + " " + labels[k] + " " + pct(a[k]));
+      r.style.cursor = "pointer";
+      r.addEventListener("click", () => setYear(y));
+    });
+    const tx = svg("text", { x: x + barW / 2, y: H - 10, "text-anchor": "middle", "font-size": 12, fill: "#d7e7f5" });
+    tx.textContent = String(y);
+    tx.style.cursor = "pointer";
+    tx.addEventListener("click", () => setYear(y));
+    s.append(tx);
+  });
+}
+function renderAge8() {
+  const counts = FYP.age8[String(electionYear)];
+  document.getElementById("age8title").textContent = tf("age8Title", { year: electionYear });
+  if (!counts) { empty(document.getElementById("age8chart"), t("age8Empty")); return; }
+  const labels = FYP.age8Labels;
+  const colors = ["#f3e2b6", "#e2c98a", "#c9b48a", "#8aa0b8", "#5d7c9a", "#3d5a80", "#a85a4a", "#8e342c"];
+  const total = counts.reduce((a, b) => a + b, 0);
+  const W = 880, H = 118;
+  const s = mountSvg(document.getElementById("age8chart"), W, H, t("age8Aria"));
+  let x = 0;
+  counts.forEach((c, i) => {
+    const w = W * (c / total);
+    const r = svg("rect", { x: x, y: 4, width: Math.max(w, 0), height: 26, fill: colors[i] });
+    s.append(r);
+    bindTip(r, tf("age8Tip", { band: labels[i], count: fmt(c), share: pct(c / total * 100) }));
+    x += w;
+  });
+  labels.forEach((lab, i) => {
+    const col = i % 4;
+    const row = Math.floor(i / 4);
+    const lx = 16 + col * 216;
+    const ly = 58 + row * 28;
+    s.append(svg("rect", { x: lx, y: ly - 10, width: 10, height: 10, fill: colors[i] }));
+    const tx = svg("text", { x: lx + 16, y: ly, "font-size": 13, fill: "#d7e7f5" });
+    tx.textContent = tf("age8Label", { band: lab, share: pct(counts[i] / total * 100), count: fmt(counts[i]) });
+    s.append(tx);
+  });
+}
+function renderEcon() {
+  const oldCity = electionYear <= 2008;
+  document.getElementById("econNote").textContent = oldCity ? t("econOld") : t("econNew");
+  const years = Object.keys(FYP.unemployment["臺灣地區"]).map(Number).sort((a, b) => a - b);
+  lineChart(document.getElementById("unempLine"), years.map((y) => ({
+    x: y, y: FYP.unemployment["臺灣地區"][String(y)],
+    tip: tf("unempTip", { year: y, rate: pctFlex(FYP.unemployment["臺灣地區"][String(y)]) })
+  })), { tick: (v) => v.toFixed(1) + "%", zero: true, aria: t("unempAria"), color: "#ff7a59" });
+  const uItems = Object.keys(FYP.unemployment).filter((n) => n !== "臺灣地區").map((name) => ({
+    name, value: at(FYP.unemployment, name, electionYear)
+  })).filter((d) => d.value != null).sort((a, b) => b.value - a.value);
+  const nat = at(FYP.unemployment, "臺灣地區", electionYear);
+  hBars(document.getElementById("unempBars"), uItems.map((d) => ({
+    label: I18N.placeBar(d.name), value: d.value, right: pctFlex(d.value), color: "#ff7a59",
+    tip: tf("unempCountyTip", { name: I18N.place(d.name), rate: pctFlex(d.value), nat: nat != null ? tf("unempNat", { rate: pctFlex(nat) }) : "" })
+  })), { empty: t("unempEmpty"), aria: t("unempCountyAria") });
+  const empYears = Object.keys(FYP.employment["臺灣地區"] || {}).map(Number).sort((a, b) => a - b);
+  lineChart(document.getElementById("empChart"), empYears.map((y) => {
+    const e = FYP.employment["臺灣地區"][String(y)];
+    return { x: y, y: e.lfp, tip: tf("lfpTip", { year: y, rate: pctFlex(e.lfp), emp: fmt(e.emp), unemp: fmt(e.unemp) }) };
+  }), { tick: (v) => v.toFixed(1) + "%", aria: t("lfpAria"), color: "#4cc3ff" });
+  const lfpItems = Object.keys(FYP.employment).filter((n) => n !== "臺灣地區").map((name) => {
+    const e = at(FYP.employment, name, electionYear);
+    return e ? { name, value: e.lfp, emp: e.emp } : null;
+  }).filter(Boolean).sort((a, b) => b.value - a.value);
+  hBars(document.getElementById("lfpBars"), lfpItems.map((d) => ({
+    label: I18N.placeBar(d.name), value: d.value, right: pctFlex(d.value), color: "#7eb6e0",
+    tip: tf("lfpCountyTip", { name: I18N.place(d.name), rate: pctFlex(d.value), emp: fmt(d.emp) })
+  })), { empty: tf("lfpEmpty", { year: electionYear }), aria: t("lfpCountyAria") });
+  const incItems = Object.keys(FYP.income).filter((n) => n !== "臺灣地區").map((name) => {
+    const v = at(FYP.income, name, electionYear);
+    return v ? { name, value: v.disposable, receipts: v.receipts } : null;
+  }).filter(Boolean).sort((a, b) => b.value - a.value);
+  const natInc = at(FYP.income, "臺灣地區", electionYear);
+  hBars(document.getElementById("incomeBars"), incItems.map((d) => ({
+    label: I18N.placeBar(d.name), value: d.value, right: fmt(d.value), color: "#e0a36a",
+    tip: tf("incTip", { name: I18N.place(d.name), disp: fmt(d.value), rec: fmt(d.receipts), nat: natInc ? tf("incNat", { disp: fmt(natInc.disposable) }) : "" })
+  })), { right: 120, empty: tf("incEmpty", { year: electionYear }), aria: t("incAria") });
+}
+function renderGdp() {
+  const rows = FYP.gdp;
+  const W = 880, H = 320, pad = { l: 48, r: 48, t: 20, b: 36 };
+  const s = mountSvg(document.getElementById("gdpChart"), W, H, t("gdpAria"));
+  const innerW = W - pad.l - pad.r, innerH = H - pad.t - pad.b;
+  const maxG = Math.max(...rows.map((d) => d.current)) * 1.15;
+  const reals = rows.map((d) => d.real);
+  let rmin = Math.min(0, ...reals), rmax = Math.max(0, ...reals);
+  const rspan = (rmax - rmin) || 1;
+  rmin -= rspan * 0.15; rmax += rspan * 0.25;
+  const gap = 18;
+  const barW = (innerW - gap * (rows.length - 1)) / rows.length;
+  const Yg = (v) => pad.t + innerH * (1 - v / maxG);
+  const Yr = (v) => pad.t + innerH * (1 - (v - rmin) / (rmax - rmin));
+  s.append(svg("line", { x1: pad.l, x2: W - pad.r, y1: Yr(0), y2: Yr(0), stroke: "#1c3348" }));
+  for (const tick of [0, 2, 4, 6, 8]) {
+    if (tick < rmin || tick > rmax) continue;
+    const ty = svg("text", { x: W - 8, y: Yr(tick) + 4, "text-anchor": "end", "font-size": 11, fill: "#c45c26" });
+    ty.textContent = tick + "%";
+    s.append(ty);
+  }
+  rows.forEach((d, i) => {
+    const x = pad.l + i * (barW + gap);
+    const y = Yg(d.current);
+    const h = pad.t + innerH - y;
+    const r = svg("rect", { x: x, y: y, width: barW, height: h, rx: 4, fill: d.year === electionYear ? "#3ee0c5" : "#1f6f9a" });
+    s.append(r);
+    bindTip(r, tf("gdpBarTip", { year: d.year, current: fmt(d.current), yoy: pct(d.currentYoy), real: pct(d.real) }));
+    r.style.cursor = "pointer";
+    r.addEventListener("click", () => setYear(d.year));
+    const tx = svg("text", { x: x + barW / 2, y: H - 12, "text-anchor": "middle", "font-size": 12, fill: "#d7e7f5" });
+    tx.textContent = String(d.year);
+    tx.style.cursor = "pointer";
+    tx.addEventListener("click", () => setYear(d.year));
+    s.append(tx);
+  });
+  let d = "";
+  const dots = [];
+  rows.forEach((row, i) => {
+    const x = pad.l + i * (barW + gap) + barW / 2;
+    const y = Yr(row.real);
+    d += (i ? "L" : "M") + x + "," + y;
+    dots.push({ x: x, y: y, year: row.year, tip: tf("gdpLineTip", { year: row.year, real: pct(row.real) }) });
+  });
+  s.append(svg("path", { d: d, fill: "none", stroke: "#c45c26", "stroke-width": 2 }));
+  dots.forEach((dot) => {
+    const c = svg("circle", { cx: dot.x, cy: dot.y, r: 4, fill: "#c45c26" });
+    c.style.cursor = "pointer";
+    c.addEventListener("click", () => setYear(dot.year));
+    s.append(c);
+    bindTip(c, dot.tip);
+  });
+  const note = svg("text", { x: pad.l, y: 14, "font-size": 12, fill: "#8ea4bb" });
+  note.textContent = t("gdpNote");
+  s.append(note);
+  document.getElementById("gdpTable").replaceChildren(makeTable(
+    [
+      { label: t("colYear") }, { label: t("colGdp"), num: true }, { label: t("colYoy"), num: true },
+      { label: t("colUsd"), num: true }, { label: t("colReal"), num: true }, { label: t("colGni"), num: true }
+    ],
+    rows.map((d) => [
+      { text: String(d.year) + (d.year === electionYear ? t("currentMark") : "") },
+      { text: fmt(d.current), num: true },
+      { text: pct(d.currentYoy), num: true },
+      { text: fmt(d.usd), num: true },
+      { text: pct(d.real), num: true },
+      { text: fmt(d.gni), num: true }
+    ])
+  ));
+}
+function renderCensus() {
+  document.querySelectorAll("#censusYears button").forEach((b) => {
+    b.setAttribute("aria-pressed", b.dataset.census === censusYear ? "true" : "false");
+  });
+  const block = FYP.census[censusYear];
+  const total = block.rows.find((r) => r.level === "total");
+  const counties = block.rows.filter((r) => r.level === "county").slice().sort((a, b) => b.va - a.va);
+  const same = FYP.censusCoverage.find((d) => d.census === Number(censusYear));
+  let compare = t("censusNoFill");
+  if (censusYear === "1996" || censusYear === "2016") {
+    const gdp = FYP.gdp.find((d) => d.year === Number(censusYear));
+    const ratio = (total.va / 1000) / gdp.current * 100;
+    compare = tf("censusCompare", { gdp: fmt(gdp.current), ratio: ratio.toFixed(1) });
+  }
+  document.getElementById("censusNote").textContent = tf("censusIntro", { geo: I18N.phrase(block.geography), compare: compare });
+  const yi = (thousand) => fmt(Math.round(thousand / 100000));
+  document.getElementById("censusKpis").replaceChildren(
+    el("div", { class: "card kpi" }, [el("div", { class: "label" }, [t("vaTotal")]), el("div", { class: "value" }, [yi(total.va) + t("yiSuffix")]), el("div", { class: "sub" }, [fmt(total.va) + t("thousandUnit")])]),
+    el("div", { class: "card kpi" }, [el("div", { class: "label" }, [t("outTotal")]), el("div", { class: "value" }, [yi(total.output) + t("yiSuffix")]), el("div", { class: "sub" }, [fmt(total.output) + t("thousandUnit")])]),
+    el("div", { class: "card kpi" }, [el("div", { class: "label" }, [t("nCounties")]), el("div", { class: "value" }, [String(counties.length)]), el("div", { class: "sub" }, [same ? tf("censusSameSub", { year: same.election }) : t("censusNoSame")])])
+  );
+  hBars(document.getElementById("censusChart"), counties.map((r) => ({
+    label: I18N.placeBar(r.area),
+    value: r.va / 100000,
+    right: yi(r.va) + t("yiShort"),
+    color: "#4cc3ff",
+    tip: tf("censusTip", { name: I18N.place(r.area), va: fmt(r.va), share: pct(r.va / total.va * 100), out: fmt(r.output) })
+  })), { aria: tf("censusAria", { year: censusYear }) });
+  document.getElementById("censusTable").replaceChildren(makeTable(
+    [{ label: t("colArea") }, { label: t("colOutput"), num: true }, { label: t("colVa"), num: true }, { label: t("colVaShare"), num: true }],
+    [total].concat(counties).map((r) => [
+      { text: I18N.place(r.area) },
+      { text: fmt(r.output), num: true },
+      { text: fmt(r.va), num: true },
+      { text: pct(r.va / total.va * 100), num: true }
+    ])
+  ));
+}
+function covCell(kind) {
+  const yes = kind === "yes" || kind === "same";
+  const key = { yes: "covYes", no: "covNo", y1997: "cov1997", y2013: "cov2013", y2015: "cov2015", y1998: "cov1998", same: "covSame", blank: "covBlank" }[kind];
+  return { text: t(key), num: true, yes: yes, no: !yes };
+}
+function renderCoverage() {
+  const years = FYP.electionYears;
+  function hasObj(map, area, y) {
+    const v = at(map, area, y);
+    return v != null;
+  }
+  const rows = [
+    [t("covVotes"), years.map(() => "yes")],
+    [t("covPop"), years.map((y) => hasObj(FYP.pop, "區域別總計", y) ? "yes" : "no")],
+    [t("covEdu"), years.map((y) => hasObj(FYP.tertiary, "區域別總計", y) ? "yes" : "y1997")],
+    [t("covVillage"), years.map((y) => hasObj(FYP.attainment, "臺北市", y) ? "yes" : "y2013")],
+    [t("covUnemp"), years.map((y) => hasObj(FYP.unemployment, "臺灣地區", y) ? "yes" : "no")],
+    [t("covEmp"), years.map((y) => hasObj(FYP.employment, "臺灣地區", y) ? "yes" : "y2015")],
+    [t("covIncome"), years.map((y) => hasObj(FYP.income, "臺灣地區", y) ? "yes" : "y1998")],
+    [t("covGdp"), years.map((y) => FYP.gdp.some((d) => d.year === y) ? "yes" : "no")],
+    [t("covWage"), years.map((y) => (window.FYPEX && earnSeries().some((d) => d.year === y && d.total != null)) ? "yes" : "no")],
+    [t("covVac"), years.map((y) => (window.FYPEX && FYPEX.vacancy.some((d) => d.year === y && d.month === 8 && d.rate != null)) ? "yes" : "no")],
+    [t("covCensus"), years.map((y) => {
+      const c = FYP.censusCoverage.find((d) => d.election === y);
+      return c && c.census ? "same" : "blank";
+    })]
+  ];
+  const headers = [{ label: t("covIndicator") }].concat(years.map((y) => ({ label: String(y), num: true })));
+  const body = rows.map((r) => [{ text: r[0] }].concat(r[1].map(covCell)));
+  const table = makeTable(headers, body);
+  const host = document.getElementById("coverage");
+  host.replaceChildren(el("p", { class: "muted" }, [t("covIntro")]), table);
+}
+function runCheck() {
+  const err = [];
+  const turn = turnoutOf(2024);
+  if (!turn || turn.turnout !== 71.86 || turn.eligible !== 19548531 || turn.ballots !== 14048311) err.push(t("errTurnout"));
+  const lai = FYP.nationalCandidates.find((d) => d.year === 2024 && d.president === "賴清德");
+  if (!lai || lai.votes !== 5586019 || lai.share !== 40.05) err.push(t("errVotes"));
+  if (!FYP.pop["區域別總計"] || FYP.pop["區域別總計"]["2024"].pop !== 23400220) err.push(t("errPop"));
+  const g = FYP.gdp.find((d) => d.year === 2024);
+  if (!g || g.current !== 25737088) err.push(t("errGdp"));
+  const wage = (window.FYPEX && FYPEX.earningsAnnual || []).find((d) => d.year === 2024);
+  if (!wage || wage.total !== 61002 || wage.regular !== 46450) err.push(t("errWage"));
+  const vac = (window.FYPEX && FYPEX.vacancy || []).find((d) => d.ym === "202408");
+  if (!vac || vac.rate !== 2.84) err.push(t("errVac"));
+  const c1 = FYP.census["1996"].rows.find((r) => r.area === "總計");
+  const c2 = FYP.census["2016"].rows.find((r) => r.area === "總計");
+  if (!c1 || c1.va !== 5740172283 || !c2 || c2.va !== 13871075179) err.push(t("errCensus"));
+  for (const y of FYP.electionYears) {
+    const sum = FYP.countyTurnout[String(y)].reduce((a, r) => a + r.eligible, 0);
+    if (sum !== turnoutOf(y).eligible) err.push(tf("errEligible", { year: y }));
+  }
+  const host = document.getElementById("check");
+  if (err.length) {
+    host.className = "check bad";
+    host.textContent = t("checkBad") + err.join("、");
+  } else {
+    host.className = "check ok";
+    const shown = electionYear;
+    const turnShown = turnoutOf(shown);
+    const winner = FYP.nationalCandidates.find((d) => d.year === shown && d.elected);
+    const popRow = FYP.pop["區域別總計"] && FYP.pop["區域別總計"][String(shown)];
+    const gdpRow = FYP.gdp.find((d) => d.year === shown);
+    const cov = FYP.censusCoverage.find((d) => d.election === shown);
+    const censusBlock = cov && cov.census ? FYP.census[String(cov.census)] : null;
+    const censusTotal = censusBlock && censusBlock.rows.find((r) => r.area === "總計");
+    const vars = {
+      year: shown,
+      turnout: turnShown ? pct(turnShown.turnout) : "—",
+      name: winner ? I18N.who(winner.president) : "—",
+      votes: winner ? fmt(winner.votes) : "—",
+      share: winner ? pct(winner.share) : "—",
+      pop: popRow && popRow.pop != null ? fmt(popRow.pop) : "—",
+      gdp: gdpRow && gdpRow.current != null ? fmt(gdpRow.current) : "—",
+      censusYear: cov && cov.census ? cov.census : "",
+      va: censusTotal ? fmt(censusTotal.va) : ""
+    };
+    host.textContent = censusTotal ? tf("checkOkCensus", vars) : tf("checkOk", vars);
+  }
+}
+function selectCounty(name) {
+  selectedCounty = name;
+  renderTurnout();
+  renderCounty();
+  renderPeople();
+  renderHeat();
+  renderBallots();
+}
+function setYear(y) {
+  electionYear = y;
+  const names = Object.keys(FYP.countyVotes[String(y)] || {});
+  if (!names.includes(selectedCounty)) selectedCounty = names.includes("臺北市") ? "臺北市" : names[0];
+  render();
+}
+function syncPlaceLinks() {
+  document.querySelectorAll(".place-switch a").forEach((a) => {
+    const params = new URLSearchParams();
+    if (I18N.lang === "en") params.set("lang", "en");
+    const y = document.getElementById("electionYear");
+    if (y && y.value) params.set("year", y.value);
+    const q = params.toString();
+    a.href = a.dataset.page + (q ? "?" + q : "");
+  });
+}
+function render() {
+  I18N.apply();
+  syncPlaceLinks();
+  renderYears();
+  renderLegend();
+  renderKpis();
+  renderNational();
+  renderTurnout();
+  renderCounty();
+  renderPeople();
+  renderEcon();
+  renderGdp();
+  renderCensus();
+  renderCoverage();
+  renderExtras();
+  runCheck();
+  markSide();
+}
+document.getElementById("electionYear").addEventListener("change", (ev) => {
+  setYear(Number(ev.target.value));
+});
+document.getElementById("uiLang").addEventListener("change", (ev) => {
+  I18N.lang = ev.target.value === "en" ? "en" : "zh";
+  try { localStorage.setItem("fyp-lang", I18N.lang); } catch (e) { /* private mode */ }
+  try {
+    const url = new URL(location.href);
+    if (I18N.lang === "en") url.searchParams.set("lang", "en");
+    else url.searchParams.delete("lang");
+    history.replaceState(null, "", url.pathname + url.search + url.hash);
+  } catch (e) { /* file URLs may reject this */ }
+  render();
+});
+document.getElementById("turnoutSort").addEventListener("click", (ev) => {
+  const b = ev.target.closest("button");
+  if (!b) return;
+  turnoutSort = b.dataset.sort;
+  renderTurnout();
+});
+document.getElementById("censusYears").addEventListener("click", (ev) => {
+  const b = ev.target.closest("button");
+  if (!b) return;
+  censusYear = b.dataset.census;
+  renderCensus();
+});
+document.addEventListener("keydown", (ev) => {
+  if (ev.target.matches("input, textarea, select") || ev.target.closest(".yeardrop-menu")) return;
+  const i = FYP.electionYears.indexOf(electionYear);
+  if (ev.key === "ArrowRight" && i < FYP.electionYears.length - 1) setYear(FYP.electionYears[i + 1]);
+  if (ev.key === "ArrowLeft" && i > 0) setYear(FYP.electionYears[i - 1]);
+});
+const startLang = new URLSearchParams(location.search).get("lang");
+let storedLang = "";
+try { storedLang = localStorage.getItem("fyp-lang") || ""; } catch (e) { /* ignore */ }
+I18N.lang = startLang === "en" || startLang === "zh" ? startLang : (storedLang === "en" ? "en" : "zh");
+const startYear = Number(new URLSearchParams(location.search).get("year"));
+if (FYP.electionYears.includes(startYear)) electionYear = startYear;
+const startCensus = new URLSearchParams(location.search).get("census");
+if (startCensus && FYP.census[startCensus]) censusYear = startCensus;
+const startCounty = new URLSearchParams(location.search).get("county");
+if (startCounty) selectedCounty = startCounty;
+function markSide() {
+  const links = document.querySelectorAll(".side nav a");
+  let current = null;
+  document.querySelectorAll("main h2").forEach((node) => {
+    if (node.getBoundingClientRect().top < 120) current = node;
+  });
+  links.forEach((a) => a.classList.toggle("on", current && a.getAttribute("href") === "#" + current.id));
+}
+window.addEventListener("scroll", markSide, { passive: true });
+render();
+markSide();
+</script>
+</body>
+</html>

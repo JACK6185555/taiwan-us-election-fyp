@@ -1,0 +1,26 @@
+{
+  "built_utc": "2026-12-18T13:06:38Z",
+  "fitted": false,
+  "pooled_with_ptt_reddit_x": false,
+  "family_a_unchanged": true,
+  "cap_per_slice": 40,
+  "slice_days": 7,
+  "mastodon_server": "mastodon.social",
+  "mastodon_languages": [
+    "en",
+    "zh",
+    "zh-cn",
+    "zh-hans",
+    "zh-hant",
+    "zh-tw"
+  ],
+  "boosts": "dropped",
+  "threads": "not collected; no 2020 coverage; keyword search needs an approved token; HTML not scraped",
+  "dcard": "public JSON returned 403; not bypassed",
+  "x": "not retried",
+  "n_posts_scored": 4526,
+  "n_cross_camp": 1584,
+  "errors": [],
+  "requests_remaining_in_budget": 680,
+  "stopped": []
+}
